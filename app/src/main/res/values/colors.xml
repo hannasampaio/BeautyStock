@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="beauty_primary">#8B5CF6</color>
+    <color name="beauty_primary_dark">#6D3EDB</color>
+    <color name="beauty_primary_light">#EDE7FF</color>
+    <color name="beauty_background">#FAF9FF</color>
+    <color name="beauty_surface">#FFFFFF</color>
+
+    <color name="beauty_text_primary">#201A2B</color>
+    <color name="beauty_text_secondary">#746D80</color>
+
+    <color name="beauty_border">#E8E3F0</color>
+    <color name="beauty_success">#38A169</color>
+    <color name="beauty_warning">#F59E0B</color>
+    <color name="beauty_danger">#E25353</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="stock_available_text">#249447</color>
+    <color name="stock_medium_text">#E67E22</color>
+    <color name="stock_low_text">#D64545</color>
+
+</resources>
