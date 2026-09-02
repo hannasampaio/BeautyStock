@@ -3,13 +3,13 @@ package com.example.beautystock.adapter
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
-import androidx.core.net.toUri
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.beautystock.R
 import com.example.beautystock.databinding.ItemProductBinding
 import com.example.beautystock.model.ProductModel
+import com.example.beautystock.util.ProductImage
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -76,17 +76,7 @@ class ProductAdapter(
 
         /** Mostra a fotografia do produto ou um ícone por omissão. */
         private fun mostrarImagem(product: ProductModel) {
-
-            if (product.imageUri.isBlank()) {
-                binding.imgProduct.setImageResource(R.drawable.shopping_bag_24px)
-                return
-            }
-
-            try {
-                binding.imgProduct.setImageURI(product.imageUri.toUri())
-            } catch (erro: SecurityException) {
-                binding.imgProduct.setImageResource(R.drawable.shopping_bag_24px)
-            }
+            ProductImage.load(binding.imgProduct, product.imageUri)
         }
 
         /**

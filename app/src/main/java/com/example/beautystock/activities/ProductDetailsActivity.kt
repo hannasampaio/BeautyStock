@@ -5,12 +5,12 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.databinding.ActivityProductDetailsBinding
 import com.example.beautystock.model.ProductModel
+import com.example.beautystock.util.ProductImage
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Locale
@@ -132,17 +132,7 @@ class ProductDetailsActivity : AppCompatActivity() {
     }
 
     private fun mostrarImagem(product: ProductModel) {
-
-        if (product.imageUri.isBlank()) {
-            binding.imgProduct.setImageResource(R.drawable.shopping_bag_24px)
-            return
-        }
-
-        try {
-            binding.imgProduct.setImageURI(product.imageUri.toUri())
-        } catch (erro: SecurityException) {
-            binding.imgProduct.setImageResource(R.drawable.shopping_bag_24px)
-        }
+        ProductImage.load(binding.imgProduct, product.imageUri)
     }
 
     /** Colore a etiqueta de stock consoante o nível de existências. */

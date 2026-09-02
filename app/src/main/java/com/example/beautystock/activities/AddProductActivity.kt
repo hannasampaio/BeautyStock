@@ -8,12 +8,12 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.databinding.ActivityAddProductBinding
 import com.example.beautystock.model.ProductModel
 import com.example.beautystock.util.Categories
+import com.example.beautystock.util.ProductImage
 import kotlinx.coroutines.launch
 
 /**
@@ -33,8 +33,11 @@ class AddProductActivity : AppCompatActivity() {
     /** Produto original, guardado para manter os campos não editados. */
     private var currentProduct: ProductModel? = null
 
-    /** Imagem escolhida pelo utilizador. */
-    private var selectedImageUri: Uri? = null
+    /**
+     * Imagem associada ao produto. Pode ser um URI da galeria ou uma
+     * imagem incluída na aplicação (ver [ProductImage]).
+     */
+    private var imagemAtual: String = ""
 
     /**
      * Abre o seletor de imagens do sistema. É pedida a permissão
@@ -56,8 +59,8 @@ class AddProductActivity : AppCompatActivity() {
                 // Nesse caso a imagem é usada apenas nesta sessão.
             }
 
-            selectedImageUri = uri
-            mostrarImagem(uri)
+            imagemAtual = uri.toString()
+            mostrarImagemGuardada(imagemAtual)
         }
     }
 
@@ -159,22 +162,19 @@ class AddProductActivity : AppCompatActivity() {
             binding.edtDescription.setText(product.description)
 
             if (product.imageUri.isNotBlank()) {
-                selectedImageUri = product.imageUri.toUri()
-                mostrarImagem(selectedImageUri!!)
+                imagemAtual = product.imageUri
+                mostrarImagemGuardada(product.imageUri)
             }
         }
     }
 
     /** Mostra a imagem escolhida e esconde o texto de ajuda. */
-    private fun mostrarImagem(uri: Uri) {
+    private fun mostrarImagemGuardada(imagem: String) {
 
-        try {
-            binding.imgProduct.setImageURI(uri)
-            binding.imgProduct.visibility = View.VISIBLE
-            binding.layoutImagePlaceholder.visibility = View.GONE
-        } catch (erro: SecurityException) {
-            selectedImageUri = null
-        }
+        ProductImage.load(binding.imgProduct, imagem)
+
+        binding.imgProduct.visibility = View.VISIBLE
+        binding.layoutImagePlaceholder.visibility = View.GONE
     }
 
     /**
@@ -246,7 +246,7 @@ class AddProductActivity : AppCompatActivity() {
             price = price,
             brand = brand,
             description = description,
-            imageUri = selectedImageUri?.toString().orEmpty()
+            imageUri = imagemAtual
         )
 
         gravarProduto(product)
@@ -302,7 +302,7 @@ class AddProductActivity : AppCompatActivity() {
             .putString("price", binding.edtPrice.text?.toString())
             .putString("quantity", binding.edtQuantity.text?.toString())
             .putString("description", binding.edtDescription.text?.toString())
-            .putString("image", selectedImageUri?.toString())
+            .putString("image", imagemAtual)
             .apply()
     }
 
@@ -320,8 +320,8 @@ class AddProductActivity : AppCompatActivity() {
         val image = preferences.getString("image", "").orEmpty()
 
         if (image.isNotBlank()) {
-            selectedImageUri = image.toUri()
-            mostrarImagem(selectedImageUri!!)
+            imagemAtual = image
+            mostrarImagemGuardada(image)
         }
     }
 

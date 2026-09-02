@@ -16,6 +16,9 @@ interface ProductDao {
     @Insert
     suspend fun insertProduct(product: ProductModel)
 
+    @Insert
+    suspend fun insertProducts(products: List<ProductModel>)
+
     @Update
     suspend fun updateProduct(product: ProductModel)
 

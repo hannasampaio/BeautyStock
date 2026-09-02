@@ -8,6 +8,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.databinding.ActivityLoginBinding
 import com.example.beautystock.model.UserModel
+import com.example.beautystock.util.DemoData
 import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
@@ -23,11 +24,15 @@ class LoginActivity : AppCompatActivity() {
 
         database = AppDatabase.getDatabase(this)
 
-        criarUtilizadores()
+        prepararDadosIniciais()
         configurarEventos()
     }
 
-    private fun criarUtilizadores() {
+    /**
+     * Cria os utilizadores de acesso e alguns produtos de exemplo
+     * na primeira vez que a aplicação é aberta.
+     */
+    private fun prepararDadosIniciais() {
 
         lifecycleScope.launch {
 
@@ -54,6 +59,12 @@ class LoginActivity : AppCompatActivity() {
                         )
                     )
                 )
+            }
+
+            val productDao = database.productDao()
+
+            if (productDao.countProducts() == 0) {
+                productDao.insertProducts(DemoData.PRODUCTS)
             }
         }
     }
