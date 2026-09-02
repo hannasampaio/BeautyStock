@@ -115,7 +115,7 @@ class AddProductActivity : AppCompatActivity() {
 
         // O clique é registado no botão e no círculo que o rodeia,
         // para que qualquer toque na área funcione.
-        val voltar = View.OnClickListener { finish() }
+        val voltar = View.OnClickListener { voltarAoInicio() }
 
         binding.btnBack.setOnClickListener(voltar)
         binding.wrapperBack.setOnClickListener(voltar)
@@ -132,6 +132,23 @@ class AddProductActivity : AppCompatActivity() {
         binding.btnSaveProduct.setOnClickListener {
             validarEGuardar()
         }
+    }
+
+    /**
+     * Regressa ao menu principal (o ícone da casa no cabeçalho).
+     *
+     * Reutiliza a MainActivity que já está aberta e fecha os ecrãs
+     * que ficaram por cima dela, em vez de criar um menu novo.
+     */
+    private fun voltarAoInicio() {
+
+        val intent = Intent(this, MainActivity::class.java)
+
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+        startActivity(intent)
+        finish()
     }
 
     /** Ajusta os textos e carrega os dados quando estamos a editar. */
