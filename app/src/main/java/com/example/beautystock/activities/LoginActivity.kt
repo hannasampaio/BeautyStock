@@ -123,7 +123,7 @@ class LoginActivity : AppCompatActivity() {
                 )
 
                 intent.putExtra(
-                    "USER_DISPLAY_NAME",
+                    MainActivity.EXTRA_USER_DISPLAY_NAME,
                     user.displayName
                 )
 

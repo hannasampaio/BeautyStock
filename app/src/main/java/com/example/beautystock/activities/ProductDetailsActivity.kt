@@ -5,7 +5,9 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
+import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.databinding.ActivityProductDetailsBinding
 import com.example.beautystock.model.ProductModel
@@ -13,6 +15,10 @@ import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Locale
 
+/**
+ * Ecrã com os detalhes de um produto, com opções para
+ * editar ou eliminar o registo.
+ */
 class ProductDetailsActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityProductDetailsBinding
@@ -47,6 +53,9 @@ class ProductDetailsActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+
+        // Recarrega sempre os dados para refletir edições feitas
+        // no ecrã de edição.
         carregarProduto()
     }
 
@@ -57,11 +66,12 @@ class ProductDetailsActivity : AppCompatActivity() {
         }
 
         binding.btnEditProduct.setOnClickListener {
-            Toast.makeText(
-                this,
-                "A edição será criada no próximo passo.",
-                Toast.LENGTH_SHORT
-            ).show()
+
+            val intent = Intent(this, AddProductActivity::class.java)
+
+            intent.putExtra(AddProductActivity.EXTRA_PRODUCT_ID, productId)
+
+            startActivity(intent)
         }
 
         binding.btnDeleteProduct.setOnClickListener {
@@ -70,11 +80,10 @@ class ProductDetailsActivity : AppCompatActivity() {
     }
 
     private fun carregarProduto() {
+
         lifecycleScope.launch {
 
-            val product = database
-                .productDao()
-                .getProductById(productId)
+            val product = database.productDao().getProductById(productId)
 
             if (product == null) {
                 Toast.makeText(
@@ -95,62 +104,64 @@ class ProductDetailsActivity : AppCompatActivity() {
     private fun mostrarProduto(product: ProductModel) {
 
         binding.txtProductName.text = product.name
-        binding.txtProductCategoryTop.text = product.category
+
+        binding.txtProductCategoryTop.text = product.brand.ifBlank {
+            product.category
+        }
 
         binding.txtCategoryValue.text = product.category
 
-        binding.txtQuantityValue.text =
-            "${product.quantity} unidades"
+        binding.txtBrandValue.text = product.brand.ifBlank { "Não registada" }
 
-        binding.txtStockBadge.text =
-            "Stock: ${product.quantity} unidades"
+        binding.txtQuantityValue.text = "${product.quantity} unidades"
 
-        val formatter = NumberFormat.getCurrencyInstance(
-            Locale("pt", "PT")
-        )
+        binding.txtStockBadge.text = "Stock: ${product.quantity} unidades"
 
+        binding.txtDescriptionValue.text = product.description.ifBlank {
+            "Sem descrição registada."
+        }
+
+        val formatter = NumberFormat.getCurrencyInstance(Locale("pt", "PT"))
         val formattedPrice = formatter.format(product.price)
 
         binding.txtProductPrice.text = formattedPrice
         binding.txtPriceValue.text = formattedPrice
 
-        binding.txtBrandValue.text = "Não registada"
-
-        binding.txtDescriptionValue.text =
-            "Ainda não existe uma descrição registada para este produto."
-
+        mostrarImagem(product)
         atualizarEstadoStock(product.quantity)
     }
 
+    private fun mostrarImagem(product: ProductModel) {
+
+        if (product.imageUri.isBlank()) {
+            binding.imgProduct.setImageResource(R.drawable.shopping_bag_24px)
+            return
+        }
+
+        try {
+            binding.imgProduct.setImageURI(product.imageUri.toUri())
+        } catch (erro: SecurityException) {
+            binding.imgProduct.setImageResource(R.drawable.shopping_bag_24px)
+        }
+    }
+
+    /** Colore a etiqueta de stock consoante o nível de existências. */
     private fun atualizarEstadoStock(quantity: Int) {
 
         val background = when {
-            quantity <= 5 ->
-                com.example.beautystock.R.drawable.bg_stock_low
-
-            quantity <= 15 ->
-                com.example.beautystock.R.drawable.bg_stock_medium
-
-            else ->
-                com.example.beautystock.R.drawable.bg_stock_available
+            quantity <= 5 -> R.drawable.bg_stock_low
+            quantity <= 15 -> R.drawable.bg_stock_medium
+            else -> R.drawable.bg_stock_available
         }
 
         val textColor = when {
-            quantity <= 5 ->
-                com.example.beautystock.R.color.stock_low_text
-
-            quantity <= 15 ->
-                com.example.beautystock.R.color.stock_medium_text
-
-            else ->
-                com.example.beautystock.R.color.stock_available_text
+            quantity <= 5 -> R.color.stock_low_text
+            quantity <= 15 -> R.color.stock_medium_text
+            else -> R.color.stock_available_text
         }
 
         binding.txtStockBadge.setBackgroundResource(background)
-
-        binding.txtStockBadge.setTextColor(
-            getColor(textColor)
-        )
+        binding.txtStockBadge.setTextColor(getColor(textColor))
     }
 
     private fun mostrarConfirmacaoEliminar() {
@@ -173,9 +184,7 @@ class ProductDetailsActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
 
-            database
-                .productDao()
-                .deleteProduct(product)
+            database.productDao().deleteProduct(product)
 
             Toast.makeText(
                 this@ProductDetailsActivity,

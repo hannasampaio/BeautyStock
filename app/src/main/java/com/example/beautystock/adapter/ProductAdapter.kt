@@ -3,6 +3,7 @@ package com.example.beautystock.adapter
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -12,6 +13,12 @@ import com.example.beautystock.model.ProductModel
 import java.text.NumberFormat
 import java.util.Locale
 
+/**
+ * Adapter do RecyclerView que apresenta a lista de produtos.
+ *
+ * Usa ListAdapter com DiffUtil para atualizar apenas os elementos
+ * que mudaram, evitando redesenhar toda a lista.
+ */
 class ProductAdapter(
     private val onProductClick: (ProductModel) -> Unit
 ) : ListAdapter<ProductModel, ProductAdapter.ProductViewHolder>(
@@ -29,16 +36,10 @@ class ProductAdapter(
             false
         )
 
-        return ProductViewHolder(
-            binding = binding,
-            onProductClick = onProductClick
-        )
+        return ProductViewHolder(binding, onProductClick)
     }
 
-    override fun onBindViewHolder(
-        holder: ProductViewHolder,
-        position: Int
-    ) {
+    override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
         holder.bind(getItem(position))
     }
 
@@ -50,78 +51,80 @@ class ProductAdapter(
         fun bind(product: ProductModel) {
 
             binding.txtProductName.text = product.name
-            binding.txtProductCategory.text = product.category
 
-            binding.txtProductQuantity.text =
-                "Stock: ${product.quantity} un."
+            // Por baixo do nome mostramos a marca; quando não existe
+            // marca registada mostramos a categoria.
+            binding.txtProductCategory.text = product.brand.ifBlank {
+                product.category
+            }
+
+            binding.txtProductQuantity.text = "Stock: ${product.quantity} un."
 
             val currencyFormatter = NumberFormat.getCurrencyInstance(
                 Locale("pt", "PT")
             )
 
-            binding.txtProductPrice.text =
-                currencyFormatter.format(product.price)
+            binding.txtProductPrice.text = currencyFormatter.format(product.price)
 
-            val stockBackground = when {
-                product.quantity <= 5 -> {
-                    R.drawable.bg_stock_low
-                }
-
-                product.quantity <= 15 -> {
-                    R.drawable.bg_stock_medium
-                }
-
-                else -> {
-                    R.drawable.bg_stock_available
-                }
-            }
-
-            val stockTextColor = when {
-                product.quantity <= 5 -> {
-                    R.color.stock_low_text
-                }
-
-                product.quantity <= 15 -> {
-                    R.color.stock_medium_text
-                }
-
-                else -> {
-                    R.color.stock_available_text
-                }
-            }
-
-            binding.txtProductQuantity.setBackgroundResource(
-                stockBackground
-            )
-
-            binding.txtProductQuantity.setTextColor(
-                ContextCompat.getColor(
-                    binding.root.context,
-                    stockTextColor
-                )
-            )
+            mostrarImagem(product)
+            mostrarEstadoStock(product.quantity)
 
             binding.root.setOnClickListener {
                 onProductClick(product)
             }
         }
+
+        /** Mostra a fotografia do produto ou um ícone por omissão. */
+        private fun mostrarImagem(product: ProductModel) {
+
+            if (product.imageUri.isBlank()) {
+                binding.imgProduct.setImageResource(R.drawable.shopping_bag_24px)
+                return
+            }
+
+            try {
+                binding.imgProduct.setImageURI(product.imageUri.toUri())
+            } catch (erro: SecurityException) {
+                binding.imgProduct.setImageResource(R.drawable.shopping_bag_24px)
+            }
+        }
+
+        /**
+         * A cor da etiqueta de stock indica o nível de existências:
+         * vermelho até 5 unidades, laranja até 15 e verde acima disso.
+         */
+        private fun mostrarEstadoStock(quantity: Int) {
+
+            val background = when {
+                quantity <= 5 -> R.drawable.bg_stock_low
+                quantity <= 15 -> R.drawable.bg_stock_medium
+                else -> R.drawable.bg_stock_available
+            }
+
+            val textColor = when {
+                quantity <= 5 -> R.color.stock_low_text
+                quantity <= 15 -> R.color.stock_medium_text
+                else -> R.color.stock_available_text
+            }
+
+            binding.txtProductQuantity.setBackgroundResource(background)
+
+            binding.txtProductQuantity.setTextColor(
+                ContextCompat.getColor(binding.root.context, textColor)
+            )
+        }
     }
 
-    class ProductDiffCallback :
-        DiffUtil.ItemCallback<ProductModel>() {
+    class ProductDiffCallback : DiffUtil.ItemCallback<ProductModel>() {
 
         override fun areItemsTheSame(
             oldItem: ProductModel,
             newItem: ProductModel
-        ): Boolean {
-            return oldItem.id == newItem.id
-        }
+        ): Boolean = oldItem.id == newItem.id
 
         override fun areContentsTheSame(
             oldItem: ProductModel,
             newItem: ProductModel
-        ): Boolean {
-            return oldItem == newItem
-        }
+        ): Boolean = oldItem == newItem
     }
 }

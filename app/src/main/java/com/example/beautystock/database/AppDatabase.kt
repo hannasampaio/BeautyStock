@@ -9,9 +9,15 @@ import com.example.beautystock.dao.UserDao
 import com.example.beautystock.model.ProductModel
 import com.example.beautystock.model.UserModel
 
+/**
+ * Base de dados local (SQLite através do Room).
+ *
+ * Usa o padrão singleton para que exista apenas uma instância
+ * partilhada por toda a aplicação.
+ */
 @Database(
     entities = [UserModel::class, ProductModel::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -33,7 +39,11 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "beautystock_database"
-                ).build()
+                )
+                    // Ao mudar a versão da base de dados os dados de teste
+                    // anteriores são recriados de raiz.
+                    .fallbackToDestructiveMigration(true)
+                    .build()
 
                 INSTANCE = instance
 

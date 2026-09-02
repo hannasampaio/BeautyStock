@@ -4,62 +4,41 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Update
 import com.example.beautystock.model.ProductModel
 
+/**
+ * Operações de acesso à tabela de produtos.
+ */
 @Dao
 interface ProductDao {
 
     @Insert
-    suspend fun insertProduct(
-        product: ProductModel
-    )
+    suspend fun insertProduct(product: ProductModel)
 
-    @Query("SELECT * FROM products")
-    suspend fun getAllProducts(): List<ProductModel>
-
-    @Query(
-        """
-        SELECT * FROM products
-        WHERE id = :productId
-        LIMIT 1
-        """
-    )
-    suspend fun getProductById(
-        productId: Int
-    ): ProductModel?
-
-    @Query(
-        """
-        SELECT * FROM products
-        ORDER BY quantity ASC
-        """
-    )
-    suspend fun getProductsByQuantityAscending():
-            List<ProductModel>
-
-    @Query(
-        """
-        SELECT * FROM products
-        ORDER BY quantity DESC
-        """
-    )
-    suspend fun getProductsByQuantityDescending():
-            List<ProductModel>
-
-    @Query(
-        """
-        SELECT * FROM products
-        WHERE category = :category
-        """
-    )
-    suspend fun getProductsByCategory(
-        category: String
-    ): List<ProductModel>
+    @Update
+    suspend fun updateProduct(product: ProductModel)
 
     @Delete
-    suspend fun deleteProduct(
-        product: ProductModel
-    )
+    suspend fun deleteProduct(product: ProductModel)
+
+    @Query("SELECT * FROM products ORDER BY name COLLATE NOCASE ASC")
+    suspend fun getAllProducts(): List<ProductModel>
+
+    @Query("SELECT * FROM products WHERE id = :productId LIMIT 1")
+    suspend fun getProductById(productId: Int): ProductModel?
+
+    /** Produtos ordenados do menor para o maior stock. */
+    @Query("SELECT * FROM products ORDER BY quantity ASC")
+    suspend fun getProductsByQuantityAscending(): List<ProductModel>
+
+    /** Produtos ordenados do maior para o menor stock. */
+    @Query("SELECT * FROM products ORDER BY quantity DESC")
+    suspend fun getProductsByQuantityDescending(): List<ProductModel>
+
+    /** Produtos de uma categoria específica. */
+    @Query("SELECT * FROM products WHERE category = :category ORDER BY name COLLATE NOCASE ASC")
+    suspend fun getProductsByCategory(category: String): List<ProductModel>
 
     @Query("SELECT COUNT(*) FROM products")
     suspend fun countProducts(): Int

@@ -13,10 +13,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.BeautyStock">
 
+        <!-- Ecrã de arranque: é o ponto de entrada da aplicação. -->
         <activity
-            android:name=".activities.LoginActivity"
+            android:name=".activities.SplashActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:theme="@style/Theme.BeautyStock">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -25,6 +26,11 @@
             </intent-filter>
 
         </activity>
+
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".activities.MainActivity"
