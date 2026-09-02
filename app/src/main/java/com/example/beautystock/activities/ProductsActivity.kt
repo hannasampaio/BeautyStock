@@ -8,18 +8,20 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.beautystock.R
 import com.example.beautystock.adapter.ProductAdapter
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.databinding.ActivityProductsBinding
 import com.example.beautystock.model.ProductModel
 import com.example.beautystock.util.Categories
+import com.google.android.material.chip.Chip
 import kotlinx.coroutines.launch
 
 /**
  * Ecrã de consulta de produtos.
  *
- * Permite pesquisar por texto, filtrar por categoria e ordenar
- * os produtos pela quantidade em stock.
+ * Permite pesquisar por texto, filtrar por categoria através da
+ * barra de chips e ordenar os produtos pela quantidade em stock.
  */
 class ProductsActivity : AppCompatActivity() {
 
@@ -27,17 +29,21 @@ class ProductsActivity : AppCompatActivity() {
     private lateinit var database: AppDatabase
     private lateinit var productAdapter: ProductAdapter
 
-    /** Todos os produtos existentes na base de dados. */
-    private var allProducts: List<ProductModel> = emptyList()
+    /** Produtos devolvidos pela base de dados para o filtro atual. */
+    private var loadedProducts: List<ProductModel> = emptyList()
 
-    /** Categoria atualmente selecionada ("Todas" quando não há filtro). */
+    /** Categoria selecionada ("Todas" quando não há filtro). */
     private var selectedCategory: String = Categories.ALL
 
     /** Ordenação atualmente aplicada. */
     private var selectedOrder: Order = Order.NAME
 
     /** Tipos de ordenação disponíveis. */
-    private enum class Order { NAME, QUANTITY_ASC, QUANTITY_DESC }
+    private enum class Order(val label: String) {
+        NAME("Nome (A–Z)"),
+        QUANTITY_ASC("Stock: menor primeiro"),
+        QUANTITY_DESC("Stock: maior primeiro")
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,12 +54,8 @@ class ProductsActivity : AppCompatActivity() {
         database = AppDatabase.getDatabase(this)
 
         configurarRecyclerView()
+        configurarCategorias()
         configurarEventos()
-
-        // O ecrã inicial pode pedir para abrir logo o filtro de categorias.
-        if (intent.getBooleanExtra(EXTRA_OPEN_CATEGORY_FILTER, false)) {
-            binding.root.post { mostrarFiltroCategorias() }
-        }
     }
 
     override fun onResume() {
@@ -82,65 +84,94 @@ class ProductsActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Cria a barra de categorias. A primeira opção é "Todas", que
+     * remove o filtro e volta a mostrar todos os produtos.
+     */
+    private fun configurarCategorias() {
+
+        Categories.LIST_WITH_ALL.forEach { category ->
+
+            val chip = layoutInflater.inflate(
+                R.layout.item_chip_category,
+                binding.chipGroupCategories,
+                false
+            ) as Chip
+
+            chip.text = category
+            chip.isChecked = category == selectedCategory
+
+            chip.setOnClickListener {
+                selectedCategory = category
+                carregarProdutos()
+            }
+
+            binding.chipGroupCategories.addView(chip)
+        }
+    }
+
     private fun configurarEventos() {
 
         binding.btnBack.setOnClickListener {
-            finish()
+            voltarAoInicio()
         }
 
         binding.btnAddProduct.setOnClickListener {
             startActivity(Intent(this, AddProductActivity::class.java))
         }
 
-        // Pesquisa em tempo real enquanto o utilizador escreve.
+        // A pesquisa reage a cada letra escrita.
         binding.edtSearch.addTextChangedListener(
-            onTextChanged = { _, _, _, _ -> aplicarFiltros() }
+            onTextChanged = { _, _, _, _ -> aplicarPesquisaEOrdenacao() }
         )
 
-        binding.edtSearch.setOnEditorActionListener { _, _, _ ->
-            aplicarFiltros()
-            true
-        }
+        binding.btnFilter.setOnClickListener { mostrarOpcoesOrdenacao() }
+        binding.btnSort.setOnClickListener { mostrarOpcoesOrdenacao() }
 
-        binding.layoutSearch.setEndIconOnClickListener {
-            aplicarFiltros()
-        }
-
-        binding.btnFilter.setOnClickListener {
-            mostrarMenuFiltros()
-        }
+        binding.btnSort.text = selectedOrder.label
     }
 
-    /** Lê os produtos guardados e aplica os filtros ativos. */
+    private fun voltarAoInicio() {
+
+        val intent = Intent(this, MainActivity::class.java)
+
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+        startActivity(intent)
+        finish()
+    }
+
+    /**
+     * Lê os produtos da base de dados. Quando existe uma categoria
+     * selecionada, a filtragem é feita na própria consulta SQL.
+     */
     private fun carregarProdutos() {
 
         lifecycleScope.launch {
 
             val dao = database.productDao()
 
-            // Quando existe uma categoria selecionada, o filtro é feito
-            // na própria consulta à base de dados.
-            allProducts = if (selectedCategory == Categories.ALL) {
+            loadedProducts = if (selectedCategory == Categories.ALL) {
                 dao.getAllProducts()
             } else {
                 dao.getProductsByCategory(selectedCategory)
             }
 
-            aplicarFiltros()
+            aplicarPesquisaEOrdenacao()
         }
     }
 
-    /** Aplica a pesquisa por texto e a ordenação escolhida. */
-    private fun aplicarFiltros() {
+    /** Aplica o texto pesquisado e a ordenação escolhida. */
+    private fun aplicarPesquisaEOrdenacao() {
 
         val search = binding.edtSearch.text?.toString()?.trim().orEmpty()
 
         val filtered = if (search.isBlank()) {
-            allProducts
+            loadedProducts
         } else {
-            allProducts.filter { product ->
+            loadedProducts.filter { product ->
                 product.name.contains(search, ignoreCase = true) ||
-                        product.brand.contains(search, ignoreCase = true) ||
                         product.category.contains(search, ignoreCase = true)
             }
         }
@@ -160,10 +191,18 @@ class ProductsActivity : AppCompatActivity() {
 
         val vazio = products.isEmpty()
 
+        binding.txtResultCount.text = when (products.size) {
+            1 -> "1 produto"
+            else -> "${products.size} produtos"
+        }
+
         binding.txtEmpty.text = when {
-            !vazio -> ""
             selectedCategory != Categories.ALL ->
-                "Não existem produtos na categoria \"$selectedCategory\"."
+                "Não existem produtos em \"$selectedCategory\"."
+
+            binding.edtSearch.text?.isNotBlank() == true ->
+                "Nenhum produto corresponde à pesquisa."
+
             else ->
                 "Ainda não existem produtos registados."
         }
@@ -172,92 +211,24 @@ class ProductsActivity : AppCompatActivity() {
 
         binding.recyclerProducts.visibility =
             if (vazio) View.GONE else View.VISIBLE
-
-        // O título mostra qual o filtro ativo.
-        binding.txtTitle.text = if (selectedCategory == Categories.ALL) {
-            "Produtos"
-        } else {
-            selectedCategory
-        }
-    }
-
-    /** Menu com as duas opções pedidas: filtrar e ordenar. */
-    private fun mostrarMenuFiltros() {
-
-        val opcoes = arrayOf(
-            "Filtrar por categoria",
-            "Ordenar por stock"
-        )
-
-        AlertDialog.Builder(this)
-            .setTitle("Opções")
-            .setItems(opcoes) { _, posicao ->
-                when (posicao) {
-                    0 -> mostrarFiltroCategorias()
-                    1 -> mostrarOpcoesOrdenacao()
-                }
-            }
-            .show()
-    }
-
-    /**
-     * Diálogo de filtragem por categoria.
-     *
-     * A primeira opção é "Todas", que remove o filtro aplicado e
-     * volta a mostrar todos os produtos.
-     */
-    private fun mostrarFiltroCategorias() {
-
-        val categorias = Categories.LIST_WITH_ALL.toTypedArray()
-
-        val selecionada = categorias.indexOf(selectedCategory)
-
-        AlertDialog.Builder(this)
-            .setTitle("Filtrar por categoria")
-            .setSingleChoiceItems(categorias, selecionada) { dialog, posicao ->
-
-                selectedCategory = categorias[posicao]
-
-                dialog.dismiss()
-                carregarProdutos()
-            }
-            .setNegativeButton("Cancelar", null)
-            .show()
     }
 
     /** Diálogo de ordenação pela quantidade em stock. */
     private fun mostrarOpcoesOrdenacao() {
 
-        val opcoes = arrayOf(
-            "Nome (A–Z)",
-            "Stock: menor primeiro",
-            "Stock: maior primeiro"
-        )
-
-        val selecionada = when (selectedOrder) {
-            Order.NAME -> 0
-            Order.QUANTITY_ASC -> 1
-            Order.QUANTITY_DESC -> 2
-        }
+        val opcoes = Order.entries.map { it.label }.toTypedArray()
 
         AlertDialog.Builder(this)
             .setTitle("Ordenar produtos")
-            .setSingleChoiceItems(opcoes, selecionada) { dialog, posicao ->
+            .setSingleChoiceItems(opcoes, selectedOrder.ordinal) { dialog, posicao ->
 
-                selectedOrder = when (posicao) {
-                    1 -> Order.QUANTITY_ASC
-                    2 -> Order.QUANTITY_DESC
-                    else -> Order.NAME
-                }
+                selectedOrder = Order.entries[posicao]
+                binding.btnSort.text = selectedOrder.label
 
                 dialog.dismiss()
-                aplicarFiltros()
+                aplicarPesquisaEOrdenacao()
             }
             .setNegativeButton("Cancelar", null)
             .show()
-    }
-
-    companion object {
-        const val EXTRA_OPEN_CATEGORY_FILTER = "extra_open_category_filter"
     }
 }

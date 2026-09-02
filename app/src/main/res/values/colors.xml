@@ -1,24 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Identidade -->
     <color name="beauty_primary">#8B5CF6</color>
     <color name="beauty_primary_dark">#6D3EDB</color>
     <color name="beauty_primary_light">#EDE7FF</color>
     <color name="beauty_background">#FAF9FF</color>
     <color name="beauty_surface">#FFFFFF</color>
+    <color name="beauty_wash">#F6F2FF</color>
 
+    <!-- Texto -->
     <color name="beauty_text_primary">#201A2B</color>
     <color name="beauty_text_secondary">#746D80</color>
+    <color name="beauty_text_muted">#9C94A8</color>
 
     <color name="beauty_border">#E8E3F0</color>
+    <color name="beauty_border_soft">#F0ECF6</color>
     <color name="beauty_success">#38A169</color>
     <color name="beauty_warning">#F59E0B</color>
     <color name="beauty_danger">#E25353</color>
 
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="stock_available_text">#249447</color>
-    <color name="stock_medium_text">#E67E22</color>
+
+    <!-- Níveis de stock -->
+    <color name="stock_available_text">#1F8443</color>
+    <color name="stock_medium_text">#B96A12</color>
     <color name="stock_low_text">#D64545</color>
+
+    <!-- Aviso de stock baixo -->
+    <color name="alert_background">#FFF3E0</color>
+    <color name="alert_text">#8A4B10</color>
+    <color name="alert_text_soft">#A9702E</color>
+
+    <!-- Ação destrutiva -->
+    <color name="danger_background">#FDECEC</color>
 
 </resources>

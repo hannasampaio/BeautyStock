@@ -7,14 +7,13 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.databinding.ActivityProductDetailsBinding
 import com.example.beautystock.model.ProductModel
+import com.example.beautystock.util.Money
 import com.example.beautystock.util.ProductImage
+import com.example.beautystock.util.StockLevel
 import kotlinx.coroutines.launch
-import java.text.NumberFormat
-import java.util.Locale
 
 /**
  * Ecrã com os detalhes de um produto, com opções para
@@ -55,15 +54,12 @@ class ProductDetailsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
 
-        // Recarrega sempre os dados para refletir edições feitas
-        // no ecrã de edição.
+        // Recarrega os dados para refletir alterações feitas na edição.
         carregarProduto()
     }
 
     private fun configurarEventos() {
 
-        // O clique é registado no botão e no círculo que o rodeia,
-        // para que qualquer toque na área funcione.
         val voltar = View.OnClickListener { voltarAoInicio() }
 
         binding.btnBack.setOnClickListener(voltar)
@@ -125,54 +121,25 @@ class ProductDetailsActivity : AppCompatActivity() {
     private fun mostrarProduto(product: ProductModel) {
 
         binding.txtProductName.text = product.name
-
-        binding.txtProductCategoryTop.text = product.brand.ifBlank {
-            product.category
-        }
-
+        binding.txtProductCategoryTop.text = product.category
         binding.txtCategoryValue.text = product.category
 
-        binding.txtBrandValue.text = product.brand.ifBlank { "Não registada" }
+        binding.txtProductPrice.text = Money.format(product.price)
+        binding.txtPriceValue.text = Money.format(product.price)
 
         binding.txtQuantityValue.text = "${product.quantity} unidades"
+        binding.txtStockBadge.text = "Stock: ${product.quantity} un."
 
-        binding.txtStockBadge.text = "Stock: ${product.quantity} unidades"
+        // Quanto vale, no total, o stock existente deste produto.
+        binding.txtStockValue.text =
+            Money.format(product.price * product.quantity)
 
         binding.txtDescriptionValue.text = product.description.ifBlank {
             "Sem descrição registada."
         }
 
-        val formatter = NumberFormat.getCurrencyInstance(Locale("pt", "PT"))
-        val formattedPrice = formatter.format(product.price)
-
-        binding.txtProductPrice.text = formattedPrice
-        binding.txtPriceValue.text = formattedPrice
-
-        mostrarImagem(product)
-        atualizarEstadoStock(product.quantity)
-    }
-
-    private fun mostrarImagem(product: ProductModel) {
         ProductImage.load(binding.imgProduct, product.imageUri)
-    }
-
-    /** Colore a etiqueta de stock consoante o nível de existências. */
-    private fun atualizarEstadoStock(quantity: Int) {
-
-        val background = when {
-            quantity <= 5 -> R.drawable.bg_stock_low
-            quantity <= 15 -> R.drawable.bg_stock_medium
-            else -> R.drawable.bg_stock_available
-        }
-
-        val textColor = when {
-            quantity <= 5 -> R.color.stock_low_text
-            quantity <= 15 -> R.color.stock_medium_text
-            else -> R.color.stock_available_text
-        }
-
-        binding.txtStockBadge.setBackgroundResource(background)
-        binding.txtStockBadge.setTextColor(getColor(textColor))
+        StockLevel.apply(binding.txtStockBadge, product.quantity)
     }
 
     private fun mostrarConfirmacaoEliminar() {

@@ -1,95 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<com.google.android.material.card.MaterialCardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- Linha da lista de produtos. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
-    app:cardBackgroundColor="@color/beauty_surface"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
-    app:strokeColor="@color/beauty_border"
-    app:strokeWidth="1dp">
+    android:layout_marginBottom="11dp"
+    android:background="@drawable/bg_row"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
 
+    <!-- IMAGEM -->
+    <FrameLayout
+        android:layout_width="94dp"
+        android:layout_height="94dp"
+        android:background="@drawable/bg_product_image">
+
+        <ImageView
+            android:id="@+id/imgProduct"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_gravity="center"
+            android:contentDescription="Imagem do produto"
+            android:scaleType="fitCenter"
+            android:src="@drawable/shopping_bag_24px" />
+
+    </FrameLayout>
+
+    <!-- TEXTOS -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="96dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="12dp">
-
-        <FrameLayout
-            android:layout_width="82dp"
-            android:layout_height="82dp"
-            android:background="@drawable/bg_product_image">
-
-            <ImageView
-                android:id="@+id/imgProduct"
-                android:layout_width="74dp"
-                android:layout_height="74dp"
-                android:layout_gravity="center"
-                android:contentDescription="Imagem do produto"
-                android:scaleType="fitCenter"
-                android:src="@drawable/shopping_bag_24px" />
-
-        </FrameLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/txtProductName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="Sérum Hidratante"
-                android:textColor="@color/beauty_text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/txtProductCategory"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="Cuidados de rosto"
-                android:textColor="@color/beauty_text_secondary"
-                android:textSize="11sp" />
-
-            <TextView
-                android:id="@+id/txtProductPrice"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="7dp"
-                android:text="14,90 €"
-                android:textColor="@color/beauty_text_primary"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-        </LinearLayout>
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
         <TextView
-            android:id="@+id/txtProductQuantity"
+            android:id="@+id/txtProductName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Nome do produto"
+            android:textColor="@color/beauty_text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtProductCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Categoria"
+            android:textColor="@color/beauty_text_secondary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/txtProductPrice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_stock_available"
-            android:paddingStart="9dp"
-            android:paddingTop="5dp"
-            android:paddingEnd="9dp"
-            android:paddingBottom="5dp"
-            android:text="Stock: 12 un."
-            android:textColor="@color/stock_available_text"
-            android:textSize="10sp"
+            android:layout_marginTop="9dp"
+            android:text="0,00 €"
+            android:textColor="@color/beauty_text_primary"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
     </LinearLayout>
 
-</com.google.android.material.card.MaterialCardView>
+    <!-- NÍVEL DE STOCK -->
+    <TextView
+        android:id="@+id/txtProductQuantity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:background="@drawable/bg_stock_available"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="6dp"
+        android:text="0 un."
+        android:textColor="@color/stock_available_text"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

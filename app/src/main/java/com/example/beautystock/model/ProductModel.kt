@@ -21,12 +21,9 @@ data class ProductModel(
 
     val price: Double,
 
-    /** Marca do produto. Campo opcional. */
-    val brand: String = "",
-
     /** Descrição livre do produto. Campo opcional. */
     val description: String = "",
 
-    /** URI da imagem escolhida pelo utilizador. Vazio quando não existe. */
+    /** Imagem do produto: um URI da galeria ou uma imagem da aplicação. */
     val imageUri: String = ""
 )

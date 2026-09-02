@@ -176,7 +176,6 @@ class AddProductActivity : AppCompatActivity() {
 
             binding.edtProductName.setText(product.name)
             binding.autoCategory.setText(product.category, false)
-            binding.edtBrand.setText(product.brand)
             binding.edtPrice.setText(product.price.toString())
             binding.edtQuantity.setText(product.quantity.toString())
             binding.edtDescription.setText(product.description)
@@ -205,7 +204,6 @@ class AddProductActivity : AppCompatActivity() {
 
         val name = binding.edtProductName.text?.toString()?.trim().orEmpty()
         val category = binding.autoCategory.text?.toString()?.trim().orEmpty()
-        val brand = binding.edtBrand.text?.toString()?.trim().orEmpty()
         val priceText = binding.edtPrice.text?.toString()?.trim()
             .orEmpty()
             .replace(",", ".")
@@ -264,7 +262,6 @@ class AddProductActivity : AppCompatActivity() {
             category = category,
             quantity = quantity,
             price = price,
-            brand = brand,
             description = description,
             imageUri = imagemAtual
         )
@@ -318,7 +315,6 @@ class AddProductActivity : AppCompatActivity() {
         preferences.edit()
             .putString("name", binding.edtProductName.text?.toString())
             .putString("category", binding.autoCategory.text?.toString())
-            .putString("brand", binding.edtBrand.text?.toString())
             .putString("price", binding.edtPrice.text?.toString())
             .putString("quantity", binding.edtQuantity.text?.toString())
             .putString("description", binding.edtDescription.text?.toString())
@@ -332,7 +328,6 @@ class AddProductActivity : AppCompatActivity() {
 
         binding.edtProductName.setText(preferences.getString("name", ""))
         binding.autoCategory.setText(preferences.getString("category", ""), false)
-        binding.edtBrand.setText(preferences.getString("brand", ""))
         binding.edtPrice.setText(preferences.getString("price", ""))
         binding.edtQuantity.setText(preferences.getString("quantity", ""))
         binding.edtDescription.setText(preferences.getString("description", ""))

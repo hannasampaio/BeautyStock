@@ -13,14 +13,14 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingStart="20dp"
-        android:paddingTop="24dp"
+        android:paddingTop="18dp"
         android:paddingEnd="20dp"
-        android:paddingBottom="4dp">
+        android:paddingBottom="24dp">
 
         <!-- CABEÇALHO -->
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="50dp">
+            android:layout_height="46dp">
 
             <ImageButton
                 android:id="@+id/btnMenu"
@@ -41,422 +41,439 @@
                 android:orientation="horizontal">
 
                 <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="7dp"
                     android:adjustViewBounds="true"
-                    android:contentDescription="Logo BeautyStock"
+                    android:contentDescription="Logótipo BeautyStock"
                     android:src="@drawable/logo" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="BeautyStock"
-                    android:textColor="@color/beauty_primary"
-                    android:textSize="18sp"
+                    android:textColor="@color/beauty_primary_dark"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
 
             </LinearLayout>
 
-            <FrameLayout
+            <ImageButton
+                android:id="@+id/btnNotifications"
                 android:layout_width="44dp"
                 android:layout_height="44dp"
-                android:layout_gravity="end|center_vertical">
-
-                <ImageButton
-                    android:id="@+id/btnNotifications"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Notificações"
-                    android:padding="10dp"
-                    android:src="@drawable/notifications_24px"
-                    app:tint="@color/beauty_text_primary" />
-
-            </FrameLayout>
+                android:layout_gravity="end|center_vertical"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Alertas de stock"
+                android:padding="10dp"
+                android:src="@drawable/notifications_24px"
+                app:tint="@color/beauty_text_primary" />
 
         </FrameLayout>
 
         <!-- SAUDAÇÃO -->
         <TextView
             android:id="@+id/txtWelcome"
+            style="@style/BeautyDisplay"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="26dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Olá, Administrador!"
-            android:textColor="@color/beauty_text_primary"
-            android:textSize="25sp"
-            android:textStyle="bold"
-            app:autoSizeMaxTextSize="25sp"
-            app:autoSizeMinTextSize="20sp"
+            android:text="Olá, Administrador"
+            app:autoSizeMaxTextSize="30sp"
+            app:autoSizeMinTextSize="22sp"
             app:autoSizeStepGranularity="1sp"
             app:autoSizeTextType="uniform" />
 
         <TextView
             android:id="@+id/txtGreetingMessage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Boa tarde! Que bom vê-la novamente."
-            android:textColor="@color/beauty_text_secondary"
-            android:textSize="13sp" />
-
-        <!-- CARD DE RESUMO -->
-        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
-            app:cardBackgroundColor="@color/beauty_surface"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="2dp"
-            app:strokeColor="@color/beauty_border"
-            app:strokeWidth="1dp">
+            android:layout_marginTop="7dp"
+            android:text="Boa tarde. Aqui está o seu stock hoje."
+            android:textColor="@color/beauty_text_secondary"
+            android:textSize="14sp" />
+
+        <!-- RESUMO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                style="@style/BeautyOverline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Resumo de hoje" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Resumo de hoje"
-                    android:textColor="@color/beauty_text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
+                <!-- PRODUTOS -->
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:orientation="horizontal">
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_stat_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                    <!-- PRODUTOS -->
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="112dp"
-                        android:layout_marginEnd="6dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_stat_card"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="14dp"
-                        android:paddingTop="12dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="12dp">
+                        android:orientation="horizontal">
 
-                        <LinearLayout
+                        <TextView
+                            android:id="@+id/txtProductCount"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/txtProductCount"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="0"
-                                android:textColor="@color/beauty_text_primary"
-                                android:textSize="28sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:maxLines="2"
-                                android:text="Produtos&#10;registados"
-                                android:textColor="@color/beauty_text_primary"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
-
-                        </LinearLayout>
+                            android:text="0"
+                            android:textColor="@color/beauty_text_primary"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
 
                         <FrameLayout
-                            android:layout_width="42dp"
-                            android:layout_height="42dp"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
                             android:background="@drawable/bg_circle_icon">
 
                             <ImageView
-                                android:layout_width="26dp"
-                                android:layout_height="26dp"
+                                android:layout_width="21dp"
+                                android:layout_height="21dp"
                                 android:layout_gravity="center"
-                                android:contentDescription="Produtos registados"
+                                android:contentDescription="Produtos"
                                 android:src="@drawable/local_mall_24px"
-                                app:tint="@color/beauty_primary" />
+                                app:tint="@color/beauty_primary_dark" />
 
                         </FrameLayout>
 
                     </LinearLayout>
 
-                    <!-- CATEGORIAS -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="112dp"
-                        android:layout_marginStart="6dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_stat_card"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="14dp"
-                        android:paddingTop="12dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="12dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Produtos registados"
+                        android:textColor="@color/beauty_text_secondary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
 
-                        <LinearLayout
+                </LinearLayout>
+
+                <!-- CATEGORIAS -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_stat_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/txtCategoryCount"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/txtCategoryCount"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="6"
-                                android:textColor="@color/beauty_text_primary"
-                                android:textSize="28sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:text="Categorias"
-                                android:textColor="@color/beauty_text_primary"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
-
-                        </LinearLayout>
+                            android:text="6"
+                            android:textColor="@color/beauty_text_primary"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
 
                         <FrameLayout
-                            android:layout_width="42dp"
-                            android:layout_height="42dp"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
                             android:background="@drawable/bg_circle_icon">
 
                             <ImageView
-                                android:layout_width="26dp"
-                                android:layout_height="26dp"
+                                android:layout_width="21dp"
+                                android:layout_height="21dp"
                                 android:layout_gravity="center"
                                 android:contentDescription="Categorias"
                                 android:src="@drawable/shoppingmode_24px"
-                                app:tint="@color/beauty_primary" />
+                                app:tint="@color/beauty_primary_dark" />
 
                         </FrameLayout>
 
                     </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Categorias ativas"
+                        android:textColor="@color/beauty_text_secondary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
 
                 </LinearLayout>
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- AVISO DE STOCK BAIXO -->
+        <LinearLayout
+            android:id="@+id/cardLowStock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_alert"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Aviso"
+                android:src="@drawable/notifications_active_24px"
+                app:tint="@color/stock_medium_text" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtLowStockTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Produtos com stock baixo"
+                    android:textColor="@color/alert_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtLowStockNames"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:text=""
+                    android:textColor="@color/alert_text_soft"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
 
         <!-- AÇÕES RÁPIDAS -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="36dp"
+            android:layout_marginTop="28dp"
             android:text="Ações rápidas"
             android:textColor="@color/beauty_text_primary"
-            android:textSize="18sp"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
         <LinearLayout
+            android:id="@+id/cardAddProduct"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:orientation="horizontal">
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_row"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
 
-            <!-- REGISTAR PRODUTO -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardAddProduct"
+            <FrameLayout
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_circle_icon">
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Registar produto"
+                    android:src="@drawable/shopping_bag_24px"
+                    app:tint="@color/beauty_primary_dark" />
+
+            </FrameLayout>
+
+            <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="175dp"
-                android:layout_marginEnd="5dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
                 android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="@color/beauty_surface"
-                app:cardCornerRadius="17dp"
-                app:cardElevation="2dp"
-                app:strokeColor="@color/beauty_border"
-                app:strokeWidth="1dp">
+                android:orientation="vertical">
 
-                <LinearLayout
+                <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="7dp">
+                    android:layout_height="wrap_content"
+                    android:text="Registar produto"
+                    android:textColor="@color/beauty_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
-                    <FrameLayout
-                        android:layout_width="46dp"
-                        android:layout_height="46dp"
-                        android:background="@drawable/bg_circle_icon">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Adicionar um novo cosmético"
+                    android:textColor="@color/beauty_text_secondary"
+                    android:textSize="13sp" />
 
-                        <ImageView
-                            android:layout_width="29dp"
-                            android:layout_height="29dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Registar produto"
-                            android:src="@drawable/shopping_bag_24px"
-                            app:tint="@color/beauty_primary" />
+            </LinearLayout>
 
-                    </FrameLayout>
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="Abrir"
+                android:src="@drawable/chevron_right_24px"
+                app:tint="@color/beauty_text_muted" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:gravity="center"
-                        android:text="Registar&#10;produto"
-                        android:textColor="@color/beauty_text_primary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+        </LinearLayout>
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
-                        android:gravity="center"
-                        android:maxLines="2"
-                        android:text="Adicionar novo cosmético"
-                        android:textColor="@color/beauty_text_secondary"
-                        android:textSize="9sp" />
+        <LinearLayout
+            android:id="@+id/cardViewProducts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:background="@drawable/bg_row"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
 
-                </LinearLayout>
+            <FrameLayout
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_circle_icon">
 
-            </com.google.android.material.card.MaterialCardView>
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Consultar produtos"
+                    android:src="@drawable/list_alt_24px"
+                    app:tint="@color/beauty_primary_dark" />
 
-            <!-- CONSULTAR PRODUTOS -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardViewProducts"
+            </FrameLayout>
+
+            <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="175dp"
-                android:layout_marginStart="5dp"
-                android:layout_marginEnd="5dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
                 android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="@color/beauty_surface"
-                app:cardCornerRadius="17dp"
-                app:cardElevation="2dp"
-                app:strokeColor="@color/beauty_border"
-                app:strokeWidth="1dp">
+                android:orientation="vertical">
 
-                <LinearLayout
+                <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="7dp">
+                    android:layout_height="wrap_content"
+                    android:text="Consultar produtos"
+                    android:textColor="@color/beauty_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
-                    <FrameLayout
-                        android:layout_width="46dp"
-                        android:layout_height="46dp"
-                        android:background="@drawable/bg_circle_icon">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Ver, pesquisar e gerir o stock"
+                    android:textColor="@color/beauty_text_secondary"
+                    android:textSize="13sp" />
 
-                        <ImageView
-                            android:layout_width="29dp"
-                            android:layout_height="29dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Consultar produtos"
-                            android:src="@drawable/list_alt_24px"
-                            app:tint="@color/beauty_primary" />
+            </LinearLayout>
 
-                    </FrameLayout>
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="Abrir"
+                android:src="@drawable/chevron_right_24px"
+                app:tint="@color/beauty_text_muted" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:gravity="center"
-                        android:text="Consultar&#10;produtos"
-                        android:textColor="@color/beauty_text_primary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+        </LinearLayout>
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
-                        android:gravity="center"
-                        android:maxLines="2"
-                        android:text="Visualizar e gerir stock"
-                        android:textColor="@color/beauty_text_secondary"
-                        android:textSize="9sp" />
+        <LinearLayout
+            android:id="@+id/cardCategories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:background="@drawable/bg_row"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
 
-                </LinearLayout>
+            <FrameLayout
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_circle_icon">
 
-            </com.google.android.material.card.MaterialCardView>
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Categorias"
+                    android:src="@drawable/folder_24px"
+                    app:tint="@color/beauty_primary_dark" />
 
-            <!-- CATEGORIAS -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardCategories"
+            </FrameLayout>
+
+            <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="175dp"
-                android:layout_marginStart="5dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
                 android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="@color/beauty_surface"
-                app:cardCornerRadius="17dp"
-                app:cardElevation="2dp"
-                app:strokeColor="@color/beauty_border"
-                app:strokeWidth="1dp">
+                android:orientation="vertical">
 
-                <LinearLayout
+                <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="7dp">
+                    android:layout_height="wrap_content"
+                    android:text="Filtrar por categoria"
+                    android:textColor="@color/beauty_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
-                    <FrameLayout
-                        android:layout_width="46dp"
-                        android:layout_height="46dp"
-                        android:background="@drawable/bg_circle_icon">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Ver só uma família de produtos"
+                    android:textColor="@color/beauty_text_secondary"
+                    android:textSize="13sp" />
 
-                        <ImageView
-                            android:layout_width="29dp"
-                            android:layout_height="29dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Categorias"
-                            android:src="@drawable/folder_24px"
-                            app:tint="@color/beauty_primary" />
+            </LinearLayout>
 
-                    </FrameLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:gravity="center"
-                        android:text="Categorias"
-                        android:textColor="@color/beauty_text_primary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
-                        android:gravity="center"
-                        android:maxLines="2"
-                        android:text="Gerir categorias de produtos"
-                        android:textColor="@color/beauty_text_secondary"
-                        android:textSize="9sp" />
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="Abrir"
+                android:src="@drawable/chevron_right_24px"
+                app:tint="@color/beauty_text_muted" />
 
         </LinearLayout>
 

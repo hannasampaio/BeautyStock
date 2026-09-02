@@ -2,16 +2,14 @@ package com.example.beautystock.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.beautystock.R
 import com.example.beautystock.databinding.ItemProductBinding
 import com.example.beautystock.model.ProductModel
+import com.example.beautystock.util.Money
 import com.example.beautystock.util.ProductImage
-import java.text.NumberFormat
-import java.util.Locale
+import com.example.beautystock.util.StockLevel
 
 /**
  * Adapter do RecyclerView que apresenta a lista de produtos.
@@ -51,57 +49,16 @@ class ProductAdapter(
         fun bind(product: ProductModel) {
 
             binding.txtProductName.text = product.name
+            binding.txtProductCategory.text = product.category
+            binding.txtProductPrice.text = Money.format(product.price)
+            binding.txtProductQuantity.text = "${product.quantity} un."
 
-            // Por baixo do nome mostramos a marca; quando não existe
-            // marca registada mostramos a categoria.
-            binding.txtProductCategory.text = product.brand.ifBlank {
-                product.category
-            }
-
-            binding.txtProductQuantity.text = "Stock: ${product.quantity} un."
-
-            val currencyFormatter = NumberFormat.getCurrencyInstance(
-                Locale("pt", "PT")
-            )
-
-            binding.txtProductPrice.text = currencyFormatter.format(product.price)
-
-            mostrarImagem(product)
-            mostrarEstadoStock(product.quantity)
+            ProductImage.load(binding.imgProduct, product.imageUri)
+            StockLevel.apply(binding.txtProductQuantity, product.quantity)
 
             binding.root.setOnClickListener {
                 onProductClick(product)
             }
-        }
-
-        /** Mostra a fotografia do produto ou um ícone por omissão. */
-        private fun mostrarImagem(product: ProductModel) {
-            ProductImage.load(binding.imgProduct, product.imageUri)
-        }
-
-        /**
-         * A cor da etiqueta de stock indica o nível de existências:
-         * vermelho até 5 unidades, laranja até 15 e verde acima disso.
-         */
-        private fun mostrarEstadoStock(quantity: Int) {
-
-            val background = when {
-                quantity <= 5 -> R.drawable.bg_stock_low
-                quantity <= 15 -> R.drawable.bg_stock_medium
-                else -> R.drawable.bg_stock_available
-            }
-
-            val textColor = when {
-                quantity <= 5 -> R.color.stock_low_text
-                quantity <= 15 -> R.color.stock_medium_text
-                else -> R.color.stock_available_text
-            }
-
-            binding.txtProductQuantity.setBackgroundResource(background)
-
-            binding.txtProductQuantity.setTextColor(
-                ContextCompat.getColor(binding.root.context, textColor)
-            )
         }
     }
 
