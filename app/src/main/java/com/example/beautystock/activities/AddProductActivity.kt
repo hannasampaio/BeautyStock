@@ -113,9 +113,12 @@ class AddProductActivity : AppCompatActivity() {
 
     private fun configurarEventos() {
 
-        binding.btnBack.setOnClickListener {
-            finish()
-        }
+        // O clique é registado no botão e no círculo que o rodeia,
+        // para que qualquer toque na área funcione.
+        val voltar = View.OnClickListener { finish() }
+
+        binding.btnBack.setOnClickListener(voltar)
+        binding.wrapperBack.setOnClickListener(voltar)
 
         binding.btnCancel.setOnClickListener {
             limparRascunho()

@@ -53,19 +53,17 @@
 
                 <!-- BOTÃO HOME -->
                 <FrameLayout
+                    android:id="@+id/wrapperBack"
                     android:layout_width="42dp"
                     android:layout_height="42dp"
                     android:layout_gravity="end|center_vertical"
-                    android:background="@drawable/bg_circle_icon"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:foreground="?attr/selectableItemBackgroundBorderless">
+                    android:background="@drawable/bg_circle_icon">
 
                     <ImageButton
                         android:id="@+id/btnBack"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@android:color/transparent"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="Voltar ao Dashboard"
                         android:padding="9dp"
                         android:src="@drawable/home_24px"
@@ -113,14 +111,14 @@
                     android:orientation="horizontal">
 
                     <FrameLayout
-                        android:layout_width="90dp"
-                        android:layout_height="110dp"
+                        android:layout_width="126dp"
+                        android:layout_height="150dp"
                         android:background="@drawable/bg_product_image">
 
                         <ImageView
                             android:id="@+id/imgProduct"
-                            android:layout_width="66dp"
-                            android:layout_height="86dp"
+                            android:layout_width="114dp"
+                            android:layout_height="138dp"
                             android:layout_gravity="center"
                             android:contentDescription="Imagem do produto"
                             android:scaleType="fitCenter"

@@ -2,6 +2,7 @@ package com.example.beautystock.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -61,9 +62,12 @@ class ProductDetailsActivity : AppCompatActivity() {
 
     private fun configurarEventos() {
 
-        binding.btnBack.setOnClickListener {
-            finish()
-        }
+        // O clique é registado no botão e no círculo que o rodeia,
+        // para que qualquer toque na área funcione.
+        val voltar = View.OnClickListener { finish() }
+
+        binding.btnBack.setOnClickListener(voltar)
+        binding.wrapperBack.setOnClickListener(voltar)
 
         binding.btnEditProduct.setOnClickListener {
 

@@ -20,14 +20,14 @@
         android:padding="12dp">
 
         <FrameLayout
-            android:layout_width="64dp"
-            android:layout_height="64dp"
+            android:layout_width="82dp"
+            android:layout_height="82dp"
             android:background="@drawable/bg_product_image">
 
             <ImageView
                 android:id="@+id/imgProduct"
-                android:layout_width="46dp"
-                android:layout_height="46dp"
+                android:layout_width="74dp"
+                android:layout_height="74dp"
                 android:layout_gravity="center"
                 android:contentDescription="Imagem do produto"
                 android:scaleType="fitCenter"
