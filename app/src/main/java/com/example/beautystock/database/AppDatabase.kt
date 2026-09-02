@@ -17,7 +17,7 @@ import com.example.beautystock.model.UserModel
  */
 @Database(
     entities = [UserModel::class, ProductModel::class],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -40,8 +40,10 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "beautystock_database"
                 )
-                    // Ao mudar a versão da base de dados os dados de teste
-                    // anteriores são recriados de raiz.
+                    // Sempre que a versão da base de dados sobe, as tabelas
+                    // antigas são apagadas e criadas de novo. Como esta é uma
+                    // aplicação de demonstração, não é necessário preservar
+                    // os dados entre versões do esquema.
                     .fallbackToDestructiveMigration(true)
                     .build()
 
