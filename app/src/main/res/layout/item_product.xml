@@ -31,8 +31,7 @@
                 android:layout_gravity="center"
                 android:contentDescription="Imagem do produto"
                 android:scaleType="fitCenter"
-                android:src="@drawable/shopping_bag_24px"
-                app:tint="@color/beauty_primary" />
+                android:src="@drawable/shopping_bag_24px" />
 
         </FrameLayout>
 

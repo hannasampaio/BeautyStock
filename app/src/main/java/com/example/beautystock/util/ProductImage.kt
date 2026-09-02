@@ -1,6 +1,7 @@
 package com.example.beautystock.util
 
 import android.widget.ImageView
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import com.example.beautystock.R
 
@@ -35,6 +36,8 @@ object ProductImage {
         }
 
         try {
+            // Fotografias reais são mostradas com as suas cores originais.
+            imageView.imageTintList = null
             imageView.setImageURI(imageUri.toUri())
 
             // setImageURI devolve silenciosamente sem imagem quando o
@@ -56,13 +59,25 @@ object ProductImage {
         )
 
         if (resourceId != 0) {
+            // As fotografias dos produtos não podem levar cor por cima.
+            imageView.imageTintList = null
             imageView.setImageResource(resourceId)
         } else {
             mostrarIconePorOmissao(imageView)
         }
     }
 
+    /**
+     * Ícone genérico usado quando o produto não tem imagem.
+     * Ao contrário das fotografias, este é pintado com a cor da marca.
+     */
     private fun mostrarIconePorOmissao(imageView: ImageView) {
+
         imageView.setImageResource(R.drawable.shopping_bag_24px)
+
+        imageView.imageTintList = ContextCompat.getColorStateList(
+            imageView.context,
+            R.color.beauty_primary
+        )
     }
 }
