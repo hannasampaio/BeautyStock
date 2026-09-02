@@ -2,6 +2,7 @@
 
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/beauty_background">
@@ -25,7 +26,7 @@
                 android:layout_height="44dp"
                 android:layout_gravity="start|center_vertical"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Voltar"
+                android:contentDescription="@string/voltar"
                 android:padding="10dp"
                 android:src="@drawable/home_24px"
                 app:tint="@color/beauty_text_primary" />
@@ -35,7 +36,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="Produtos"
+                android:text="@string/produtos"
                 android:textColor="@color/beauty_text_primary"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -46,7 +47,7 @@
                 android:layout_height="44dp"
                 android:layout_gravity="end|center_vertical"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Ordenar produtos"
+                android:contentDescription="@string/ordenar_produtos"
                 android:padding="10dp"
                 android:src="@drawable/filter_alt_24px"
                 app:tint="@color/beauty_text_primary" />
@@ -76,7 +77,7 @@
                 android:id="@+id/edtSearch"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:hint="Pesquisar produto..."
+                android:hint="@string/pesquisar_produto"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:maxLines="1"
@@ -118,7 +119,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="0 produtos" />
+                tools:text="0 produtos" />
 
             <TextView
                 android:id="@+id/btnSort"
@@ -129,7 +130,7 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="4dp"
                 android:paddingBottom="4dp"
-                android:text="Nome (A–Z)"
+                tools:text="Nome (A–Z)"
                 android:textColor="@color/beauty_primary_dark"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -158,7 +159,7 @@
                 android:layout_gravity="center"
                 android:gravity="center"
                 android:paddingBottom="60dp"
-                android:text="Ainda não existem produtos registados."
+                android:text="@string/ainda_nao_existem_produtos_registados"
                 android:textColor="@color/beauty_text_secondary"
                 android:textSize="14sp"
                 android:visibility="gone" />
@@ -176,7 +177,7 @@
         android:layout_marginEnd="22dp"
         android:layout_marginBottom="26dp"
         android:background="@drawable/bg_fab"
-        android:contentDescription="Registar produto"
+        android:contentDescription="@string/registar_produto"
         android:elevation="6dp"
         android:padding="17dp"
         android:src="@drawable/baseline_add_24"

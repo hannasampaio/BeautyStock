@@ -3,8 +3,12 @@ package com.example.beautystock.activities
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.getSystemService
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -38,11 +42,11 @@ class ProductsActivity : AppCompatActivity() {
     /** Ordenação atualmente aplicada. */
     private var selectedOrder: Order = Order.NAME
 
-    /** Tipos de ordenação disponíveis. */
-    private enum class Order(val label: String) {
-        NAME("Nome (A–Z)"),
-        QUANTITY_ASC("Stock: menor primeiro"),
-        QUANTITY_DESC("Stock: maior primeiro")
+    /** Critérios de ordenação disponíveis. */
+    private enum class Order(@StringRes val labelRes: Int) {
+        NAME(R.string.ordem_nome),
+        QUANTITY_ASC(R.string.ordem_stock_asc),
+        QUANTITY_DESC(R.string.ordem_stock_desc)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -112,9 +116,7 @@ class ProductsActivity : AppCompatActivity() {
 
     private fun configurarEventos() {
 
-        binding.btnBack.setOnClickListener {
-            voltarAoInicio()
-        }
+        binding.btnBack.setOnClickListener { voltarAoInicio() }
 
         binding.btnAddProduct.setOnClickListener {
             startActivity(Intent(this, AddProductActivity::class.java))
@@ -125,10 +127,30 @@ class ProductsActivity : AppCompatActivity() {
             onTextChanged = { _, _, _, _ -> aplicarPesquisaEOrdenacao() }
         )
 
+        // A tecla de pesquisa do teclado apenas o fecha, porque a
+        // lista já vai sendo filtrada enquanto se escreve.
+        binding.edtSearch.setOnEditorActionListener { _, actionId, _ ->
+
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                esconderTeclado()
+                true
+            } else {
+                false
+            }
+        }
+
         binding.btnFilter.setOnClickListener { mostrarOpcoesOrdenacao() }
         binding.btnSort.setOnClickListener { mostrarOpcoesOrdenacao() }
 
-        binding.btnSort.text = selectedOrder.label
+        binding.btnSort.setText(selectedOrder.labelRes)
+    }
+
+    private fun esconderTeclado() {
+
+        binding.edtSearch.clearFocus()
+
+        getSystemService<InputMethodManager>()
+            ?.hideSoftInputFromWindow(binding.edtSearch.windowToken, 0)
     }
 
     private fun voltarAoInicio() {
@@ -187,24 +209,29 @@ class ProductsActivity : AppCompatActivity() {
 
     private fun mostrarProdutos(products: List<ProductModel>) {
 
-        productAdapter.submitList(products)
+        // A lista volta ao topo sempre que o conteúdo muda, para o
+        // utilizador não ficar a meio de resultados diferentes.
+        productAdapter.submitList(products) {
+            binding.recyclerProducts.scrollToPosition(0)
+        }
 
         val vazio = products.isEmpty()
 
-        binding.txtResultCount.text = when (products.size) {
-            1 -> "1 produto"
-            else -> "${products.size} produtos"
-        }
+        binding.txtResultCount.text = resources.getQuantityString(
+            R.plurals.contagem_produtos,
+            products.size,
+            products.size
+        )
 
         binding.txtEmpty.text = when {
             selectedCategory != Categories.ALL ->
-                "Não existem produtos em \"$selectedCategory\"."
+                getString(R.string.lista_vazia_categoria, selectedCategory)
 
             binding.edtSearch.text?.isNotBlank() == true ->
-                "Nenhum produto corresponde à pesquisa."
+                getString(R.string.lista_vazia_pesquisa)
 
             else ->
-                "Ainda não existem produtos registados."
+                getString(R.string.lista_vazia)
         }
 
         binding.txtEmpty.visibility = if (vazio) View.VISIBLE else View.GONE
@@ -216,19 +243,21 @@ class ProductsActivity : AppCompatActivity() {
     /** Diálogo de ordenação pela quantidade em stock. */
     private fun mostrarOpcoesOrdenacao() {
 
-        val opcoes = Order.entries.map { it.label }.toTypedArray()
+        val opcoes = Order.entries
+            .map { getString(it.labelRes) }
+            .toTypedArray()
 
         AlertDialog.Builder(this)
-            .setTitle("Ordenar produtos")
+            .setTitle(R.string.titulo_ordenar)
             .setSingleChoiceItems(opcoes, selectedOrder.ordinal) { dialog, posicao ->
 
                 selectedOrder = Order.entries[posicao]
-                binding.btnSort.text = selectedOrder.label
+                binding.btnSort.setText(selectedOrder.labelRes)
 
                 dialog.dismiss()
                 aplicarPesquisaEOrdenacao()
             }
-            .setNegativeButton("Cancelar", null)
+            .setNegativeButton(R.string.acao_cancelar, null)
             .show()
     }
 }

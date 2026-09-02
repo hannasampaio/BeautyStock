@@ -2,6 +2,7 @@
 
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/beauty_background"
@@ -27,7 +28,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="Detalhe do produto" />
+                android:text="@string/detalhe_do_produto" />
 
             <FrameLayout
                 android:id="@+id/wrapperBack"
@@ -40,7 +41,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Voltar ao início"
+                    android:contentDescription="@string/voltar_ao_inicio"
                     android:padding="10dp"
                     android:src="@drawable/home_24px"
                     app:tint="@color/beauty_text_primary" />
@@ -61,7 +62,7 @@
                 android:layout_width="200dp"
                 android:layout_height="200dp"
                 android:layout_gravity="center"
-                android:contentDescription="Imagem do produto"
+                android:contentDescription="@string/imagem_do_produto"
                 android:scaleType="fitCenter"
                 android:src="@drawable/shopping_bag_24px" />
 
@@ -76,7 +77,7 @@
                 android:paddingTop="7dp"
                 android:paddingEnd="13dp"
                 android:paddingBottom="7dp"
-                android:text="Stock: 0 unidades"
+                tools:text="Stock: 0 unidades"
                 android:textColor="@color/stock_available_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -90,7 +91,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:text="Nome do produto"
+            tools:text="Nome do produto"
             android:textSize="30sp" />
 
         <TextView
@@ -98,7 +99,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:text="Categoria"
+            tools:text="Categoria"
             android:textColor="@color/beauty_text_secondary"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -116,7 +117,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="0,00 €"
+                tools:text="0,00 €"
                 android:textColor="@color/beauty_primary_dark"
                 android:textSize="26sp"
                 android:textStyle="bold" />
@@ -125,7 +126,7 @@
                 android:id="@+id/txtQuantityValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="0 unidades"
+                tools:text="0 unidades"
                 android:textColor="@color/beauty_text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -152,7 +153,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Categoria"
+                    tools:text="Categoria"
                     android:textColor="@color/beauty_text_secondary"
                     android:textSize="13sp" />
 
@@ -160,7 +161,7 @@
                     android:id="@+id/txtCategoryValue"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="—"
+                    tools:text="—"
                     android:textColor="@color/beauty_text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -182,7 +183,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Preço unitário"
+                    android:text="@string/preco_unitario"
                     android:textColor="@color/beauty_text_secondary"
                     android:textSize="13sp" />
 
@@ -190,7 +191,7 @@
                     android:id="@+id/txtPriceValue"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="—"
+                    tools:text="—"
                     android:textColor="@color/beauty_text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -212,7 +213,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Valor em stock"
+                    android:text="@string/valor_em_stock"
                     android:textColor="@color/beauty_text_secondary"
                     android:textSize="13sp" />
 
@@ -220,7 +221,7 @@
                     android:id="@+id/txtStockValue"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="—"
+                    tools:text="—"
                     android:textColor="@color/beauty_text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -235,7 +236,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
-            android:text="Descrição" />
+            android:text="@string/descricao" />
 
         <TextView
             android:id="@+id/txtDescriptionValue"
@@ -243,7 +244,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:lineSpacingMultiplier="1.35"
-            android:text="Sem descrição registada."
+            tools:text="Sem descrição registada."
             android:textColor="#4A4356"
             android:textSize="14sp" />
 
@@ -270,7 +271,7 @@
                 android:gravity="center"
                 android:paddingStart="24dp"
                 android:paddingEnd="24dp"
-                android:text="Editar"
+                android:text="@string/editar"
                 android:textColor="@color/beauty_primary_dark"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -291,7 +292,7 @@
                 android:gravity="center"
                 android:paddingStart="20dp"
                 android:paddingEnd="20dp"
-                android:text="Eliminar"
+                android:text="@string/eliminar"
                 android:textColor="@color/stock_low_text"
                 android:textSize="15sp"
                 android:textStyle="bold" />

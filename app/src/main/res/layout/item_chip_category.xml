@@ -3,8 +3,9 @@
 <!-- Chip usado na barra de categorias da lista de produtos. -->
 <com.google.android.material.chip.Chip
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     style="@style/BeautyChip"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:checkable="true"
-    android:text="Categoria" />
+    tools:text="Categoria" />

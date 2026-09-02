@@ -45,4 +45,18 @@ interface ProductDao {
 
     @Query("SELECT COUNT(*) FROM products")
     suspend fun countProducts(): Int
+
+    /**
+     * Conta os produtos com o mesmo nome, ignorando maiúsculas.
+     * O identificador recebido é excluído para que, ao editar,
+     * o próprio produto não seja considerado duplicado.
+     */
+    @Query(
+        """
+        SELECT COUNT(*) FROM products
+        WHERE name = :name COLLATE NOCASE
+        AND id <> :ignoreId
+        """
+    )
+    suspend fun countByName(name: String, ignoreId: Int): Int
 }

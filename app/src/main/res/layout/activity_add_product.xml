@@ -28,7 +28,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="Registar produto"
+                android:text="@string/registar_produto"
                 android:textColor="@color/beauty_text_primary"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -44,7 +44,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Voltar ao início"
+                    android:contentDescription="@string/voltar_ao_inicio"
                     android:padding="10dp"
                     android:src="@drawable/home_24px"
                     app:tint="@color/beauty_text_primary" />
@@ -69,7 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_margin="10dp"
-                android:contentDescription="Imagem do produto"
+                android:contentDescription="@string/imagem_do_produto"
                 android:scaleType="fitCenter"
                 android:visibility="gone" />
 
@@ -84,7 +84,7 @@
                 <ImageView
                     android:layout_width="30dp"
                     android:layout_height="30dp"
-                    android:contentDescription="Adicionar imagem"
+                    android:contentDescription="@string/adicionar_imagem"
                     android:src="@drawable/outline_cloud_download_24"
                     app:tint="@color/beauty_primary" />
 
@@ -92,7 +92,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="9dp"
-                    android:text="Adicionar imagem"
+                    android:text="@string/adicionar_imagem"
                     android:textColor="#7C6FA0"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -108,7 +108,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:letterSpacing="0.1"
-            android:text="Identificação"
+            android:text="@string/identificacao"
             android:textColor="@color/beauty_primary" />
 
         <TextView
@@ -116,7 +116,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Nome do produto *" />
+            android:text="@string/nome_do_produto" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/layoutName"
@@ -136,7 +136,7 @@
                 android:id="@+id/edtProductName"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:hint="Ex: Base Líquida"
+                android:hint="@string/ex_base_liquida"
                 android:inputType="textCapSentences"
                 android:maxLines="1"
                 android:textColor="@color/beauty_text_primary"
@@ -150,7 +150,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Categoria *" />
+            android:text="@string/categoria" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/layoutCategory"
@@ -170,7 +170,7 @@
                 android:id="@+id/autoCategory"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:hint="Selecionar categoria"
+                android:hint="@string/selecionar_categoria"
                 android:inputType="none"
                 android:textColor="@color/beauty_text_primary"
                 android:textColorHint="@color/beauty_text_muted"
@@ -185,7 +185,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="26dp"
             android:letterSpacing="0.1"
-            android:text="Stock e preço"
+            android:text="@string/stock_e_preco"
             android:textColor="@color/beauty_primary" />
 
         <LinearLayout
@@ -205,7 +205,7 @@
                     style="@style/BeautyOverline"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Preço (€) *" />
+                    android:text="@string/preco" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutPrice"
@@ -225,7 +225,7 @@
                         android:id="@+id/edtPrice"
                         android:layout_width="match_parent"
                         android:layout_height="54dp"
-                        android:hint="0,00"
+                        android:hint="@string/hint_preco"
                         android:inputType="numberDecimal"
                         android:maxLines="1"
                         android:textColor="@color/beauty_text_primary"
@@ -247,7 +247,7 @@
                     style="@style/BeautyOverline"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Quantidade *" />
+                    android:text="@string/quantidade" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutQuantity"
@@ -267,7 +267,7 @@
                         android:id="@+id/edtQuantity"
                         android:layout_width="match_parent"
                         android:layout_height="54dp"
-                        android:hint="0"
+                        android:hint="@string/hint_quantidade"
                         android:inputType="number"
                         android:maxLines="1"
                         android:textColor="@color/beauty_text_primary"
@@ -285,7 +285,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Descrição" />
+            android:text="@string/descricao" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/layoutDescription"
@@ -306,7 +306,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="96dp"
                 android:gravity="top"
-                android:hint="Notas sobre o produto..."
+                android:hint="@string/notas_sobre_o_produto"
                 android:inputType="textMultiLine|textCapSentences"
                 android:paddingTop="14dp"
                 android:textColor="@color/beauty_text_primary"
@@ -319,7 +319,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Os campos com * são obrigatórios."
+            android:text="@string/os_campos_com_sao_obrigatorios"
             android:textColor="@color/beauty_text_muted"
             android:textSize="12sp" />
 
@@ -342,7 +342,7 @@
                 android:gravity="center"
                 android:paddingStart="26dp"
                 android:paddingEnd="26dp"
-                android:text="Cancelar"
+                android:text="@string/cancelar"
                 android:textColor="@color/beauty_text_secondary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -363,7 +363,7 @@
                 android:gravity="center"
                 android:paddingStart="20dp"
                 android:paddingEnd="20dp"
-                android:text="Guardar produto"
+                android:text="@string/guardar_produto"
                 android:textColor="@color/white"
                 android:textSize="15sp"
                 android:textStyle="bold" />

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.databinding.ActivityLoginBinding
 import com.example.beautystock.model.UserModel
@@ -99,14 +100,14 @@ class LoginActivity : AppCompatActivity() {
 
         if (username.isEmpty()) {
             binding.layoutUsername.error =
-                "Introduza o nome de utilizador."
+                getString(R.string.erro_utilizador_vazio)
             binding.edtUsername.requestFocus()
             return false
         }
 
         if (password.isEmpty()) {
             binding.layoutPassword.error =
-                "Introduza a palavra-passe."
+                getString(R.string.erro_password_vazia)
             binding.edtPassword.requestFocus()
             return false
         }
@@ -145,7 +146,7 @@ class LoginActivity : AppCompatActivity() {
 
                 Toast.makeText(
                     this@LoginActivity,
-                    "Credenciais inválidas.",
+                    R.string.msg_credenciais_invalidas,
                     Toast.LENGTH_SHORT
                 ).show()
             }

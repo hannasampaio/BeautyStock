@@ -6,6 +6,7 @@ import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.databinding.ActivityMainBinding
 import com.example.beautystock.model.ProductModel
@@ -59,10 +60,10 @@ class MainActivity : AppCompatActivity() {
             displayName = nome
         }
 
-        binding.txtWelcome.text = "Olá, $displayName"
+        binding.txtWelcome.text = getString(R.string.boas_vindas, displayName)
 
         binding.txtGreetingMessage.text =
-            "${saudacaoDoDia()} Aqui está o seu stock hoje."
+            getString(R.string.saudacao_completa, saudacaoDoDia())
     }
 
     /** Devolve "Bom dia", "Boa tarde" ou "Boa noite" conforme a hora. */
@@ -71,9 +72,9 @@ class MainActivity : AppCompatActivity() {
         val hora = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
 
         return when {
-            hora < 12 -> "Bom dia."
-            hora < 20 -> "Boa tarde."
-            else -> "Boa noite."
+            hora < 12 -> getString(R.string.saudacao_manha)
+            hora < 20 -> getString(R.string.saudacao_tarde)
+            else -> getString(R.string.saudacao_noite)
         }
     }
 
@@ -107,10 +108,11 @@ class MainActivity : AppCompatActivity() {
 
         binding.cardLowStock.visibility = View.VISIBLE
 
-        binding.txtLowStockTitle.text = when (lowStockProducts.size) {
-            1 -> "1 produto com stock baixo"
-            else -> "${lowStockProducts.size} produtos com stock baixo"
-        }
+        binding.txtLowStockTitle.text = resources.getQuantityString(
+            R.plurals.contagem_stock_baixo,
+            lowStockProducts.size,
+            lowStockProducts.size
+        )
 
         binding.txtLowStockNames.text =
             lowStockProducts.joinToString(", ") { produto ->
@@ -153,13 +155,13 @@ class MainActivity : AppCompatActivity() {
     private fun mostrarMenu() {
 
         val opcoes = arrayOf(
-            "Registar novo produto",
-            "Consultar produtos",
-            "Terminar sessão"
+            getString(R.string.menu_registar),
+            getString(R.string.menu_consultar),
+            getString(R.string.menu_terminar_sessao)
         )
 
         AlertDialog.Builder(this)
-            .setTitle("Menu")
+            .setTitle(R.string.titulo_menu)
             .setItems(opcoes) { _, opcaoSelecionada ->
 
                 when (opcaoSelecionada) {
@@ -179,7 +181,7 @@ class MainActivity : AppCompatActivity() {
     private fun mostrarAlertasDeStock() {
 
         val mensagem = if (lowStockProducts.isEmpty()) {
-            "Todos os produtos têm stock suficiente."
+            getString(R.string.msg_stock_suficiente)
         } else {
             lowStockProducts.joinToString("\n") { produto ->
                 "• ${produto.name} — ${produto.quantity} un."
@@ -187,20 +189,20 @@ class MainActivity : AppCompatActivity() {
         }
 
         AlertDialog.Builder(this)
-            .setTitle("Produtos com stock baixo")
+            .setTitle(R.string.titulo_stock_baixo)
             .setMessage(mensagem)
-            .setPositiveButton("Ver produtos") { _, _ -> abrirProdutos() }
-            .setNegativeButton("Fechar", null)
+            .setPositiveButton(R.string.acao_ver_produtos) { _, _ -> abrirProdutos() }
+            .setNegativeButton(R.string.acao_fechar, null)
             .show()
     }
 
     private fun mostrarDialogoLogout() {
 
         AlertDialog.Builder(this)
-            .setTitle("Terminar sessão?")
-            .setMessage("Tem a certeza de que deseja sair da aplicação?")
-            .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Sair") { _, _ -> terminarSessao() }
+            .setTitle(R.string.titulo_logout)
+            .setMessage(R.string.msg_logout)
+            .setNegativeButton(R.string.acao_cancelar, null)
+            .setPositiveButton(R.string.acao_sair) { _, _ -> terminarSessao() }
             .show()
     }
 

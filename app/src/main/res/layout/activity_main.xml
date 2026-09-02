@@ -2,6 +2,7 @@
 
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/beauty_background"
@@ -28,7 +29,7 @@
                 android:layout_height="44dp"
                 android:layout_gravity="start|center_vertical"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Abrir menu"
+                android:contentDescription="@string/abrir_menu"
                 android:padding="10dp"
                 android:src="@drawable/menu_24px"
                 app:tint="@color/beauty_text_primary" />
@@ -45,13 +46,13 @@
                     android:layout_height="26dp"
                     android:layout_marginEnd="7dp"
                     android:adjustViewBounds="true"
-                    android:contentDescription="Logótipo BeautyStock"
+                    android:contentDescription="@string/logotipo_beautystock"
                     android:src="@drawable/logo" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="BeautyStock"
+                    android:text="@string/beautystock"
                     android:textColor="@color/beauty_primary_dark"
                     android:textSize="17sp"
                     android:textStyle="bold" />
@@ -64,7 +65,7 @@
                 android:layout_height="44dp"
                 android:layout_gravity="end|center_vertical"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Alertas de stock"
+                android:contentDescription="@string/alertas_de_stock"
                 android:padding="10dp"
                 android:src="@drawable/notifications_24px"
                 app:tint="@color/beauty_text_primary" />
@@ -80,7 +81,7 @@
             android:layout_marginTop="26dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Olá, Administrador"
+            tools:text="Olá, Administrador"
             app:autoSizeMaxTextSize="30sp"
             app:autoSizeMinTextSize="22sp"
             app:autoSizeStepGranularity="1sp"
@@ -91,7 +92,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="7dp"
-            android:text="Boa tarde. Aqui está o seu stock hoje."
+            tools:text="Boa tarde. Aqui está o seu stock hoje."
             android:textColor="@color/beauty_text_secondary"
             android:textSize="14sp" />
 
@@ -108,7 +109,7 @@
                 style="@style/BeautyOverline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Resumo de hoje" />
+                android:text="@string/resumo_de_hoje" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -137,7 +138,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="0"
+                            tools:text="0"
                             android:textColor="@color/beauty_text_primary"
                             android:textSize="30sp"
                             android:textStyle="bold" />
@@ -151,7 +152,7 @@
                                 android:layout_width="21dp"
                                 android:layout_height="21dp"
                                 android:layout_gravity="center"
-                                android:contentDescription="Produtos"
+                                android:contentDescription="@string/produtos"
                                 android:src="@drawable/local_mall_24px"
                                 app:tint="@color/beauty_primary_dark" />
 
@@ -163,7 +164,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="Produtos registados"
+                        android:text="@string/produtos_registados"
                         android:textColor="@color/beauty_text_secondary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -191,7 +192,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="6"
+                            tools:text="6"
                             android:textColor="@color/beauty_text_primary"
                             android:textSize="30sp"
                             android:textStyle="bold" />
@@ -205,7 +206,7 @@
                                 android:layout_width="21dp"
                                 android:layout_height="21dp"
                                 android:layout_gravity="center"
-                                android:contentDescription="Categorias"
+                                android:contentDescription="@string/categorias"
                                 android:src="@drawable/shoppingmode_24px"
                                 app:tint="@color/beauty_primary_dark" />
 
@@ -217,7 +218,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="Categorias ativas"
+                        android:text="@string/categorias_ativas"
                         android:textColor="@color/beauty_text_secondary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -246,7 +247,7 @@
             <ImageView
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:contentDescription="Aviso"
+                android:contentDescription="@string/aviso"
                 android:src="@drawable/notifications_active_24px"
                 app:tint="@color/stock_medium_text" />
 
@@ -261,7 +262,7 @@
                     android:id="@+id/txtLowStockTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Produtos com stock baixo"
+                    tools:text="Produtos com stock baixo"
                     android:textColor="@color/alert_text"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -273,7 +274,6 @@
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
                     android:maxLines="2"
-                    android:text=""
                     android:textColor="@color/alert_text_soft"
                     android:textSize="12sp" />
 
@@ -286,7 +286,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
-            android:text="Ações rápidas"
+            android:text="@string/acoes_rapidas"
             android:textColor="@color/beauty_text_primary"
             android:textSize="17sp"
             android:textStyle="bold" />
@@ -313,7 +313,7 @@
                     android:layout_width="25dp"
                     android:layout_height="25dp"
                     android:layout_gravity="center"
-                    android:contentDescription="Registar produto"
+                    android:contentDescription="@string/registar_produto"
                     android:src="@drawable/shopping_bag_24px"
                     app:tint="@color/beauty_primary_dark" />
 
@@ -329,7 +329,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Registar produto"
+                    android:text="@string/registar_produto"
                     android:textColor="@color/beauty_text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -338,7 +338,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Adicionar um novo cosmético"
+                    android:text="@string/adicionar_um_novo_cosmetico"
                     android:textColor="@color/beauty_text_secondary"
                     android:textSize="13sp" />
 
@@ -347,7 +347,7 @@
             <ImageView
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:contentDescription="Abrir"
+                android:contentDescription="@string/abrir"
                 android:src="@drawable/chevron_right_24px"
                 app:tint="@color/beauty_text_muted" />
 
@@ -375,7 +375,7 @@
                     android:layout_width="25dp"
                     android:layout_height="25dp"
                     android:layout_gravity="center"
-                    android:contentDescription="Consultar produtos"
+                    android:contentDescription="@string/consultar_produtos"
                     android:src="@drawable/list_alt_24px"
                     app:tint="@color/beauty_primary_dark" />
 
@@ -391,7 +391,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Consultar produtos"
+                    android:text="@string/consultar_produtos"
                     android:textColor="@color/beauty_text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -400,7 +400,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Ver, pesquisar e gerir o stock"
+                    android:text="@string/ver_pesquisar_e_gerir_o_stock"
                     android:textColor="@color/beauty_text_secondary"
                     android:textSize="13sp" />
 
@@ -409,7 +409,7 @@
             <ImageView
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:contentDescription="Abrir"
+                android:contentDescription="@string/abrir"
                 android:src="@drawable/chevron_right_24px"
                 app:tint="@color/beauty_text_muted" />
 
@@ -437,7 +437,7 @@
                     android:layout_width="25dp"
                     android:layout_height="25dp"
                     android:layout_gravity="center"
-                    android:contentDescription="Categorias"
+                    android:contentDescription="@string/categorias"
                     android:src="@drawable/folder_24px"
                     app:tint="@color/beauty_primary_dark" />
 
@@ -453,7 +453,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Filtrar por categoria"
+                    android:text="@string/filtrar_por_categoria"
                     android:textColor="@color/beauty_text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -462,7 +462,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Ver só uma família de produtos"
+                    android:text="@string/ver_so_uma_familia_de_produtos"
                     android:textColor="@color/beauty_text_secondary"
                     android:textSize="13sp" />
 
@@ -471,7 +471,7 @@
             <ImageView
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:contentDescription="Abrir"
+                android:contentDescription="@string/abrir"
                 android:src="@drawable/chevron_right_24px"
                 app:tint="@color/beauty_text_muted" />
 

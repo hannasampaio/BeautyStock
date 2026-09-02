@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.databinding.ActivityProductDetailsBinding
 import com.example.beautystock.model.ProductModel
@@ -40,7 +41,7 @@ class ProductDetailsActivity : AppCompatActivity() {
         if (productId == 0) {
             Toast.makeText(
                 this,
-                "Não foi possível abrir o produto.",
+                R.string.msg_produto_nao_aberto,
                 Toast.LENGTH_SHORT
             ).show()
 
@@ -105,7 +106,7 @@ class ProductDetailsActivity : AppCompatActivity() {
             if (product == null) {
                 Toast.makeText(
                     this@ProductDetailsActivity,
-                    "Produto não encontrado.",
+                    R.string.msg_produto_nao_encontrado,
                     Toast.LENGTH_SHORT
                 ).show()
 
@@ -127,15 +128,18 @@ class ProductDetailsActivity : AppCompatActivity() {
         binding.txtProductPrice.text = Money.format(product.price)
         binding.txtPriceValue.text = Money.format(product.price)
 
-        binding.txtQuantityValue.text = "${product.quantity} unidades"
-        binding.txtStockBadge.text = "Stock: ${product.quantity} un."
+        binding.txtQuantityValue.text =
+            getString(R.string.formato_unidades, product.quantity)
+
+        binding.txtStockBadge.text =
+            getString(R.string.formato_stock_badge, product.quantity)
 
         // Quanto vale, no total, o stock existente deste produto.
         binding.txtStockValue.text =
             Money.format(product.price * product.quantity)
 
         binding.txtDescriptionValue.text = product.description.ifBlank {
-            "Sem descrição registada."
+            getString(R.string.detalhe_sem_descricao)
         }
 
         ProductImage.load(binding.imgProduct, product.imageUri)
@@ -147,12 +151,12 @@ class ProductDetailsActivity : AppCompatActivity() {
         val product = currentProduct ?: return
 
         AlertDialog.Builder(this)
-            .setTitle("Eliminar produto")
+            .setTitle(R.string.titulo_eliminar_produto)
             .setMessage(
-                "Tem a certeza de que pretende eliminar ${product.name}?"
+                getString(R.string.msg_eliminar_produto, product.name)
             )
-            .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Eliminar") { _, _ ->
+            .setNegativeButton(R.string.acao_cancelar, null)
+            .setPositiveButton(R.string.acao_eliminar) { _, _ ->
                 eliminarProduto(product)
             }
             .show()
@@ -166,7 +170,7 @@ class ProductDetailsActivity : AppCompatActivity() {
 
             Toast.makeText(
                 this@ProductDetailsActivity,
-                "Produto eliminado com sucesso.",
+                R.string.msg_produto_eliminado,
                 Toast.LENGTH_SHORT
             ).show()
 

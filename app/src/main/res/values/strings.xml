@@ -1,3 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <string name="app_name">BeautyStock</string>
+    <string name="splash_subtitle">Gestão de stock de cosméticos</string>
+
+    <!-- Sugestões dos campos numéricos -->
+    <string name="hint_preco">0,00</string>
+    <string name="hint_quantidade">0</string>
+
+    <!-- Textos dos ecrãs -->
+    <string name="abrir">Abrir</string>
+    <string name="abrir_menu">Abrir menu</string>
+    <string name="acoes_rapidas">Ações rápidas</string>
+    <string name="adicionar_imagem">Adicionar imagem</string>
+    <string name="adicionar_um_novo_cosmetico">Adicionar um novo cosmético</string>
+    <string name="ainda_nao_existem_produtos_registados">Ainda não existem produtos registados.</string>
+    <string name="alertas_de_stock">Alertas de stock</string>
+    <string name="aviso">Aviso</string>
+    <string name="beautystock">BeautyStock</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="categoria">Categoria *</string>
+    <string name="categorias">Categorias</string>
+    <string name="categorias_ativas">Categorias ativas</string>
+    <string name="consultar_produtos">Consultar produtos</string>
+    <string name="descricao">Descrição</string>
+    <string name="detalhe_do_produto">Detalhe do produto</string>
+    <string name="editar">Editar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="ex_base_liquida">Ex: Base Líquida</string>
+    <string name="filtrar_por_categoria">Filtrar por categoria</string>
+    <string name="guardar_produto">Guardar produto</string>
+    <string name="identificacao">Identificação</string>
+    <string name="imagem_do_produto">Imagem do produto</string>
+    <string name="logotipo_beautystock">Logótipo BeautyStock</string>
+    <string name="nome_do_produto">Nome do produto *</string>
+    <string name="notas_sobre_o_produto">Notas sobre o produto...</string>
+    <string name="ordenar_produtos">Ordenar produtos</string>
+    <string name="os_campos_com_sao_obrigatorios">Os campos com * são obrigatórios.</string>
+    <string name="pesquisar_produto">Pesquisar produto...</string>
+    <string name="preco">Preço (€) *</string>
+    <string name="preco_unitario">Preço unitário</string>
+    <string name="produtos">Produtos</string>
+    <string name="produtos_registados">Produtos registados</string>
+    <string name="quantidade">Quantidade *</string>
+    <string name="registar_produto">Registar produto</string>
+    <string name="resumo_de_hoje">Resumo de hoje</string>
+    <string name="selecionar_categoria">Selecionar categoria</string>
+    <string name="stock_e_preco">Stock e preço</string>
+    <string name="valor_em_stock">Valor em stock</string>
+    <string name="ver_pesquisar_e_gerir_o_stock">Ver, pesquisar e gerir o stock</string>
+    <string name="ver_so_uma_familia_de_produtos">Ver só uma família de produtos</string>
+    <string name="voltar">Voltar</string>
+    <string name="voltar_ao_inicio">Voltar ao início</string>
+
+    <!-- Mensagens apresentadas ao utilizador -->
+    <string name="msg_credenciais_invalidas">Credenciais inválidas.</string>
+    <string name="erro_utilizador_vazio">Introduza o nome de utilizador.</string>
+    <string name="erro_password_vazia">Introduza a palavra-passe.</string>
+
+    <string name="erro_nome_obrigatorio">Indique o nome do produto.</string>
+    <string name="erro_nome_duplicado">Já existe um produto com este nome.</string>
+    <string name="erro_categoria_obrigatoria">Selecione uma categoria da lista.</string>
+    <string name="erro_preco_obrigatorio">Indique o preço.</string>
+    <string name="erro_preco_invalido">Preço inválido.</string>
+    <string name="erro_quantidade_obrigatoria">Indique a quantidade.</string>
+    <string name="erro_quantidade_invalida">Quantidade inválida.</string>
+
+    <string name="msg_produto_registado">Produto \"%1$s\" registado com sucesso!</string>
+    <string name="msg_produto_atualizado">Produto \"%1$s\" atualizado com sucesso!</string>
+    <string name="msg_produto_eliminado">Produto eliminado com sucesso.</string>
+    <string name="msg_produto_nao_encontrado">Produto não encontrado.</string>
+    <string name="msg_produto_nao_aberto">Não foi possível abrir o produto.</string>
+
+    <string name="titulo_editar_produto">Editar produto</string>
+    <string name="acao_guardar_alteracoes">Guardar alterações</string>
+
+    <string name="titulo_eliminar_produto">Eliminar produto</string>
+    <string name="msg_eliminar_produto">Tem a certeza de que pretende eliminar %1$s?</string>
+    <string name="titulo_descartar">Sair sem guardar?</string>
+    <string name="msg_descartar">Os dados que introduziu ainda não foram guardados.</string>
+    <string name="acao_continuar_a_editar">Continuar a editar</string>
+    <string name="acao_sair">Sair</string>
+    <string name="acao_eliminar">Eliminar</string>
+    <string name="acao_cancelar">Cancelar</string>
+    <string name="acao_fechar">Fechar</string>
+    <string name="acao_ver_produtos">Ver produtos</string>
+    <string name="acao_ok">OK</string>
+
+    <string name="titulo_menu">Menu</string>
+    <string name="menu_registar">Registar novo produto</string>
+    <string name="menu_consultar">Consultar produtos</string>
+    <string name="menu_terminar_sessao">Terminar sessão</string>
+    <string name="titulo_logout">Terminar sessão?</string>
+    <string name="msg_logout">Tem a certeza de que deseja sair da aplicação?</string>
+
+    <string name="titulo_stock_baixo">Produtos com stock baixo</string>
+    <string name="msg_stock_suficiente">Todos os produtos têm stock suficiente.</string>
+
+    <string name="titulo_ordenar">Ordenar produtos</string>
+    <string name="ordem_nome">Nome (A–Z)</string>
+    <string name="ordem_stock_asc">Stock: menor primeiro</string>
+    <string name="ordem_stock_desc">Stock: maior primeiro</string>
+
+    <string name="saudacao_manha">Bom dia.</string>
+    <string name="saudacao_tarde">Boa tarde.</string>
+    <string name="saudacao_noite">Boa noite.</string>
+    <string name="saudacao_completa">%1$s Aqui está o seu stock hoje.</string>
+    <string name="boas_vindas">Olá, %1$s</string>
+
+    <string name="lista_vazia_categoria">Não existem produtos em \"%1$s\".</string>
+    <string name="lista_vazia_pesquisa">Nenhum produto corresponde à pesquisa.</string>
+    <string name="lista_vazia">Ainda não existem produtos registados.</string>
+
+    <string name="detalhe_sem_descricao">Sem descrição registada.</string>
+    <string name="formato_stock_badge">Stock: %1$d un.</string>
+    <string name="formato_unidades">%1$d unidades</string>
+    <string name="formato_unidades_curto">%1$d un.</string>
+
+    <plurals name="contagem_produtos">
+        <item quantity="one">%d produto</item>
+        <item quantity="other">%d produtos</item>
+    </plurals>
+
+    <plurals name="contagem_stock_baixo">
+        <item quantity="one">%d produto com stock baixo</item>
+        <item quantity="other">%d produtos com stock baixo</item>
+    </plurals>
+
 </resources>
