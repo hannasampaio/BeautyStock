@@ -11,7 +11,7 @@ import com.example.beautystock.R
 object ProductValidator {
 
     /** Campo do formulário onde o erro deve ser apresentado. */
-    enum class Field { NAME, CATEGORY, PRICE, QUANTITY }
+    enum class Field { NAME, CATEGORY, PRICE, COST, QUANTITY, MIN_STOCK }
 
     /**
      * Resultado da validação: os dados já convertidos quando estão
@@ -23,7 +23,9 @@ object ProductValidator {
             val name: String,
             val category: String,
             val price: Double,
-            val quantity: Int
+            val costPrice: Double,
+            val quantity: Int,
+            val minStock: Int
         ) : Result
 
         data class Invalid(
@@ -32,16 +34,22 @@ object ProductValidator {
         ) : Result
     }
 
+    /** Converte um número escrito com vírgula ou ponto. */
+    private fun toDecimal(texto: String): Double? =
+        texto.trim().replace(",", ".").toDoubleOrNull()
+
     /**
-     * Verifica os campos obrigatórios e converte o preço e a
-     * quantidade. Devolve o primeiro erro encontrado, pela mesma
-     * ordem em que os campos aparecem no ecrã.
+     * Verifica os campos obrigatórios e converte os valores
+     * numéricos. Devolve o primeiro erro encontrado, pela ordem em
+     * que os campos aparecem no ecrã.
      */
     fun validate(
         name: String,
         category: String,
         price: String,
-        quantity: String
+        cost: String,
+        quantity: String,
+        minStock: String
     ): Result {
 
         val nomeLimpo = name.trim()
@@ -57,28 +65,35 @@ object ProductValidator {
             )
         }
 
-        val precoTexto = price.trim().replace(",", ".")
-
-        if (precoTexto.isEmpty()) {
+        if (price.isBlank()) {
             return Result.Invalid(Field.PRICE, R.string.erro_preco_obrigatorio)
         }
 
-        val precoValor = precoTexto.toDoubleOrNull()
+        val precoValor = toDecimal(price)
 
         if (precoValor == null || precoValor < 0) {
             return Result.Invalid(Field.PRICE, R.string.erro_preco_invalido)
         }
 
-        val quantidadeTexto = quantity.trim()
+        // O preço de custo é opcional: em branco significa "não registado".
+        val custoValor = if (cost.isBlank()) 0.0 else toDecimal(cost)
 
-        if (quantidadeTexto.isEmpty()) {
+        if (custoValor == null || custoValor < 0) {
+            return Result.Invalid(Field.COST, R.string.erro_custo_invalido)
+        }
+
+        if (custoValor > precoValor) {
+            return Result.Invalid(Field.COST, R.string.erro_custo_acima_venda)
+        }
+
+        if (quantity.isBlank()) {
             return Result.Invalid(
                 Field.QUANTITY,
                 R.string.erro_quantidade_obrigatoria
             )
         }
 
-        val quantidadeValor = quantidadeTexto.toIntOrNull()
+        val quantidadeValor = quantity.trim().toIntOrNull()
 
         if (quantidadeValor == null || quantidadeValor < 0) {
             return Result.Invalid(
@@ -87,11 +102,27 @@ object ProductValidator {
             )
         }
 
+        // Sem valor indicado assume-se o mínimo por omissão.
+        val minimoValor = if (minStock.isBlank()) {
+            StockLevel.DEFAULT_MIN
+        } else {
+            minStock.trim().toIntOrNull()
+        }
+
+        if (minimoValor == null || minimoValor < 0) {
+            return Result.Invalid(
+                Field.MIN_STOCK,
+                R.string.erro_stock_minimo_invalido
+            )
+        }
+
         return Result.Valid(
             name = nomeLimpo,
             category = category.trim(),
             price = precoValor,
-            quantity = quantidadeValor
+            costPrice = custoValor,
+            quantity = quantidadeValor,
+            minStock = minimoValor
         )
     }
 }

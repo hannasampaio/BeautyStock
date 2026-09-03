@@ -9,17 +9,20 @@ import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.databinding.ActivityMainBinding
+import com.example.beautystock.databinding.ItemLowStockBinding
 import com.example.beautystock.model.ProductModel
+import com.example.beautystock.ui.BottomNav
 import com.example.beautystock.util.Categories
+import com.example.beautystock.util.ProductImage
 import com.example.beautystock.util.StockLevel
 import kotlinx.coroutines.launch
 import java.util.Calendar
 
 /**
- * Menu principal da aplicação.
+ * Ecrã inicial da aplicação.
  *
- * Dá acesso ao registo de produtos, à consulta de produtos e ao
- * logout, e resume o estado do stock num relance.
+ * Resume o estado do stock — total de produtos, categorias, produtos
+ * em alerta e esgotados — e dá acesso rápido às ações mais usadas.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -29,8 +32,8 @@ class MainActivity : AppCompatActivity() {
     /** Nome do utilizador que iniciou sessão. */
     private var displayName: String = "Administrador"
 
-    /** Produtos que precisam de reposição. */
-    private var lowStockProducts: List<ProductModel> = emptyList()
+    /** Produtos que precisam de reposição ou já esgotaram. */
+    private var atencao: List<ProductModel> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,6 +42,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         database = AppDatabase.getDatabase(this)
+
+        BottomNav.setup(this, binding.bottomNav, R.id.nav_inicio)
 
         mostrarBoasVindas()
         configurarEventos()
@@ -78,80 +83,132 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Atualiza os contadores e o aviso de stock baixo. */
+    /** Atualiza os quatro contadores e a lista de alertas. */
     private fun atualizarResumo() {
 
         lifecycleScope.launch {
 
             val dao = database.productDao()
 
+            val esgotados = dao.getOutOfStock()
+            val stockBaixo = dao.getLowStock()
+
             binding.txtProductCount.text = dao.countProducts().toString()
             binding.txtCategoryCount.text = Categories.LIST.size.toString()
+            binding.txtLowCount.text = stockBaixo.size.toString()
+            binding.txtOutCount.text = esgotados.size.toString()
 
-            lowStockProducts = dao.getProductsByQuantityAscending()
-                .filter { it.quantity <= StockLevel.LOW }
+            // Os esgotados aparecem primeiro por serem mais urgentes.
+            atencao = esgotados + stockBaixo
 
-            mostrarAvisoStockBaixo()
+            mostrarListaDeAlertas()
         }
     }
 
     /**
-     * Mostra, no topo do ecrã, quais os produtos que estão a ficar
-     * sem stock. O cartão fica escondido quando não há nenhum.
+     * Preenche a lista "A precisar de atenção" com, no máximo, os
+     * primeiros produtos. O resto vê-se no ecrã de produtos.
      */
-    private fun mostrarAvisoStockBaixo() {
+    private fun mostrarListaDeAlertas() {
 
-        if (lowStockProducts.isEmpty()) {
-            binding.cardLowStock.visibility = View.GONE
-            return
-        }
+        binding.containerLowStock.removeAllViews()
 
-        binding.cardLowStock.visibility = View.VISIBLE
+        val vazio = atencao.isEmpty()
 
-        binding.txtLowStockTitle.text = resources.getQuantityString(
-            R.plurals.contagem_stock_baixo,
-            lowStockProducts.size,
-            lowStockProducts.size
-        )
+        binding.txtEmptyLowStock.visibility =
+            if (vazio) View.VISIBLE else View.GONE
 
-        binding.txtLowStockNames.text =
-            lowStockProducts.joinToString(", ") { produto ->
-                "${produto.name} (${produto.quantity})"
+        binding.btnVerTodos.visibility =
+            if (vazio) View.GONE else View.VISIBLE
+
+        atencao.take(MAX_ALERTAS).forEach { produto ->
+
+            val linha = ItemLowStockBinding.inflate(
+                layoutInflater,
+                binding.containerLowStock,
+                false
+            )
+
+            val nivel = StockLevel.levelOf(produto)
+
+            linha.txtName.text = produto.name
+            linha.txtCategory.text = produto.category
+
+            linha.txtQuantity.text = getString(
+                R.string.formato_unidades_curto,
+                produto.quantity
+            )
+
+            linha.txtQuantity.setBackgroundResource(nivel.pillRes)
+            linha.txtQuantity.setTextColor(getColor(nivel.textColorRes))
+            linha.viewEdge.setBackgroundResource(nivel.edgeRes)
+
+            ProductImage.load(linha.imgProduct, produto.imageUri)
+
+            linha.root.setOnClickListener {
+                abrirDetalhe(produto.id)
             }
+
+            binding.containerLowStock.addView(linha.root)
+        }
     }
 
     private fun configurarEventos() {
 
-        binding.cardAddProduct.setOnClickListener {
+        binding.layoutSearch.setOnClickListener { abrirProdutos() }
+
+        binding.cardProdutos.setOnClickListener { abrirProdutos() }
+        binding.cardCategorias.setOnClickListener { abrirCategorias() }
+
+        binding.cardLowStock.setOnClickListener {
+            abrirProdutos(ProductsActivity.FILTRO_STOCK_BAIXO)
+        }
+
+        binding.cardOutOfStock.setOnClickListener {
+            abrirProdutos(ProductsActivity.FILTRO_ESGOTADOS)
+        }
+
+        binding.btnNovoProduto.setOnClickListener {
             startActivity(Intent(this, AddProductActivity::class.java))
         }
 
-        binding.cardViewProducts.setOnClickListener {
-            abrirProdutos()
+        binding.btnVerStock.setOnClickListener { abrirProdutos() }
+        binding.btnCategorias.setOnClickListener { abrirCategorias() }
+
+        binding.btnVerTodos.setOnClickListener {
+            abrirProdutos(ProductsActivity.FILTRO_STOCK_BAIXO)
         }
 
-        binding.cardCategories.setOnClickListener {
-            abrirProdutos()
-        }
+        binding.btnNotifications.setOnClickListener { mostrarAlertasDeStock() }
 
-        binding.cardLowStock.setOnClickListener {
-            mostrarAlertasDeStock()
-        }
-
-        binding.btnMenu.setOnClickListener {
-            mostrarMenu()
-        }
-
-        binding.btnNotifications.setOnClickListener {
-            mostrarAlertasDeStock()
-        }
+        binding.btnProfile.setOnClickListener { mostrarMenu() }
     }
 
-    private fun abrirProdutos() {
-        startActivity(Intent(this, ProductsActivity::class.java))
+    private fun abrirProdutos(filtro: String? = null) {
+
+        val intent = Intent(this, ProductsActivity::class.java)
+
+        if (filtro != null) {
+            intent.putExtra(ProductsActivity.EXTRA_FILTRO_ESTADO, filtro)
+        }
+
+        startActivity(intent)
     }
 
-    /** Menu com as funcionalidades principais da aplicação. */
+    private fun abrirCategorias() {
+        startActivity(Intent(this, CategoriesActivity::class.java))
+    }
+
+    private fun abrirDetalhe(productId: Int) {
+
+        val intent = Intent(this, ProductDetailsActivity::class.java)
+
+        intent.putExtra(ProductDetailsActivity.EXTRA_PRODUCT_ID, productId)
+
+        startActivity(intent)
+    }
+
+    /** Menu do utilizador, com o logout. */
     private fun mostrarMenu() {
 
         val opcoes = arrayOf(
@@ -161,7 +218,7 @@ class MainActivity : AppCompatActivity() {
         )
 
         AlertDialog.Builder(this)
-            .setTitle(R.string.titulo_menu)
+            .setTitle(displayName)
             .setItems(opcoes) { _, opcaoSelecionada ->
 
                 when (opcaoSelecionada) {
@@ -177,13 +234,13 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    /** Lista, em detalhe, os produtos em nível crítico. */
+    /** Lista, em detalhe, os produtos que precisam de reposição. */
     private fun mostrarAlertasDeStock() {
 
-        val mensagem = if (lowStockProducts.isEmpty()) {
+        val mensagem = if (atencao.isEmpty()) {
             getString(R.string.msg_stock_suficiente)
         } else {
-            lowStockProducts.joinToString("\n") { produto ->
+            atencao.joinToString("\n") { produto ->
                 "• ${produto.name} — ${produto.quantity} un."
             }
         }
@@ -191,7 +248,9 @@ class MainActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle(R.string.titulo_stock_baixo)
             .setMessage(mensagem)
-            .setPositiveButton(R.string.acao_ver_produtos) { _, _ -> abrirProdutos() }
+            .setPositiveButton(R.string.acao_ver_produtos) { _, _ ->
+                abrirProdutos(ProductsActivity.FILTRO_STOCK_BAIXO)
+            }
             .setNegativeButton(R.string.acao_fechar, null)
             .show()
     }
@@ -221,6 +280,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
+
         const val EXTRA_USER_DISPLAY_NAME = "USER_DISPLAY_NAME"
+
+        /** Número de produtos mostrados no resumo do ecrã inicial. */
+        private const val MAX_ALERTAS = 4
     }
 }

@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.example.beautystock.R
 import com.example.beautystock.databinding.ItemProductBinding
 import com.example.beautystock.model.ProductModel
 import com.example.beautystock.util.Money
@@ -48,13 +49,24 @@ class ProductAdapter(
 
         fun bind(product: ProductModel) {
 
+            val contexto = binding.root.context
+
             binding.txtProductName.text = product.name
             binding.txtProductCategory.text = product.category
             binding.txtProductPrice.text = Money.format(product.price)
-            binding.txtProductQuantity.text = "${product.quantity} un."
+
+            binding.txtProductQuantity.text = contexto.getString(
+                R.string.formato_unidades_curto,
+                product.quantity
+            )
 
             ProductImage.load(binding.imgProduct, product.imageUri)
-            StockLevel.apply(binding.txtProductQuantity, product.quantity)
+
+            StockLevel.applyPill(binding.txtProductStatus, product)
+
+            binding.viewEdge.setBackgroundResource(
+                StockLevel.levelOf(product).edgeRes
+            )
 
             binding.root.setOnClickListener {
                 onProductClick(product)

@@ -5,25 +5,37 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * Testes aos limites que classificam o nível de existências.
+ * Testes à classificação das existências de um produto.
  */
 class StockLevelTest {
 
     @Test
-    fun `stock ate cinco unidades e critico`() {
-        assertEquals(StockLevel.Level.LOW, StockLevel.levelOf(0))
-        assertEquals(StockLevel.Level.LOW, StockLevel.levelOf(5))
+    fun `sem unidades o produto esta esgotado`() {
+        assertEquals(StockLevel.Level.OUT, StockLevel.levelOf(0, 5))
     }
 
     @Test
-    fun `stock entre seis e dez unidades e reduzido`() {
-        assertEquals(StockLevel.Level.MEDIUM, StockLevel.levelOf(6))
-        assertEquals(StockLevel.Level.MEDIUM, StockLevel.levelOf(10))
+    fun `ate ao minimo o stock esta em alerta`() {
+        assertEquals(StockLevel.Level.LOW, StockLevel.levelOf(1, 5))
+        assertEquals(StockLevel.Level.LOW, StockLevel.levelOf(5, 5))
     }
 
     @Test
-    fun `acima de dez unidades o stock e suficiente`() {
-        assertEquals(StockLevel.Level.AVAILABLE, StockLevel.levelOf(11))
-        assertEquals(StockLevel.Level.AVAILABLE, StockLevel.levelOf(250))
+    fun `acima do minimo o stock e suficiente`() {
+        assertEquals(StockLevel.Level.OK, StockLevel.levelOf(6, 5))
+        assertEquals(StockLevel.Level.OK, StockLevel.levelOf(250, 5))
+    }
+
+    @Test
+    fun `cada produto usa o seu proprio minimo`() {
+        // Doze unidades chegam para um mínimo de 5, mas não para 20.
+        assertEquals(StockLevel.Level.OK, StockLevel.levelOf(12, 5))
+        assertEquals(StockLevel.Level.LOW, StockLevel.levelOf(12, 20))
+    }
+
+    @Test
+    fun `sem minimo indicado usa o valor por omissao`() {
+        assertEquals(StockLevel.Level.LOW, StockLevel.levelOf(StockLevel.DEFAULT_MIN))
+        assertEquals(StockLevel.Level.OK, StockLevel.levelOf(StockLevel.DEFAULT_MIN + 1))
     }
 }

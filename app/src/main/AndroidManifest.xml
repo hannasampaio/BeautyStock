@@ -48,6 +48,11 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".activities.CategoriesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".activities.ProductDetailsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

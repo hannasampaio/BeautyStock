@@ -23,10 +23,18 @@
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
 
-    <!-- Níveis de stock -->
-    <color name="stock_available_text">#1F8443</color>
-    <color name="stock_medium_text">#B96A12</color>
-    <color name="stock_low_text">#D64545</color>
+    <!-- Estados de stock -->
+    <color name="stock_ok_text">#1F8443</color>
+    <color name="stock_low_text">#B96A12</color>
+    <color name="stock_out_text">#C93A3A</color>
+
+    <color name="stock_ok_bg">#E8F8ED</color>
+    <color name="stock_low_bg">#FFF3E0</color>
+    <color name="stock_out_bg">#FDECEC</color>
+
+    <color name="stock_ok_edge">#22C55E</color>
+    <color name="stock_low_edge">#F59E0B</color>
+    <color name="stock_out_edge">#EF4444</color>
 
     <!-- Aviso de stock baixo -->
     <color name="alert_background">#FFF3E0</color>

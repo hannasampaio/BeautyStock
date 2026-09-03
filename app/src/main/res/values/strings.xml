@@ -109,6 +109,7 @@
     <string name="boas_vindas">Olá, %1$s</string>
 
     <string name="lista_vazia_categoria">Não existem produtos em \"%1$s\".</string>
+    <string name="lista_vazia_estado">Não existem produtos no estado \"%1$s\".</string>
     <string name="lista_vazia_pesquisa">Nenhum produto corresponde à pesquisa.</string>
     <string name="lista_vazia">Ainda não existem produtos registados.</string>
 
@@ -126,5 +127,112 @@
         <item quantity="one">%d produto com stock baixo</item>
         <item quantity="other">%d produtos com stock baixo</item>
     </plurals>
+
+    <string name="perfil">Perfil</string>
+    <string name="mais_uma_unidade">Mais uma unidade</string>
+    <string name="menos_uma_unidade">Menos uma unidade</string>
+
+    <!-- Estados de stock -->
+    <string name="estado_em_stock">Em stock</string>
+    <string name="estado_stock_baixo">Stock baixo</string>
+    <string name="estado_esgotado">Esgotado</string>
+
+    <!-- Navegação inferior -->
+    <string name="nav_inicio">Início</string>
+    <string name="nav_produtos">Produtos</string>
+    <string name="nav_categorias">Categorias</string>
+
+    <!-- Ecrã inicial -->
+    <string name="dashboard_pesquisar">Pesquisar produtos...</string>
+    <string name="dashboard_produtos">Produtos</string>
+    <string name="dashboard_categorias">Categorias</string>
+    <string name="dashboard_stock_baixo">Stock baixo</string>
+    <string name="dashboard_esgotados">Esgotados</string>
+    <string name="dashboard_acoes">Ações rápidas</string>
+    <string name="dashboard_novo_produto">Novo produto</string>
+    <string name="dashboard_ver_stock">Ver stock</string>
+    <string name="dashboard_precisam_atencao">A precisar de atenção</string>
+    <string name="dashboard_ver_todos">Ver todos</string>
+    <string name="dashboard_tudo_em_ordem">Está tudo em ordem. Nenhum produto precisa de reposição.</string>
+
+    <!-- Lista de produtos -->
+    <string name="produtos_subtitulo">%1$d produtos registados</string>
+    <string name="produtos_pesquisar">Pesquisar produto ou referência...</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_com_contagem">%1$s (%2$d)</string>
+    <string name="acao_ordenar">Ordenar</string>
+    <string name="acao_filtrar_categoria">Filtrar por categoria</string>
+    <string name="titulo_categoria">Categoria</string>
+
+    <!-- Categorias -->
+    <string name="categorias_subtitulo">Toque numa categoria para ver os seus produtos</string>
+    <string name="categoria_contagem">%1$d produtos</string>
+    <string name="categoria_contagem_singular">1 produto</string>
+    <string name="categoria_sem_produtos">Sem produtos</string>
+
+    <!-- Detalhe do produto -->
+    <string name="detalhe_referencia">Ref. %1$s</string>
+    <string name="detalhe_preco_venda">Preço de venda</string>
+    <string name="detalhe_preco_custo">Custo</string>
+    <string name="detalhe_margem">Margem: %1$s</string>
+    <string name="detalhe_lucro_unidade">%1$s por unidade</string>
+    <string name="detalhe_nivel_stock">Nível de stock</string>
+    <string name="detalhe_minimo">Mínimo: %1$d un.</string>
+    <string name="detalhe_abaixo_minimo">Abaixo do stock mínimo recomendado (%1$d unidades).</string>
+    <string name="detalhe_sem_existencias">Sem existências. É preciso repor este produto.</string>
+    <string name="detalhe_valor_total">Valor total</string>
+    <string name="detalhe_valor_total_nota">Preço de venda × stock</string>
+    <string name="detalhe_iva">IVA</string>
+    <string name="detalhe_iva_valor">%1$d %%</string>
+    <string name="detalhe_movimentos">Movimentar stock</string>
+    <string name="detalhe_dar_entrada">Dar entrada</string>
+    <string name="detalhe_dar_entrada_nota">Receber encomenda</string>
+    <string name="detalhe_registar_saida">Registar saída</string>
+    <string name="detalhe_registar_saida_nota">Venda ao balcão</string>
+    <string name="detalhe_lote_logistica">Lote e logística</string>
+    <string name="detalhe_lote">Número de lote</string>
+    <string name="detalhe_validade">Validade</string>
+    <string name="detalhe_fornecedor">Fornecedor</string>
+    <string name="detalhe_localizacao">Localização</string>
+    <string name="detalhe_unidade">Unidade de medida</string>
+    <string name="detalhe_codigo_barras">Código de barras</string>
+    <string name="detalhe_validade_expirada">Prazo expirado</string>
+    <string name="detalhe_validade_valida">Validade válida</string>
+    <string name="detalhe_por_registar">Por registar</string>
+
+    <string name="msg_entrada_registada">Entrada registada. Stock atual: %1$d un.</string>
+    <string name="msg_saida_registada">Saída registada. Stock atual: %1$d un.</string>
+    <string name="msg_sem_stock_para_saida">Não há stock para dar saída.</string>
+    <string name="titulo_entrada">Dar entrada</string>
+    <string name="titulo_saida">Registar saída</string>
+    <string name="label_quantidade_movimento">Quantidade</string>
+    <string name="acao_confirmar">Confirmar</string>
+
+    <!-- Formulário -->
+    <string name="form_seccao_multimedia">Imagem do produto</string>
+    <string name="form_seccao_identificacao">Identificação</string>
+    <string name="form_seccao_precos">Preços e rentabilidade</string>
+    <string name="form_seccao_inventario">Inventário e alertas</string>
+    <string name="form_seccao_lote">Lote e rastreabilidade</string>
+    <string name="form_seccao_descricao">Descrição</string>
+    <string name="form_sku">Referência interna (SKU)</string>
+    <string name="form_barcode">Código de barras (EAN-13)</string>
+    <string name="form_preco_venda">Preço de venda (€) *</string>
+    <string name="form_preco_custo">Preço de custo (€)</string>
+    <string name="form_iva">Taxa de IVA</string>
+    <string name="form_quantidade">Quantidade em stock *</string>
+    <string name="form_stock_minimo">Stock mínimo (alerta)</string>
+    <string name="form_unidade">Unidade de medida</string>
+    <string name="form_lote">Número de lote</string>
+    <string name="form_validade">Data de validade</string>
+    <string name="form_fornecedor">Fornecedor</string>
+    <string name="form_localizacao">Localização física</string>
+    <string name="form_margem_estimada">Margem estimada: %1$s (%2$s por unidade)</string>
+    <string name="form_margem_sem_custo">Indique o preço de custo para calcular a margem.</string>
+    <string name="form_escolher_data">Escolher data</string>
+    <string name="form_aviso_stock_minimo">A quantidade indicada está abaixo do stock mínimo. O produto vai aparecer nos alertas.</string>
+    <string name="erro_stock_minimo_invalido">Stock mínimo inválido.</string>
+    <string name="erro_custo_invalido">Preço de custo inválido.</string>
+    <string name="erro_custo_acima_venda">O custo não pode ser superior ao preço de venda.</string>
 
 </resources>

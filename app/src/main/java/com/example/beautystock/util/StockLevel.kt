@@ -1,55 +1,89 @@
 package com.example.beautystock.util
 
 import android.widget.TextView
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import com.example.beautystock.R
+import com.example.beautystock.model.ProductModel
 
 /**
- * Classifica a quantidade em stock de um produto e aplica a cor
+ * Classifica as existências de um produto e aplica a cor
  * correspondente às etiquetas apresentadas na aplicação.
  *
- * Ter os limites num único sítio garante que a lista, os detalhes
- * e os alertas do ecrã inicial usam sempre os mesmos critérios.
+ * Ter esta lógica num único sítio garante que a lista, os detalhes,
+ * os filtros e os alertas usam sempre os mesmos critérios.
  */
 object StockLevel {
 
-    /** Até esta quantidade o stock é crítico e deve ser reposto. */
-    const val LOW = 5
+    /** Stock mínimo assumido quando o produto não define um. */
+    const val DEFAULT_MIN = 5
 
-    /** Até esta quantidade o stock é reduzido. */
-    const val MEDIUM = 10
-
-    /** Níveis possíveis de existências. */
-    enum class Level { LOW, MEDIUM, AVAILABLE }
-
-    /** Classifica uma quantidade. Separado da vista para ser testável. */
-    fun levelOf(quantity: Int): Level = when {
-        quantity <= LOW -> Level.LOW
-        quantity <= MEDIUM -> Level.MEDIUM
-        else -> Level.AVAILABLE
+    /**
+     * Estados possíveis das existências.
+     *
+     * Cada estado conhece as cores e os textos que lhe correspondem,
+     * evitando repetir `when` por todos os ecrãs.
+     */
+    enum class Level(
+        @StringRes val labelRes: Int,
+        @DrawableRes val pillRes: Int,
+        @DrawableRes val edgeRes: Int,
+        val textColorRes: Int,
+        @DrawableRes val iconRes: Int
+    ) {
+        OUT(
+            R.string.estado_esgotado,
+            R.drawable.bg_pill_out,
+            R.drawable.bg_edge_out,
+            R.color.stock_out_text,
+            R.drawable.delete_forever_24px
+        ),
+        LOW(
+            R.string.estado_stock_baixo,
+            R.drawable.bg_pill_low,
+            R.drawable.bg_edge_low,
+            R.color.stock_low_text,
+            R.drawable.notifications_active_24px
+        ),
+        OK(
+            R.string.estado_em_stock,
+            R.drawable.bg_pill_ok,
+            R.drawable.bg_edge_ok,
+            R.color.stock_ok_text,
+            R.drawable.check_box_24px
+        )
     }
 
-    /** Pinta uma etiqueta de acordo com o nível de stock indicado. */
-    fun apply(label: TextView, quantity: Int) {
+    /** Classifica uma quantidade. Separado da vista para ser testável. */
+    fun levelOf(quantity: Int, minStock: Int = DEFAULT_MIN): Level = when {
+        quantity <= 0 -> Level.OUT
+        quantity <= minStock -> Level.LOW
+        else -> Level.OK
+    }
 
-        val level = levelOf(quantity)
+    fun levelOf(product: ProductModel): Level =
+        levelOf(product.quantity, product.minStock)
 
-        val background = when (level) {
-            Level.LOW -> R.drawable.bg_stock_low
-            Level.MEDIUM -> R.drawable.bg_stock_medium
-            Level.AVAILABLE -> R.drawable.bg_stock_available
-        }
+    /**
+     * Preenche uma etiqueta com o estado do produto: fundo, cor do
+     * texto, ícone e legenda.
+     */
+    fun applyPill(label: TextView, product: ProductModel) {
 
-        val textColor = when (level) {
-            Level.LOW -> R.color.stock_low_text
-            Level.MEDIUM -> R.color.stock_medium_text
-            Level.AVAILABLE -> R.color.stock_available_text
-        }
+        val level = levelOf(product)
+        val context = label.context
 
-        label.setBackgroundResource(background)
+        label.setText(level.labelRes)
+        label.setBackgroundResource(level.pillRes)
 
-        label.setTextColor(
-            ContextCompat.getColor(label.context, textColor)
+        val color = ContextCompat.getColor(context, level.textColorRes)
+
+        label.setTextColor(color)
+        label.setCompoundDrawablesRelativeWithIntrinsicBounds(
+            level.iconRes, 0, 0, 0
         )
+        label.compoundDrawableTintList =
+            ContextCompat.getColorStateList(context, level.textColorRes)
     }
 }
