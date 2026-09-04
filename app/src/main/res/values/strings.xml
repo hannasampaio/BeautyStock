@@ -2,7 +2,7 @@
 <resources>
 
     <string name="app_name">BeautyStock</string>
-    <string name="splash_subtitle">Gestão de stock de cosméticos</string>
+    <string name="splash_subtitle">Gestão profissional de stock</string>
 
     <!-- Sugestões dos campos numéricos -->
     <string name="hint_preco">0,00</string>
