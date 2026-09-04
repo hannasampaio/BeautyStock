@@ -10,6 +10,6 @@ import androidx.annotation.StringRes
  * @param descriptionRes texto lido pelos leitores de ecrã.
  */
 data class OnboardingPage(
-    @DrawableRes val imageRes: Int,
-    @StringRes val descriptionRes: Int
+    @param:DrawableRes val imageRes: Int,
+    @param:StringRes val descriptionRes: Int
 )

@@ -45,7 +45,7 @@ class ProductsActivity : AppCompatActivity() {
     private var selectedOrder: Order = Order.NAME
 
     /** Critérios de ordenação disponíveis. */
-    private enum class Order(@StringRes val labelRes: Int) {
+    private enum class Order(@param:StringRes val labelRes: Int) {
         NAME(R.string.ordem_nome),
         QUANTITY_ASC(R.string.ordem_stock_asc),
         QUANTITY_DESC(R.string.ordem_stock_desc)

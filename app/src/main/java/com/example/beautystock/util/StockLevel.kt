@@ -1,6 +1,7 @@
 package com.example.beautystock.util
 
 import android.widget.TextView
+import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
@@ -26,11 +27,11 @@ object StockLevel {
      * evitando repetir `when` por todos os ecrãs.
      */
     enum class Level(
-        @StringRes val labelRes: Int,
-        @DrawableRes val pillRes: Int,
-        @DrawableRes val edgeRes: Int,
-        val textColorRes: Int,
-        @DrawableRes val iconRes: Int
+        @param:StringRes val labelRes: Int,
+        @param:DrawableRes val pillRes: Int,
+        @param:DrawableRes val edgeRes: Int,
+        @param:ColorRes val textColorRes: Int,
+        @param:DrawableRes val iconRes: Int
     ) {
         OUT(
             R.string.estado_esgotado,
