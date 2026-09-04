@@ -51,12 +51,7 @@ class MainActivity : AppCompatActivity() {
 
         database = AppDatabase.getDatabase(this)
 
-        BottomNav.setup(
-            activity = this,
-            view = binding.bottomNav,
-            selectedId = R.id.nav_inicio,
-            aoAbrirMais = { mostrarMenu() }
-        )
+        BottomNav.setup(this, binding.bottomNav, R.id.nav_inicio)
 
         mostrarBoasVindas()
         mostrarCategoriasEmDestaque()
@@ -344,6 +339,17 @@ class MainActivity : AppCompatActivity() {
         binding.btnVerStock.setOnClickListener { abrirProdutos() }
         binding.btnCategorias.setOnClickListener { abrirCategorias() }
 
+        binding.btnRelatorios.setOnClickListener {
+            AppMessage.aviso(
+                activity = this,
+                titulo = getString(R.string.msg_em_breve_titulo),
+                detalhe = getString(
+                    R.string.msg_em_breve,
+                    getString(R.string.dashboard_relatorios)
+                )
+            )
+        }
+
         binding.btnVerTodasCategorias.setOnClickListener { abrirCategorias() }
 
         binding.btnVerTodos.setOnClickListener {
@@ -352,7 +358,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnNotifications.setOnClickListener { mostrarAlertasDeStock() }
 
-        binding.btnProfile.setOnClickListener { mostrarMenu() }
+        binding.btnProfile.setOnClickListener { abrirMais() }
     }
 
     private fun abrirProdutos(filtro: String? = null) {
@@ -389,33 +395,14 @@ class MainActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-    /** Menu do utilizador, com o logout. */
-    private fun mostrarMenu() {
+    /** Abre a página "Mais", com as restantes opções. */
+    private fun abrirMais() {
 
-        val opcoes = arrayOf(
-            getString(R.string.menu_registar),
-            getString(R.string.menu_consultar),
-            getString(R.string.menu_categorias),
-            getString(R.string.menu_terminar_sessao)
-        )
+        val intent = Intent(this, MoreActivity::class.java)
 
-        AlertDialog.Builder(this)
-            .setTitle(displayName)
-            .setItems(opcoes) { _, opcaoSelecionada ->
+        intent.putExtra(EXTRA_USER_DISPLAY_NAME, displayName)
 
-                when (opcaoSelecionada) {
-                    0 -> startActivity(
-                        Intent(this, AddProductActivity::class.java)
-                    )
-
-                    1 -> abrirProdutos()
-
-                    2 -> abrirCategorias()
-
-                    3 -> mostrarDialogoLogout()
-                }
-            }
-            .show()
+        startActivity(intent)
     }
 
     /** Lista, em detalhe, os produtos que precisam de reposição. */
@@ -437,30 +424,6 @@ class MainActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.acao_fechar, null)
             .show()
-    }
-
-    private fun mostrarDialogoLogout() {
-
-        AlertDialog.Builder(this)
-            .setTitle(R.string.titulo_logout)
-            .setMessage(R.string.msg_logout)
-            .setNegativeButton(R.string.acao_cancelar, null)
-            .setPositiveButton(R.string.acao_sair) { _, _ -> terminarSessao() }
-            .show()
-    }
-
-    /** Fecha a sessão e regressa ao ecrã de login. */
-    private fun terminarSessao() {
-
-        val intent = Intent(this, LoginActivity::class.java)
-
-        // Limpa o histórico para que o botão "voltar" não regresse
-        // ao interior da aplicação depois do logout.
-        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                Intent.FLAG_ACTIVITY_CLEAR_TASK
-
-        startActivity(intent)
-        finish()
     }
 
     companion object {

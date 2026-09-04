@@ -312,4 +312,36 @@
     <string name="dashboard_grafico">Gráfico de existências por categoria</string>
     <string name="nav_mais">Mais</string>
     <string name="menu_categorias">Ver categorias</string>
+    <!-- Página "Mais" -->
+    <string name="mais_subtitulo">Outras opções e definições</string>
+    <string name="mais_grupo_gestao">Gestão</string>
+    <string name="mais_grupo_conta">Conta</string>
+    <string name="mais_grupo_ajuda">Ajuda</string>
+    <string name="dashboard_relatorios">Relatórios</string>
+
+    <string name="mais_categorias">Categorias</string>
+    <string name="mais_categorias_descricao">As famílias de produtos</string>
+    <string name="mais_relatorios">Relatórios</string>
+    <string name="mais_relatorios_descricao">Vendas e reposições por período</string>
+    <string name="mais_estatisticas">Estatísticas</string>
+    <string name="mais_estatisticas_descricao">Existências por categoria</string>
+    <string name="mais_movimentos">Histórico de movimentos</string>
+    <string name="mais_movimentos_descricao">Entradas e saídas de stock</string>
+
+    <string name="mais_perfil">Meu perfil</string>
+    <string name="mais_perfil_descricao">Nome e palavra-passe</string>
+    <string name="mais_notificacoes">Notificações</string>
+    <string name="mais_notificacoes_descricao">Avisos de stock baixo</string>
+    <string name="mais_definicoes">Definições</string>
+    <string name="mais_definicoes_descricao">Preferências da aplicação</string>
+
+    <string name="mais_ajuda">Ajuda e suporte</string>
+    <string name="mais_ajuda_descricao">Perguntas frequentes</string>
+    <string name="mais_sobre">Sobre o BeautyStock</string>
+    <string name="mais_sobre_descricao">Versão e créditos</string>
+
+    <string name="mais_versao">BeautyStock %1$s</string>
+    <string name="msg_em_breve_titulo">Em breve</string>
+    <string name="msg_em_breve">%1$s fica disponível numa próxima versão.</string>
+    <string name="titulo_terminar_sessao">Deseja terminar a sessão?</string>
 </resources>

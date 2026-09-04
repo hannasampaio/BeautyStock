@@ -95,14 +95,6 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_welcome_band">
 
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="end|bottom"
-                    android:contentDescription="@null"
-                    android:scaleType="fitEnd"
-                    android:src="@drawable/bg_welcome_silhuetas" />
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -359,82 +351,120 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <HorizontalScrollView
+            <!-- Grelha de duas colunas: nenhum botão sai do ecrã. -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:clipToPadding="false"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
                 android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:scrollbars="none">
+                android:paddingEnd="16dp">
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/btnNovoProduto"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_primary"
+                    android:clickable="true"
+                    android:drawableStart="@drawable/baseline_add_24"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/white"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="10dp"
+                    android:text="@string/dashboard_novo_produto"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/btnNovoProduto"
-                        android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_pill_primary"
-                        android:clickable="true"
-                        android:drawableStart="@drawable/baseline_add_24"
-                        android:drawablePadding="7dp"
-                        android:drawableTint="@color/white"
-                        android:focusable="true"
-                        android:foreground="?attr/selectableItemBackground"
-                        android:gravity="center"
-                        android:paddingStart="18dp"
-                        android:paddingEnd="20dp"
-                        android:text="@string/dashboard_novo_produto"
-                        android:textColor="@color/white"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/btnVerStock"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_outline"
+                    android:clickable="true"
+                    android:drawableStart="@drawable/inventory_24px"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/beauty_primary_dark"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="10dp"
+                    android:text="@string/dashboard_ver_stock"
+                    android:textColor="@color/beauty_primary_dark"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/btnVerStock"
-                        android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:layout_marginStart="10dp"
-                        android:background="@drawable/bg_pill_outline"
-                        android:clickable="true"
-                        android:drawableStart="@drawable/inventory_24px"
-                        android:drawablePadding="7dp"
-                        android:drawableTint="@color/beauty_primary_dark"
-                        android:focusable="true"
-                        android:foreground="?attr/selectableItemBackground"
-                        android:gravity="center"
-                        android:paddingStart="18dp"
-                        android:paddingEnd="20dp"
-                        android:text="@string/dashboard_ver_stock"
-                        android:textColor="@color/beauty_primary_dark"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+            </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/btnCategorias"
-                        android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:layout_marginStart="10dp"
-                        android:background="@drawable/bg_pill_outline"
-                        android:clickable="true"
-                        android:drawableStart="@drawable/category_24px"
-                        android:drawablePadding="7dp"
-                        android:drawableTint="@color/beauty_primary_dark"
-                        android:focusable="true"
-                        android:foreground="?attr/selectableItemBackground"
-                        android:gravity="center"
-                        android:paddingStart="18dp"
-                        android:paddingEnd="20dp"
-                        android:text="@string/nav_categorias"
-                        android:textColor="@color/beauty_primary_dark"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
 
-                </LinearLayout>
+                <TextView
+                    android:id="@+id/btnCategorias"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_outline"
+                    android:clickable="true"
+                    android:drawableStart="@drawable/category_24px"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/beauty_primary_dark"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="10dp"
+                    android:text="@string/nav_categorias"
+                    android:textColor="@color/beauty_primary_dark"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
-            </HorizontalScrollView>
+                <TextView
+                    android:id="@+id/btnRelatorios"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_outline"
+                    android:clickable="true"
+                    android:drawableStart="@drawable/trending_up_24px"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/beauty_primary_dark"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="10dp"
+                    android:text="@string/dashboard_relatorios"
+                    android:textColor="@color/beauty_primary_dark"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
 
             <!-- A PRECISAR DE ATENÇÃO -->
             <LinearLayout
