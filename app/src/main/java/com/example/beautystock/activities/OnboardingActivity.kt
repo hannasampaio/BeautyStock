@@ -175,10 +175,9 @@ class OnboardingActivity : AppCompatActivity() {
         }
 
         binding.btnPular.setOnClickListener {
-            // Fecha a apresentação para o botão "voltar" do telemóvel
-            // não regressar ao carrossel.
+            // A apresentação fica por baixo: ao voltar do login, o
+            // carrossel reaparece na página em que estava.
             abrir(LoginActivity::class.java)
-            finish()
         }
     }
 
