@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fundo da mensagem de sucesso: roxo da identidade da aplicação. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="0"
+        android:endColor="#7C3AED"
+        android:startColor="#9F7AEA" />
+    <corners android:radius="16dp" />
+</shape>

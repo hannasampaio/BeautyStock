@@ -2,12 +2,12 @@ package com.example.beautystock.activities
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.AppMessage
 import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityLoginBinding
 import com.example.beautystock.model.UserModel
@@ -31,6 +31,14 @@ class LoginActivity : AppCompatActivity() {
         prepararDadosIniciais()
         configurarEventos()
         configurarBotaoVoltar()
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        // Mensagem que tenha ficado do ecrã anterior, por exemplo a
+        // confirmação de que a palavra-passe foi alterada.
+        AppMessage.mostrarPendente(this)
     }
 
     /**
@@ -199,11 +207,11 @@ class LoginActivity : AppCompatActivity() {
 
             } else {
 
-                Toast.makeText(
-                    this@LoginActivity,
-                    R.string.msg_credenciais_invalidas,
-                    Toast.LENGTH_SHORT
-                ).show()
+                AppMessage.erro(
+                    activity = this@LoginActivity,
+                    titulo = getString(R.string.msg_credenciais_invalidas),
+                    detalhe = getString(R.string.msg_credenciais_invalidas_ajuda)
+                )
             }
         }
     }

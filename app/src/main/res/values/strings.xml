@@ -275,4 +275,9 @@
     <string name="msg_conta_criada_titulo">Conta criada com sucesso!</string>
     <string name="msg_conta_criada_nome">Bem-vindo, %1$s!</string>
 
+    <string name="msg_credenciais_invalidas_ajuda">Verifique o email e a palavra-passe.</string>
+    <string name="msg_password_alterada_titulo">Palavra-passe alterada!</string>
+    <string name="msg_entrada_titulo">Entrada registada</string>
+    <string name="msg_saida_titulo">Saída registada</string>
+    <string name="msg_stock_atual">Stock atual: %1$d un.</string>
 </resources>

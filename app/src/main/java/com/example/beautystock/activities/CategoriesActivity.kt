@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.AppMessage
 import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityCategoriesBinding
 import com.example.beautystock.databinding.ItemCategoryBinding
@@ -39,6 +40,9 @@ class CategoriesActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         mostrarCategorias()
+
+        // Mensagem que tenha ficado do ecrã anterior.
+        AppMessage.mostrarPendente(this)
     }
 
     private fun mostrarCategorias() {

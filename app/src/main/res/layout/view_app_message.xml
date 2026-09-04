@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-    Mensagem de sucesso com a identidade da aplicação: fundo roxo,
-    cantos arredondados, ícone de confirmação e duas linhas.
+    Mensagem da aplicação: fundo colorido conforme o tipo, cantos
+    arredondados, ícone e uma ou duas linhas de texto.
+
+    O fundo e o ícone são definidos em código, para o mesmo layout
+    servir sucesso, erro e aviso.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/caixaMensagem"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_button"
+    android:background="@drawable/bg_message_success"
     android:baselineAligned="false"
     android:elevation="6dp"
     android:gravity="center_vertical"
@@ -20,6 +24,7 @@
     android:paddingBottom="16dp">
 
     <ImageView
+        android:id="@+id/imgMensagem"
         android:layout_width="26dp"
         android:layout_height="26dp"
         android:contentDescription="@null"
@@ -34,7 +39,7 @@
         android:orientation="vertical">
 
         <TextView
-            android:id="@+id/txtSnackTitle"
+            android:id="@+id/txtMensagemTitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="@color/white"
@@ -43,12 +48,13 @@
             tools:text="Conta criada com sucesso!" />
 
         <TextView
-            android:id="@+id/txtSnackMessage"
+            android:id="@+id/txtMensagemDetalhe"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
-            android:textColor="@color/beauty_primary_light"
+            android:textColor="@color/white"
             android:textSize="13sp"
+            android:alpha="0.85"
             tools:text="Bem-vindo, Hanna!" />
 
     </LinearLayout>

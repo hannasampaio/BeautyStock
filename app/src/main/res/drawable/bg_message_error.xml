@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fundo da mensagem de erro: vermelho suave, na mesma família. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="0"
+        android:endColor="#D64545"
+        android:startColor="#E96A6A" />
+    <corners android:radius="16dp" />
+</shape>

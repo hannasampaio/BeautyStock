@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
-import com.example.beautystock.ui.SuccessSnackbar
+import com.example.beautystock.ui.AppMessage
 import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityMainBinding
 import com.example.beautystock.databinding.ItemLowStockBinding
@@ -59,6 +59,9 @@ class MainActivity : AppCompatActivity() {
 
         // O resumo é recalculado sempre que se regressa a este ecrã.
         atualizarResumo()
+
+        // Mensagem que tenha ficado do ecrã anterior.
+        AppMessage.mostrarPendente(this)
     }
 
     /** Mensagem de boas-vindas com o nome do utilizador autenticado. */
@@ -92,11 +95,10 @@ class MainActivity : AppCompatActivity() {
 
         val primeiroNome = displayName.trim().substringBefore(' ')
 
-        SuccessSnackbar.show(
+        AppMessage.sucesso(
             activity = this,
-            anchor = binding.bottomNav,
             titulo = getString(R.string.msg_conta_criada_titulo),
-            mensagem = getString(R.string.msg_conta_criada_nome, primeiroNome)
+            detalhe = getString(R.string.msg_conta_criada_nome, primeiroNome)
         )
     }
 

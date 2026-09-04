@@ -3,12 +3,12 @@ package com.example.beautystock.activities
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.AppMessage
 import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityProductDetailsBinding
 import com.example.beautystock.model.ProductModel
@@ -44,11 +44,10 @@ class ProductDetailsActivity : AppCompatActivity() {
         productId = intent.getIntExtra(EXTRA_PRODUCT_ID, 0)
 
         if (productId == 0) {
-            Toast.makeText(
-                this,
-                R.string.msg_produto_nao_aberto,
-                Toast.LENGTH_SHORT
-            ).show()
+            AppMessage.guardarPendente(
+                tipo = AppMessage.Tipo.ERRO,
+                titulo = getString(R.string.msg_produto_nao_aberto)
+            )
 
             finish()
             return
@@ -63,6 +62,9 @@ class ProductDetailsActivity : AppCompatActivity() {
 
         // Recarrega os dados para refletir alterações feitas na edição.
         carregarProduto()
+
+        // Mensagem que tenha ficado do ecrã anterior.
+        AppMessage.mostrarPendente(this)
     }
 
     /** Os rótulos da tabela de logística não mudam com o produto. */
@@ -118,11 +120,10 @@ class ProductDetailsActivity : AppCompatActivity() {
             val product = database.productDao().getProductById(productId)
 
             if (product == null) {
-                Toast.makeText(
-                    this@ProductDetailsActivity,
-                    R.string.msg_produto_nao_encontrado,
-                    Toast.LENGTH_SHORT
-                ).show()
+                AppMessage.guardarPendente(
+                    tipo = AppMessage.Tipo.ERRO,
+                    titulo = getString(R.string.msg_produto_nao_encontrado)
+                )
 
                 finish()
                 return@launch
@@ -286,11 +287,10 @@ class ProductDetailsActivity : AppCompatActivity() {
         val product = currentProduct ?: return
 
         if (!entrada && product.quantity <= 0) {
-            Toast.makeText(
-                this,
-                R.string.msg_sem_stock_para_saida,
-                Toast.LENGTH_SHORT
-            ).show()
+            AppMessage.aviso(
+                activity = this,
+                titulo = getString(R.string.msg_sem_stock_para_saida)
+            )
             return
         }
 
@@ -336,15 +336,14 @@ class ProductDetailsActivity : AppCompatActivity() {
 
             database.productDao().updateQuantity(product.id, nova)
 
-            Toast.makeText(
-                this@ProductDetailsActivity,
-                getString(
-                    if (entrada) R.string.msg_entrada_registada
-                    else R.string.msg_saida_registada,
-                    nova
+            AppMessage.sucesso(
+                activity = this@ProductDetailsActivity,
+                titulo = getString(
+                    if (entrada) R.string.msg_entrada_titulo
+                    else R.string.msg_saida_titulo
                 ),
-                Toast.LENGTH_SHORT
-            ).show()
+                detalhe = getString(R.string.msg_stock_atual, nova)
+            )
 
             carregarProduto()
         }
@@ -372,11 +371,11 @@ class ProductDetailsActivity : AppCompatActivity() {
 
             database.productDao().deleteProduct(product)
 
-            Toast.makeText(
-                this@ProductDetailsActivity,
-                R.string.msg_produto_eliminado,
-                Toast.LENGTH_SHORT
-            ).show()
+            // O detalhe fecha a seguir: a mensagem aparece na lista.
+            AppMessage.guardarPendente(
+                tipo = AppMessage.Tipo.SUCESSO,
+                titulo = getString(R.string.msg_produto_eliminado)
+            )
 
             finish()
         }

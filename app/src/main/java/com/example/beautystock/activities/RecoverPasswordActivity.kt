@@ -1,11 +1,11 @@
 package com.example.beautystock.activities
 
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.AppMessage
 import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityRecoverPasswordBinding
 import kotlinx.coroutines.launch
@@ -102,11 +102,12 @@ class RecoverPasswordActivity : AppCompatActivity() {
 
             userDao.updatePassword(utilizador.id, nova)
 
-            Toast.makeText(
-                this@RecoverPasswordActivity,
-                R.string.msg_password_alterada,
-                Toast.LENGTH_LONG
-            ).show()
+            // O ecrã fecha a seguir: a mensagem aparece já no login.
+            AppMessage.guardarPendente(
+                tipo = AppMessage.Tipo.SUCESSO,
+                titulo = getString(R.string.msg_password_alterada_titulo),
+                detalhe = getString(R.string.msg_password_alterada)
+            )
 
             // Regressa ao login para a nova palavra-passe ser usada já.
             finish()

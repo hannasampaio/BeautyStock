@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -13,6 +12,7 @@ import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.AppMessage
 import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityAddProductBinding
 import com.example.beautystock.model.ProductModel
@@ -211,7 +211,7 @@ class AddProductActivity : AppCompatActivity() {
             val product = database.productDao().getProductById(productId)
 
             if (product == null) {
-                mostrarMensagem(getString(R.string.msg_produto_nao_encontrado))
+                mostrarMensagem(getString(R.string.msg_produto_nao_encontrado), erro = true)
                 finish()
                 return@launch
             }
@@ -492,8 +492,15 @@ class AddProductActivity : AppCompatActivity() {
         binding.layoutMinStock.error = null
     }
 
-    private fun mostrarMensagem(texto: String) {
-        Toast.makeText(this, texto, Toast.LENGTH_LONG).show()
+    /**
+     * Mensagem mostrada no ecrã seguinte, porque o formulário fecha
+     * logo a seguir a gravar.
+     */
+    private fun mostrarMensagem(texto: String, erro: Boolean = false) {
+        AppMessage.guardarPendente(
+            tipo = if (erro) AppMessage.Tipo.ERRO else AppMessage.Tipo.SUCESSO,
+            titulo = texto
+        )
     }
 
     /**

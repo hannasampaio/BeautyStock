@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.beautystock.R
 import com.example.beautystock.adapter.ProductAdapter
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.AppMessage
 import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityProductsBinding
 import com.example.beautystock.model.ProductModel
@@ -78,6 +79,9 @@ class ProductsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         carregarProdutos()
+
+        // Mensagem que tenha ficado do ecrã anterior.
+        AppMessage.mostrarPendente(this)
     }
 
     private fun configurarRecyclerView() {
