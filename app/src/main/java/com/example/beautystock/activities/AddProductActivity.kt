@@ -402,8 +402,9 @@ class AddProductActivity : AppCompatActivity() {
     private suspend fun gravarProduto(product: ProductModel) {
 
         val dao = database.productDao()
+        val novoProduto = productId == 0
 
-        val mensagem = if (productId == 0) {
+        val mensagem = if (novoProduto) {
             dao.insertProduct(product)
             getString(R.string.msg_produto_registado, product.name)
         } else {
@@ -413,6 +414,26 @@ class AddProductActivity : AppCompatActivity() {
 
         limparRascunho()
         mostrarMensagem(mensagem)
+
+        if (novoProduto) {
+            // Depois de registar um produto novo regressa-se ao menu
+            // principal, onde o resumo já reflete a alteração.
+            voltarAoMenuPrincipal()
+        } else {
+            // Ao editar, regressa-se ao detalhe do produto alterado.
+            finish()
+        }
+    }
+
+    /** Volta ao menu principal, fechando os ecrãs que estão por cima. */
+    private fun voltarAoMenuPrincipal() {
+
+        val intent = Intent(this, MainActivity::class.java)
+
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+        startActivity(intent)
         finish()
     }
 
