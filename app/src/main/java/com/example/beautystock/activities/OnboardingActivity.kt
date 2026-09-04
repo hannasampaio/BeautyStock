@@ -6,11 +6,10 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.viewpager2.widget.ViewPager2
 import com.example.beautystock.R
 import com.example.beautystock.adapter.OnboardingAdapter
+import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityOnboardingBinding
 import com.example.beautystock.model.OnboardingPage
 
@@ -50,40 +49,10 @@ class OnboardingActivity : AppCompatActivity() {
         binding = ActivityOnboardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        aplicarMargensDoSistema()
+        SystemBars.apply(binding.rootOnboarding)
         configurarPaginas()
         criarIndicadores()
         configurarEventos()
-    }
-
-    /**
-     * Afasta o conteúdo das zonas ocupadas pelo sistema.
-     *
-     * Em cima conta com a barra de estado e também com o recorte da
-     * câmara frontal, somando uma pequena folga para que nem o
-     * logótipo nem o botão "Pular" fiquem encostados. Em baixo, os
-     * botões ficam sempre acima da barra de navegação.
-     */
-    private fun aplicarMargensDoSistema() {
-
-        val folga = resources.getDimensionPixelSize(R.dimen.onboarding_safe_top)
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.rootOnboarding) { view, insets ->
-
-            val zonas = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or
-                        WindowInsetsCompat.Type.displayCutout()
-            )
-
-            view.setPadding(
-                zonas.left,
-                zonas.top + folga,
-                zonas.right,
-                zonas.bottom
-            )
-
-            insets
-        }
     }
 
     private fun configurarPaginas() {

@@ -8,6 +8,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.SuccessSnackbar
+import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityMainBinding
 import com.example.beautystock.databinding.ItemLowStockBinding
 import com.example.beautystock.model.ProductModel
@@ -41,12 +43,15 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        SystemBars.apply(binding.rootMain)
+
         database = AppDatabase.getDatabase(this)
 
         BottomNav.setup(this, binding.bottomNav, R.id.nav_inicio)
 
         mostrarBoasVindas()
         configurarEventos()
+        mostrarMensagemDeContaCriada()
     }
 
     override fun onResume() {
@@ -69,6 +74,30 @@ class MainActivity : AppCompatActivity() {
 
         binding.txtGreetingMessage.text =
             getString(R.string.saudacao_completa, saudacaoDoDia())
+    }
+
+    /**
+     * Dá as boas-vindas a quem acabou de criar conta.
+     *
+     * O aviso é consumido do intent depois de mostrado, para não
+     * voltar a aparecer ao rodar o ecrã nem ao regressar a este.
+     */
+    private fun mostrarMensagemDeContaCriada() {
+
+        if (!intent.getBooleanExtra(EXTRA_CONTA_CRIADA, false)) {
+            return
+        }
+
+        intent.removeExtra(EXTRA_CONTA_CRIADA)
+
+        val primeiroNome = displayName.trim().substringBefore(' ')
+
+        SuccessSnackbar.show(
+            activity = this,
+            anchor = binding.bottomNav,
+            titulo = getString(R.string.msg_conta_criada_titulo),
+            mensagem = getString(R.string.msg_conta_criada_nome, primeiroNome)
+        )
     }
 
     /** Devolve "Bom dia", "Boa tarde" ou "Boa noite" conforme a hora. */
@@ -282,6 +311,9 @@ class MainActivity : AppCompatActivity() {
     companion object {
 
         const val EXTRA_USER_DISPLAY_NAME = "USER_DISPLAY_NAME"
+
+        /** Assinala que o utilizador acabou de criar a conta. */
+        const val EXTRA_CONTA_CRIADA = "extra_conta_criada"
 
         /** Número de produtos mostrados no resumo do ecrã inicial. */
         private const val MAX_ALERTAS = 4

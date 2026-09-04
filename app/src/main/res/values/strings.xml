@@ -272,6 +272,7 @@
     <string name="erro_nome_apresentacao">Indique o nome a apresentar.</string>
     <string name="erro_utilizador_ocupado">Esse nome de utilizador já está a ser usado.</string>
     <string name="erro_utilizador_curto">O utilizador tem de ter pelo menos 3 caracteres.</string>
-    <string name="msg_conta_criada">Conta criada. Bem-vinda, %1$s!</string>
+    <string name="msg_conta_criada_titulo">Conta criada com sucesso!</string>
+    <string name="msg_conta_criada_nome">Bem-vinda, %1$s!</string>
 
 </resources>

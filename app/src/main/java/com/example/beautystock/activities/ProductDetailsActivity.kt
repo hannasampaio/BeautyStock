@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityProductDetailsBinding
 import com.example.beautystock.model.ProductModel
 import com.example.beautystock.util.Dates
@@ -35,6 +36,8 @@ class ProductDetailsActivity : AppCompatActivity() {
 
         binding = ActivityProductDetailsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        SystemBars.apply(binding.rootDetails)
 
         database = AppDatabase.getDatabase(this)
 

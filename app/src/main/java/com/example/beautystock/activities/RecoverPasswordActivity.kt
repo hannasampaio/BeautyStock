@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityRecoverPasswordBinding
 import kotlinx.coroutines.launch
 
@@ -26,6 +27,8 @@ class RecoverPasswordActivity : AppCompatActivity() {
 
         binding = ActivityRecoverPasswordBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        SystemBars.apply(binding.rootRecover)
 
         database = AppDatabase.getDatabase(this)
 

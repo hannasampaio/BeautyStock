@@ -2,11 +2,11 @@ package com.example.beautystock.activities
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityRegisterBinding
 import com.example.beautystock.model.UserModel
 import kotlinx.coroutines.launch
@@ -27,6 +27,8 @@ class RegisterActivity : AppCompatActivity() {
 
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        SystemBars.apply(binding.rootRegister)
 
         database = AppDatabase.getDatabase(this)
 
@@ -112,16 +114,13 @@ class RegisterActivity : AppCompatActivity() {
                 )
             )
 
-            Toast.makeText(
-                this@RegisterActivity,
-                getString(R.string.msg_conta_criada, displayName),
-                Toast.LENGTH_LONG
-            ).show()
-
-            // Entra diretamente com a conta acabada de criar.
+            // Entra diretamente com a conta acabada de criar. A
+            // mensagem de sucesso é dada já no ecrã inicial, para
+            // poder ficar por cima da barra de navegação.
             val intent = Intent(this@RegisterActivity, MainActivity::class.java)
 
             intent.putExtra(MainActivity.EXTRA_USER_DISPLAY_NAME, displayName)
+            intent.putExtra(MainActivity.EXTRA_CONTA_CRIADA, true)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                     Intent.FLAG_ACTIVITY_CLEAR_TASK
 

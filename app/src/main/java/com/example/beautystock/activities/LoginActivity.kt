@@ -5,11 +5,10 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityLoginBinding
 import com.example.beautystock.model.UserModel
 import com.example.beautystock.util.DemoData
@@ -28,29 +27,10 @@ class LoginActivity : AppCompatActivity() {
 
         database = AppDatabase.getDatabase(this)
 
-        aplicarMargensDoSistema()
+        SystemBars.apply(binding.rootLogin)
         prepararDadosIniciais()
         configurarEventos()
         configurarBotaoVoltar()
-    }
-
-    /**
-     * Afasta o conteúdo da barra de estado e do recorte da câmara,
-     * para que a seta de voltar não fique escondida.
-     */
-    private fun aplicarMargensDoSistema() {
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.rootLogin) { view, insets ->
-
-            val zonas = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or
-                        WindowInsetsCompat.Type.displayCutout()
-            )
-
-            view.setPadding(zonas.left, zonas.top, zonas.right, zonas.bottom)
-
-            insets
-        }
     }
 
     /**

@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityCategoriesBinding
 import com.example.beautystock.databinding.ItemCategoryBinding
 import com.example.beautystock.ui.BottomNav
@@ -27,6 +28,8 @@ class CategoriesActivity : AppCompatActivity() {
 
         binding = ActivityCategoriesBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        SystemBars.apply(binding.rootCategories)
 
         database = AppDatabase.getDatabase(this)
 

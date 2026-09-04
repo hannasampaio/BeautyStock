@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.beautystock.R
 import com.example.beautystock.adapter.ProductAdapter
 import com.example.beautystock.database.AppDatabase
+import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityProductsBinding
 import com.example.beautystock.model.ProductModel
 import com.example.beautystock.ui.BottomNav
@@ -54,6 +55,8 @@ class ProductsActivity : AppCompatActivity() {
 
         binding = ActivityProductsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        SystemBars.apply(binding.rootProducts)
 
         database = AppDatabase.getDatabase(this)
 

@@ -12,7 +12,8 @@
     android:id="@+id/rootOnboarding"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/onboarding_band">
+    android:background="@color/onboarding_band"
+    android:paddingTop="@dimen/onboarding_safe_top">
 
     <LinearLayout
         android:layout_width="match_parent"
