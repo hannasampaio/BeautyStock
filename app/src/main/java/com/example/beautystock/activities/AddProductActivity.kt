@@ -123,6 +123,10 @@ class AddProductActivity : AppCompatActivity() {
         binding.wrapperBack.setOnClickListener(sair)
         binding.btnCancel.setOnClickListener(sair)
 
+        binding.btnHome.setOnClickListener {
+            sairDoFormulario(paraOMenuPrincipal = true)
+        }
+
         binding.cardProductImage.setOnClickListener {
             selecionarImagem.launch(arrayOf("image/*"))
         }
@@ -493,10 +497,14 @@ class AddProductActivity : AppCompatActivity() {
      * Sai do formulário. Se houver dados por gravar, pede confirmação
      * para que não se perca trabalho por engano.
      */
-    private fun sairDoFormulario() {
+    private fun sairDoFormulario(paraOMenuPrincipal: Boolean = false) {
+
+        val sair = {
+            if (paraOMenuPrincipal) voltarAoMenuPrincipal() else finish()
+        }
 
         if (productId != 0 || !temDadosPorGravar()) {
-            finish()
+            sair()
             return
         }
 
@@ -506,7 +514,7 @@ class AddProductActivity : AppCompatActivity() {
             .setNegativeButton(R.string.acao_continuar_a_editar, null)
             .setPositiveButton(R.string.acao_sair) { _, _ ->
                 limparRascunho()
-                finish()
+                sair()
             }
             .show()
     }
