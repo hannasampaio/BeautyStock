@@ -506,6 +506,9 @@ class AddProductActivity : BaseActivity() {
     /**
      * Sai do formulário. Se houver dados por gravar, pede confirmação
      * para que não se perca trabalho por engano.
+     *
+     * O rascunho não é apagado ao sair: quem retroceder e voltar a
+     * entrar encontra os dados que já tinha introduzido.
      */
     private fun sairDoFormulario(paraOMenuPrincipal: Boolean = false) {
 
@@ -522,10 +525,7 @@ class AddProductActivity : BaseActivity() {
             .setTitle(R.string.titulo_descartar)
             .setMessage(R.string.msg_descartar)
             .setNegativeButton(R.string.acao_continuar_a_editar, null)
-            .setPositiveButton(R.string.acao_sair) { _, _ ->
-                limparRascunho()
-                sair()
-            }
+            .setPositiveButton(R.string.acao_sair) { _, _ -> sair() }
             .show()
     }
 

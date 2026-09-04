@@ -359,6 +359,8 @@ class MainActivity : BaseActivity() {
         binding.btnNotifications.setOnClickListener { mostrarAlertasDeStock() }
 
         binding.btnProfile.setOnClickListener { abrirMais() }
+
+        binding.btnLogout.setOnClickListener { confirmarLogout() }
     }
 
     private fun abrirProdutos(filtro: String? = null) {
@@ -393,6 +395,31 @@ class MainActivity : BaseActivity() {
         intent.putExtra(ProductDetailsActivity.EXTRA_PRODUCT_ID, productId)
 
         startActivity(intent)
+    }
+
+    /** Pede confirmação e termina a sessão. */
+    private fun confirmarLogout() {
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.titulo_terminar_sessao)
+            .setMessage(R.string.msg_logout)
+            .setNegativeButton(R.string.acao_cancelar, null)
+            .setPositiveButton(R.string.menu_terminar_sessao) { _, _ ->
+                terminarSessao()
+            }
+            .show()
+    }
+
+    /** Fecha a sessão e regressa ao login, sem deixar histórico. */
+    private fun terminarSessao() {
+
+        val intent = Intent(this, LoginActivity::class.java)
+
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+        startActivity(intent)
+        finish()
     }
 
     /** Abre a página "Mais", com as restantes opções. */
