@@ -3,9 +3,12 @@
 <!--
     Uma página da apresentação inicial.
 
-    A imagem ocupa toda a largura, encostada às duas bordas, e a
-    altura acompanha a proporção original: "adjustViewBounds" com
-    "fitCenter" garante que nada é esticado nem cortado aos lados.
+    A imagem ocupa toda a largura, encostada às duas bordas, sem
+    nunca ser cortada: "fitCenter" reduz a imagem até caber por
+    inteiro na área disponível e centra-a. Como as imagens são
+    proporcionalmente mais largas do que essa área, o limite é a
+    largura, pelo que não sobra faixa clara nos lados; a pequena
+    folga que resta fica em cima e em baixo, sobre o mesmo fundo.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -15,13 +18,13 @@
     <ImageView
         android:id="@+id/imgPage"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_gravity="center"
         android:layout_marginStart="0dp"
         android:layout_marginEnd="0dp"
         android:paddingStart="0dp"
         android:paddingEnd="0dp"
-        android:adjustViewBounds="true"
+        android:adjustViewBounds="false"
         android:scaleType="fitCenter" />
 
 </FrameLayout>
