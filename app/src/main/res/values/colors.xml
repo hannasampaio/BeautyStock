@@ -49,4 +49,13 @@
     <!-- Ação destrutiva -->
     <color name="danger_background">#FDECEC</color>
 
+    <!-- Ecrã inicial -->
+    <color name="dashboard_background">#F9F5FE</color>
+    <color name="welcome_band">#EFE1FB</color>
+    <color name="tile_lilac">#F2E9FC</color>
+    <color name="border_lilac">#EFE7FB</color>
+    <color name="icon_circle_lilac">#EFE6FE</color>
+    <color name="icon_circle_orange">#FFF3E0</color>
+    <color name="icon_circle_red">#FDECEC</color>
+    <color name="nav_inactive">#9A90AE</color>
 </resources>

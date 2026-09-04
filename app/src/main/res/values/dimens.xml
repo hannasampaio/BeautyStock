@@ -12,4 +12,6 @@
     <!-- Folga acrescentada abaixo da barra de estado e do recorte da câmara -->
     <dimen name="onboarding_safe_top">8dp</dimen>
 
+    <!-- Espaço entre os cartões de categoria do ecrã inicial. -->
+    <dimen name="espaco_tiles">10dp</dimen>
 </resources>

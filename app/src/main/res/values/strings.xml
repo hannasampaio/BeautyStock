@@ -106,7 +106,7 @@
     <string name="saudacao_tarde">Boa tarde.</string>
     <string name="saudacao_noite">Boa noite.</string>
     <string name="saudacao_completa">%1$s Aqui está o seu stock hoje.</string>
-    <string name="boas_vindas">Olá, %1$s</string>
+    <string name="boas_vindas">Olá, %1$s! 👋</string>
 
     <string name="lista_vazia_categoria">Não existem produtos em \"%1$s\".</string>
     <string name="lista_vazia_estado">Não existem produtos no estado \"%1$s\".</string>
@@ -304,4 +304,12 @@
     <string name="erro_tentativas_esgotadas">Demasiadas tentativas. Volte a começar.</string>
     <string name="msg_conta_bloqueada_titulo">Recuperação cancelada</string>
     <string name="msg_conta_bloqueada">Foram feitas três tentativas falhadas.</string>
+    <!-- Ecrã inicial -->
+    <string name="dashboard_resumo">Resumo do stock</string>
+    <string name="dashboard_ver_todas">Ver todas</string>
+    <string name="dashboard_estatisticas">Estatísticas do seu stock</string>
+    <string name="dashboard_produtos_em_stock">Produtos em stock</string>
+    <string name="dashboard_grafico">Gráfico de existências por categoria</string>
+    <string name="nav_mais">Mais</string>
+    <string name="menu_categorias">Ver categorias</string>
 </resources>

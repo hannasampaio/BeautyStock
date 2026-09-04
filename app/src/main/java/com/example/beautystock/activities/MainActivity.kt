@@ -3,6 +3,7 @@ package com.example.beautystock.activities
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -11,10 +12,13 @@ import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.ui.AppMessage
 import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityMainBinding
+import com.example.beautystock.databinding.ItemCategoryTileBinding
 import com.example.beautystock.databinding.ItemLowStockBinding
+import com.example.beautystock.databinding.ItemStatTileBinding
 import com.example.beautystock.model.ProductModel
 import com.example.beautystock.ui.BottomNav
 import com.example.beautystock.util.Categories
+import com.example.beautystock.util.CategoryImages
 import com.example.beautystock.util.ProductImage
 import com.example.beautystock.util.StockLevel
 import kotlinx.coroutines.launch
@@ -47,9 +51,16 @@ class MainActivity : AppCompatActivity() {
 
         database = AppDatabase.getDatabase(this)
 
-        BottomNav.setup(this, binding.bottomNav, R.id.nav_inicio)
+        BottomNav.setup(
+            activity = this,
+            view = binding.bottomNav,
+            selectedId = R.id.nav_inicio,
+            aoAbrirMais = { mostrarMenu() }
+        )
 
         mostrarBoasVindas()
+        mostrarCategoriasEmDestaque()
+        prepararCartoesDeResumo()
         configurarEventos()
         mostrarMensagemDeContaCriada()
     }
@@ -124,10 +135,15 @@ class MainActivity : AppCompatActivity() {
             val esgotados = dao.getOutOfStock()
             val stockBaixo = dao.getLowStock()
 
-            binding.txtProductCount.text = dao.countProducts().toString()
-            binding.txtCategoryCount.text = Categories.LIST.size.toString()
-            binding.txtLowCount.text = stockBaixo.size.toString()
-            binding.txtOutCount.text = esgotados.size.toString()
+            val todos = dao.getAllProducts()
+
+            binding.cardProdutos.txtTileValue.text = todos.size.toString()
+            binding.cardCategorias.txtTileValue.text =
+                Categories.LIST.size.toString()
+            binding.cardLowStock.txtTileValue.text = stockBaixo.size.toString()
+            binding.cardOutOfStock.txtTileValue.text = esgotados.size.toString()
+
+            mostrarEstatisticas(todos)
 
             // Os esgotados aparecem primeiro por serem mais urgentes.
             atencao = esgotados + stockBaixo
@@ -184,18 +200,140 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Enche os quatro cartões do resumo com o ícone, o rótulo e a
+     * cor de cada um. Os números vêm depois, do Room.
+     */
+    private fun prepararCartoesDeResumo() {
+
+        prepararCartao(
+            cartao = binding.cardProdutos,
+            icone = R.drawable.inventory_24px,
+            rotulo = R.string.dashboard_produtos,
+            cor = R.color.beauty_primary_dark,
+            circulo = R.drawable.bg_icon_circle_lilac
+        )
+
+        prepararCartao(
+            cartao = binding.cardCategorias,
+            icone = R.drawable.category_24px,
+            rotulo = R.string.dashboard_categorias,
+            cor = R.color.beauty_primary_dark,
+            circulo = R.drawable.bg_icon_circle_lilac
+        )
+
+        prepararCartao(
+            cartao = binding.cardLowStock,
+            icone = R.drawable.warning_24px,
+            rotulo = R.string.dashboard_stock_baixo,
+            cor = R.color.stock_low_text,
+            circulo = R.drawable.bg_icon_circle_orange
+        )
+
+        prepararCartao(
+            cartao = binding.cardOutOfStock,
+            icone = R.drawable.block_24px,
+            rotulo = R.string.dashboard_esgotados,
+            cor = R.color.stock_out_text,
+            circulo = R.drawable.bg_icon_circle_red
+        )
+    }
+
+    private fun prepararCartao(
+        cartao: ItemStatTileBinding,
+        icone: Int,
+        rotulo: Int,
+        cor: Int,
+        circulo: Int
+    ) {
+
+        cartao.imgTile.setImageResource(icone)
+        cartao.imgTile.imageTintList = getColorStateList(cor)
+        cartao.circuloIcone.setBackgroundResource(circulo)
+        cartao.txtTileLabel.setText(rotulo)
+        cartao.txtTileLabel.setTextColor(getColor(cor))
+        cartao.txtTileValue.setTextColor(getColor(cor))
+    }
+
+    /**
+     * Mostra as três categorias em destaque, com a fotografia de um
+     * produto de cada uma. O toque abre a lista já filtrada.
+     */
+    private fun mostrarCategoriasEmDestaque() {
+
+        binding.containerCategorias.removeAllViews()
+
+        CategoryImages.DESTAQUES.forEachIndexed { posicao, categoria ->
+
+            val tile = ItemCategoryTileBinding.inflate(
+                layoutInflater,
+                binding.containerCategorias,
+                false
+            )
+
+            tile.txtCategoria.text = categoria
+
+            val imagem = CategoryImages.imageFor(categoria)
+
+            if (imagem != 0) {
+                tile.imgCategoria.setImageResource(imagem)
+                tile.imgCategoria.imageTintList = null
+            } else {
+                tile.imgCategoria.setImageResource(
+                    com.example.beautystock.util.CategoryIcons.iconFor(categoria)
+                )
+            }
+
+            // Espaço entre cartões, sem margem no primeiro nem no último.
+            (tile.root.layoutParams as? ViewGroup.MarginLayoutParams)?.let {
+                val espaco = resources.getDimensionPixelSize(R.dimen.espaco_tiles)
+                it.marginStart = if (posicao == 0) 0 else espaco
+                tile.root.layoutParams = it
+            }
+
+            // O cartão fica quadrado, seja qual for a largura do ecrã.
+            tile.tileCategoria.post {
+                val lp = tile.tileCategoria.layoutParams
+                lp.height = tile.tileCategoria.width
+                tile.tileCategoria.layoutParams = lp
+            }
+
+            tile.tileCategoria.setOnClickListener {
+                abrirCategoria(categoria)
+            }
+
+            binding.containerCategorias.addView(tile.root)
+        }
+    }
+
+    /**
+     * Total de unidades em stock e gráfico por categoria, ambos
+     * calculados a partir dos produtos gravados.
+     */
+    private fun mostrarEstatisticas(produtos: List<ProductModel>) {
+
+        binding.txtStockTotal.text =
+            produtos.sumOf { it.quantity }.toString()
+
+        val porCategoria = Categories.LIST.map { categoria ->
+            produtos.filter { it.category == categoria }.sumOf { it.quantity }
+        }
+
+        binding.chartStock.definirDados(porCategoria)
+    }
+
     private fun configurarEventos() {
 
         binding.layoutSearch.setOnClickListener { abrirProdutos() }
 
-        binding.cardProdutos.setOnClickListener { abrirProdutos() }
-        binding.cardCategorias.setOnClickListener { abrirCategorias() }
+        binding.cardProdutos.root.setOnClickListener { abrirProdutos() }
+        binding.cardCategorias.root.setOnClickListener { abrirCategorias() }
 
-        binding.cardLowStock.setOnClickListener {
+        binding.cardLowStock.root.setOnClickListener {
             abrirProdutos(ProductsActivity.FILTRO_STOCK_BAIXO)
         }
 
-        binding.cardOutOfStock.setOnClickListener {
+        binding.cardOutOfStock.root.setOnClickListener {
             abrirProdutos(ProductsActivity.FILTRO_ESGOTADOS)
         }
 
@@ -205,6 +343,8 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnVerStock.setOnClickListener { abrirProdutos() }
         binding.btnCategorias.setOnClickListener { abrirCategorias() }
+
+        binding.btnVerTodasCategorias.setOnClickListener { abrirCategorias() }
 
         binding.btnVerTodos.setOnClickListener {
             abrirProdutos(ProductsActivity.FILTRO_STOCK_BAIXO)
@@ -222,6 +362,16 @@ class MainActivity : AppCompatActivity() {
         if (filtro != null) {
             intent.putExtra(ProductsActivity.EXTRA_FILTRO_ESTADO, filtro)
         }
+
+        startActivity(intent)
+    }
+
+    /** Abre a lista de produtos já filtrada por uma categoria. */
+    private fun abrirCategoria(categoria: String) {
+
+        val intent = Intent(this, ProductsActivity::class.java)
+
+        intent.putExtra(ProductsActivity.EXTRA_CATEGORIA, categoria)
 
         startActivity(intent)
     }
@@ -245,6 +395,7 @@ class MainActivity : AppCompatActivity() {
         val opcoes = arrayOf(
             getString(R.string.menu_registar),
             getString(R.string.menu_consultar),
+            getString(R.string.menu_categorias),
             getString(R.string.menu_terminar_sessao)
         )
 
@@ -259,7 +410,9 @@ class MainActivity : AppCompatActivity() {
 
                     1 -> abrirProdutos()
 
-                    2 -> mostrarDialogoLogout()
+                    2 -> abrirCategorias()
+
+                    3 -> mostrarDialogoLogout()
                 }
             }
             .show()

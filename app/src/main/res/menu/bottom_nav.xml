@@ -18,4 +18,9 @@
         android:icon="@drawable/category_24px"
         android:title="@string/nav_categorias" />
 
+    <item
+        android:id="@+id/nav_mais"
+        android:icon="@drawable/menu_24px"
+        android:title="@string/nav_mais" />
+
 </menu>
