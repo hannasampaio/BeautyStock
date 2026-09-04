@@ -58,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:text="Bem-vinda de volta!"
+                android:text="Bem-vindo de volta!"
                 android:textColor="@color/beauty_text_primary"
                 android:textSize="24sp"
                 android:textStyle="bold" />
