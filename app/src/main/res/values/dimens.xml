@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Indicadores da apresentação inicial -->
+    <dimen name="onboarding_dot">9dp</dimen>
+    <dimen name="onboarding_dot_space">10dp</dimen>
+
+</resources>

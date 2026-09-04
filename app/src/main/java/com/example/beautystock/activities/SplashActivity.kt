@@ -27,7 +27,7 @@ class SplashActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         animarEntrada()
-        avancarParaLogin()
+        avancarParaApresentacao()
     }
 
     /** Pequena animação de entrada do logótipo e dos textos. */
@@ -40,14 +40,14 @@ class SplashActivity : AppCompatActivity() {
         binding.txtSplashSubtitle.startAnimation(animacao)
     }
 
-    /** Aguarda o tempo definido e abre o ecrã de login. */
-    private fun avancarParaLogin() {
+    /** Aguarda o tempo definido e abre a apresentação inicial. */
+    private fun avancarParaApresentacao() {
 
         lifecycleScope.launch {
 
             delay(DURACAO_MS)
 
-            startActivity(Intent(this@SplashActivity, LoginActivity::class.java))
+            startActivity(Intent(this@SplashActivity, OnboardingActivity::class.java))
 
             // Impede o regresso ao splash através do botão "voltar".
             finish()

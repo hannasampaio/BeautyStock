@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    Uma página da apresentação inicial.
+
+    A imagem ocupa toda a largura e mantém as proporções. Fica
+    encostada ao topo para que o logótipo, o título e o texto nunca
+    sejam cortados: em ecrãs mais baixos é a fotografia do produto,
+    em baixo, que perde altura. Em ecrãs mais altos o espaço que
+    sobra fica com a mesma cor em que a imagem termina.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/onboarding_band"
+    android:clipChildren="true">
+
+    <ImageView
+        android:id="@+id/imgPage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:adjustViewBounds="true"
+        android:scaleType="fitStart" />
+
+</FrameLayout>

@@ -41,6 +41,11 @@
     <color name="alert_text">#8A4B10</color>
     <color name="alert_text_soft">#A9702E</color>
 
+    <!-- Apresentação inicial (onboarding) -->
+    <color name="onboarding_band">#F1EBF8</color>
+    <color name="onboarding_dot">#D6C9EE</color>
+    <color name="onboarding_dot_active">#6D3EDB</color>
+
     <!-- Ação destrutiva -->
     <color name="danger_background">#FDECEC</color>
 

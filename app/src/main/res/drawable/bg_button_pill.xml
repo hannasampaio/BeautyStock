@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Botão principal da apresentação inicial: cheio, muito arredondado. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/beauty_primary_dark" />
+    <corners android:radius="32dp" />
+</shape>

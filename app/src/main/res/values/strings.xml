@@ -251,4 +251,26 @@
     <string name="erro_password_igual">A nova palavra-passe é igual à anterior.</string>
     <string name="msg_password_alterada">Palavra-passe alterada. Já pode entrar.</string>
 
+    <!-- Apresentação inicial -->
+    <string name="onboarding_entrar">Entrar</string>
+    <string name="onboarding_criar_conta">Criar conta</string>
+    <string name="onboarding_pagina">Página %1$d de %2$d</string>
+    <string name="onboarding_cabelo_desc">Cuidado completo para o seu cabelo</string>
+    <string name="onboarding_categorias_desc">Tudo organizado por categorias</string>
+    <string name="onboarding_perfumes_desc">Fragrâncias que marcam momentos</string>
+
+    <!-- Criar conta -->
+    <string name="registo_titulo">Criar conta</string>
+    <string name="registo_subtitulo">Preencha os dados para começar\na gerir o stock da sua loja.</string>
+    <string name="registo_nome">Nome a apresentar</string>
+    <string name="registo_utilizador">Utilizador</string>
+    <string name="registo_password">Palavra-passe</string>
+    <string name="registo_confirmar">Confirmar palavra-passe</string>
+    <string name="registo_criar">Criar conta</string>
+    <string name="registo_ja_tenho">Já tenho conta. Entrar</string>
+    <string name="erro_nome_apresentacao">Indique o nome a apresentar.</string>
+    <string name="erro_utilizador_ocupado">Esse nome de utilizador já está a ser usado.</string>
+    <string name="erro_utilizador_curto">O utilizador tem de ter pelo menos 3 caracteres.</string>
+    <string name="msg_conta_criada">Conta criada. Bem-vinda, %1$s!</string>
+
 </resources>
