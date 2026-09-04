@@ -3,9 +3,9 @@
 <!--
     Uma página da apresentação inicial.
 
-    A imagem é apresentada por inteiro, sem cortes: "fitStart"
-    reduz-a proporcionalmente até caber e encosta-a ao topo, para
-    não sobrar faixa vazia por baixo da barra de estado.
+    A imagem aparece por inteiro, sem cortes, e centrada na
+    horizontal: "fitCenter" reduz-a proporcionalmente até caber e
+    divide o espaço que sobra em partes iguais dos dois lados.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -16,6 +16,12 @@
         android:id="@+id/imgPage"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="fitStart" />
+        android:layout_gravity="center"
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="0dp"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:adjustViewBounds="false"
+        android:scaleType="fitCenter" />
 
 </FrameLayout>
