@@ -344,4 +344,13 @@
     <string name="msg_em_breve_titulo">Em breve</string>
     <string name="msg_em_breve">%1$s fica disponível numa próxima versão.</string>
     <string name="titulo_terminar_sessao">Deseja terminar a sessão?</string>
+
+    <!-- Idioma -->
+    <string name="mais_idioma">Idioma</string>
+    <string name="mais_idioma_descricao">Português ou inglês</string>
+    <string name="titulo_idioma">Escolha o idioma</string>
+    <string name="idioma_portugues">Português</string>
+    <string name="idioma_ingles">English</string>
+    <string name="msg_idioma_titulo">Idioma alterado</string>
+    <string name="msg_idioma">A aplicação está agora em português.</string>
 </resources>

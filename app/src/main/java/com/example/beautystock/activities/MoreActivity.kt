@@ -7,6 +7,8 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import com.example.beautystock.R
 import com.example.beautystock.databinding.ActivityMoreBinding
 import com.example.beautystock.databinding.ItemMoreOptionBinding
@@ -33,12 +35,15 @@ class MoreActivity : AppCompatActivity() {
      * Uma linha da página.
      *
      * @param destino ecrã a abrir; nulo quando ainda não existe.
+     * @param acao alternativa ao ecrã, para opções que se resolvem
+     *             ali mesmo, como a escolha do idioma.
      */
     private data class Opcao(
         @DrawableRes val icone: Int,
         @StringRes val titulo: Int,
         @StringRes val descricao: Int,
-        val destino: Class<out AppCompatActivity>? = null
+        val destino: Class<out AppCompatActivity>? = null,
+        val acao: (() -> Unit)? = null
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -124,6 +129,12 @@ class MoreActivity : AppCompatActivity() {
                 R.string.mais_notificacoes_descricao
             ),
             Opcao(
+                icone = R.drawable.language_24px,
+                titulo = R.string.mais_idioma,
+                descricao = R.string.mais_idioma_descricao,
+                acao = { escolherIdioma() }
+            ),
+            Opcao(
                 R.drawable.list_alt_24px,
                 R.string.mais_definicoes,
                 R.string.mais_definicoes_descricao
@@ -176,6 +187,13 @@ class MoreActivity : AppCompatActivity() {
      */
     private fun abrirOuAvisar(opcao: Opcao) {
 
+        val acao = opcao.acao
+
+        if (acao != null) {
+            acao()
+            return
+        }
+
         val destino = opcao.destino
 
         if (destino == null) {
@@ -196,6 +214,65 @@ class MoreActivity : AppCompatActivity() {
                 Intent.FLAG_ACTIVITY_SINGLE_TOP
 
         startActivity(intent)
+    }
+
+    /**
+     * Escolha do idioma da aplicação.
+     *
+     * Usa as "per-app languages" do AppCompat: o idioma fica
+     * guardado pela própria biblioteca e os ecrãs são recriados
+     * já traduzidos, sem reiniciar a aplicação.
+     */
+    private fun escolherIdioma() {
+
+        val idiomas = arrayOf(
+            getString(R.string.idioma_portugues),
+            getString(R.string.idioma_ingles)
+        )
+
+        val etiquetas = listOf("pt", "en")
+
+        val atual = AppCompatDelegate.getApplicationLocales()
+            .toLanguageTags()
+            .take(2)
+
+        val selecionado = etiquetas.indexOf(atual).coerceAtLeast(0)
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.titulo_idioma)
+            .setSingleChoiceItems(idiomas, selecionado) { dialogo, escolhido ->
+
+                dialogo.dismiss()
+
+                AppCompatDelegate.setApplicationLocales(
+                    LocaleListCompat.forLanguageTags(etiquetas[escolhido])
+                )
+
+                // O ecrã é recriado no idioma novo, por isso a
+                // confirmação é escrita já nesse idioma e fica
+                // pendente para aparecer depois.
+                val traduzido = contextoDoIdioma(etiquetas[escolhido])
+
+                AppMessage.guardarPendente(
+                    tipo = AppMessage.Tipo.SUCESSO,
+                    titulo = traduzido.getString(R.string.msg_idioma_titulo),
+                    detalhe = traduzido.getString(R.string.msg_idioma)
+                )
+            }
+            .setNegativeButton(R.string.acao_cancelar, null)
+            .show()
+    }
+
+    /** Contexto com os textos de um idioma, sem mudar o da aplicação. */
+    private fun contextoDoIdioma(etiqueta: String): android.content.Context {
+
+        val configuracao = android.content.res.Configuration(
+            resources.configuration
+        )
+
+        configuracao.setLocale(java.util.Locale.forLanguageTag(etiqueta))
+
+        return createConfigurationContext(configuracao)
     }
 
     private fun confirmarLogout() {

@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    English translation.
+
+    Portuguese remains the default language (values/strings.xml).
+    Product names and categories come from the database and are not
+    translated here.
+-->
+<resources>
+
+    <string name="app_name">BeautyStock</string>
+    <string name="splash_subtitle">Professional stock management</string>
+
+    <!-- Numeric field hints -->
+    <string name="hint_preco">0.00</string>
+    <string name="hint_quantidade">0</string>
+
+    <!-- Screen labels -->
+    <string name="abrir">Open</string>
+    <string name="abrir_menu">Open menu</string>
+    <string name="acoes_rapidas">Quick actions</string>
+    <string name="adicionar_imagem">Add image</string>
+    <string name="adicionar_um_novo_cosmetico">Add a new cosmetic</string>
+    <string name="ainda_nao_existem_produtos_registados">No products registered yet.</string>
+    <string name="alertas_de_stock">Stock alerts</string>
+    <string name="aviso">Warning</string>
+    <string name="beautystock">BeautyStock</string>
+    <string name="cancelar">Cancel</string>
+    <string name="categoria">Category *</string>
+    <string name="categorias">Categories</string>
+    <string name="categorias_ativas">Active categories</string>
+    <string name="consultar_produtos">Browse products</string>
+    <string name="descricao">Description</string>
+    <string name="detalhe_do_produto">Product details</string>
+    <string name="editar">Edit</string>
+    <string name="eliminar">Delete</string>
+    <string name="ex_base_liquida">E.g. Liquid Foundation</string>
+    <string name="filtrar_por_categoria">Filter by category</string>
+    <string name="guardar_produto">Save product</string>
+    <string name="identificacao">Identification</string>
+    <string name="imagem_do_produto">Product image</string>
+    <string name="logotipo_beautystock">BeautyStock logo</string>
+    <string name="nome_do_produto">Product name *</string>
+    <string name="notas_sobre_o_produto">Notes about the product…</string>
+    <string name="ordenar_produtos">Sort products</string>
+    <string name="os_campos_com_sao_obrigatorios">Fields marked * are required.</string>
+    <string name="pesquisar_produto">Search product…</string>
+    <string name="preco">Price (€) *</string>
+    <string name="preco_unitario">Unit price</string>
+    <string name="produtos">Products</string>
+    <string name="produtos_registados">Registered products</string>
+    <string name="quantidade">Quantity *</string>
+    <string name="registar_produto">Add product</string>
+    <string name="resumo_de_hoje">Today\'s summary</string>
+    <string name="selecionar_categoria">Select category</string>
+    <string name="stock_e_preco">Stock and price</string>
+    <string name="valor_em_stock">Stock value</string>
+    <string name="ver_pesquisar_e_gerir_o_stock">View, search and manage stock</string>
+    <string name="ver_so_uma_familia_de_produtos">See a single product family</string>
+    <string name="voltar">Back</string>
+    <string name="voltar_ao_inicio">Back to home</string>
+
+    <!-- Messages -->
+    <string name="msg_credenciais_invalidas">Invalid credentials.</string>
+    <string name="erro_utilizador_vazio">Enter your username.</string>
+    <string name="erro_password_vazia">Enter your password.</string>
+
+    <string name="erro_nome_obrigatorio">Enter the product name.</string>
+    <string name="erro_nome_duplicado">A product with this name already exists.</string>
+    <string name="erro_categoria_obrigatoria">Pick a category from the list.</string>
+    <string name="erro_preco_obrigatorio">Enter the price.</string>
+    <string name="erro_preco_invalido">Invalid price.</string>
+    <string name="erro_quantidade_obrigatoria">Enter the quantity.</string>
+    <string name="erro_quantidade_invalida">Invalid quantity.</string>
+
+    <string name="msg_produto_registado">Product \"%1$s\" added successfully!</string>
+    <string name="msg_produto_atualizado">Product \"%1$s\" updated successfully!</string>
+    <string name="msg_produto_eliminado">Product deleted successfully.</string>
+    <string name="msg_produto_nao_encontrado">Product not found.</string>
+    <string name="msg_produto_nao_aberto">The product could not be opened.</string>
+
+    <string name="titulo_editar_produto">Edit product</string>
+    <string name="acao_guardar_alteracoes">Save changes</string>
+
+    <string name="titulo_eliminar_produto">Delete product</string>
+    <string name="msg_eliminar_produto">Are you sure you want to delete %1$s?</string>
+    <string name="titulo_descartar">Leave without saving?</string>
+    <string name="msg_descartar">The details you entered have not been saved.</string>
+    <string name="acao_continuar_a_editar">Keep editing</string>
+    <string name="acao_sair">Leave</string>
+    <string name="acao_eliminar">Delete</string>
+    <string name="acao_cancelar">Cancel</string>
+    <string name="acao_fechar">Close</string>
+    <string name="acao_ver_produtos">View products</string>
+    <string name="acao_ok">OK</string>
+
+    <string name="titulo_menu">Menu</string>
+    <string name="menu_registar">Add new product</string>
+    <string name="menu_consultar">Browse products</string>
+    <string name="menu_terminar_sessao">Sign out</string>
+    <string name="titulo_logout">Sign out?</string>
+    <string name="msg_logout">Are you sure you want to leave the app?</string>
+
+    <string name="titulo_stock_baixo">Products running low</string>
+    <string name="msg_stock_suficiente">Every product has enough stock.</string>
+
+    <string name="titulo_ordenar">Sort products</string>
+    <string name="ordem_nome">Name (A–Z)</string>
+    <string name="ordem_stock_asc">Stock: lowest first</string>
+    <string name="ordem_stock_desc">Stock: highest first</string>
+
+    <string name="saudacao_manha">Good morning.</string>
+    <string name="saudacao_tarde">Good afternoon.</string>
+    <string name="saudacao_noite">Good evening.</string>
+    <string name="saudacao_completa">%1$s Here is your stock today.</string>
+    <string name="boas_vindas">Hi, %1$s! 👋</string>
+
+    <string name="lista_vazia_categoria">There are no products in \"%1$s\".</string>
+    <string name="lista_vazia_estado">There are no products marked \"%1$s\".</string>
+    <string name="lista_vazia_pesquisa">No product matches your search.</string>
+    <string name="lista_vazia">No products registered yet.</string>
+
+    <string name="detalhe_sem_descricao">No description recorded.</string>
+    <string name="formato_stock_badge">Stock: %1$d units</string>
+    <string name="formato_unidades">%1$d units</string>
+    <string name="formato_unidades_curto">%1$d un.</string>
+
+    <plurals name="contagem_produtos">
+        <item quantity="one">%d product</item>
+        <item quantity="other">%d products</item>
+    </plurals>
+
+    <plurals name="contagem_stock_baixo">
+        <item quantity="one">%d product running low</item>
+        <item quantity="other">%d products running low</item>
+    </plurals>
+
+    <string name="perfil">Profile</string>
+    <string name="mais_uma_unidade">One more unit</string>
+    <string name="menos_uma_unidade">One less unit</string>
+
+    <!-- Stock states -->
+    <string name="estado_em_stock">In stock</string>
+    <string name="estado_stock_baixo">Running low</string>
+    <string name="estado_esgotado">Out of stock</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_inicio">Home</string>
+    <string name="nav_produtos">Products</string>
+    <string name="nav_categorias">Categories</string>
+
+    <!-- Home screen -->
+    <string name="dashboard_pesquisar">Search products…</string>
+    <string name="dashboard_produtos">Products</string>
+    <string name="dashboard_categorias">Categories</string>
+    <string name="dashboard_stock_baixo">Running low</string>
+    <string name="dashboard_esgotados">Out of stock</string>
+    <string name="dashboard_acoes">Quick actions</string>
+    <string name="dashboard_novo_produto">New product</string>
+    <string name="dashboard_ver_stock">View stock</string>
+    <string name="dashboard_precisam_atencao">Needs attention</string>
+    <string name="dashboard_ver_todos">See all</string>
+    <string name="dashboard_tudo_em_ordem">All good. No product needs restocking.</string>
+
+    <!-- Product list -->
+    <string name="produtos_subtitulo">%1$d registered products</string>
+    <string name="produtos_pesquisar">Search product or reference…</string>
+    <string name="filtro_todos">All</string>
+    <string name="filtro_com_contagem">%1$s (%2$d)</string>
+    <string name="acao_ordenar">Sort</string>
+    <string name="acao_filtrar_categoria">Filter by category</string>
+    <string name="titulo_categoria">Category</string>
+
+    <!-- Categories -->
+    <string name="categorias_subtitulo">Tap a category to see its products</string>
+    <string name="categoria_contagem">%1$d products</string>
+    <string name="categoria_contagem_singular">1 product</string>
+    <string name="categoria_sem_produtos">No products</string>
+
+    <!-- Product details -->
+    <string name="detalhe_referencia">Ref. %1$s</string>
+    <string name="detalhe_preco_venda">Selling price</string>
+    <string name="detalhe_preco_custo">Cost</string>
+    <string name="detalhe_margem">Margin: %1$s</string>
+    <string name="detalhe_lucro_unidade">%1$s per unit</string>
+    <string name="detalhe_nivel_stock">Stock level</string>
+    <string name="detalhe_minimo">Minimum: %1$d un.</string>
+    <string name="detalhe_abaixo_minimo">Below the recommended minimum stock (%1$d units).</string>
+    <string name="detalhe_sem_existencias">Out of stock. This product needs restocking.</string>
+    <string name="detalhe_valor_total">Total value</string>
+    <string name="detalhe_valor_total_nota">Selling price × stock</string>
+    <string name="detalhe_iva">VAT</string>
+    <string name="detalhe_iva_valor">%1$d %%</string>
+    <string name="detalhe_movimentos">Move stock</string>
+    <string name="detalhe_dar_entrada">Stock in</string>
+    <string name="detalhe_dar_entrada_nota">Receive an order</string>
+    <string name="detalhe_registar_saida">Stock out</string>
+    <string name="detalhe_registar_saida_nota">Counter sale</string>
+    <string name="detalhe_lote_logistica">Batch and logistics</string>
+    <string name="detalhe_lote">Batch number</string>
+    <string name="detalhe_validade">Expiry date</string>
+    <string name="detalhe_fornecedor">Supplier</string>
+    <string name="detalhe_localizacao">Location</string>
+    <string name="detalhe_unidade">Unit of measure</string>
+    <string name="detalhe_codigo_barras">Barcode</string>
+    <string name="detalhe_validade_expirada">Expired</string>
+    <string name="detalhe_validade_valida">Within date</string>
+    <string name="detalhe_por_registar">Not recorded</string>
+
+    <string name="msg_entrada_registada">Stock in recorded. Current stock: %1$d un.</string>
+    <string name="msg_saida_registada">Stock out recorded. Current stock: %1$d un.</string>
+    <string name="msg_sem_stock_para_saida">There is no stock to take out.</string>
+    <string name="titulo_entrada">Stock in</string>
+    <string name="titulo_saida">Stock out</string>
+    <string name="label_quantidade_movimento">Quantity</string>
+    <string name="acao_confirmar">Confirm</string>
+
+    <!-- Form -->
+    <string name="form_seccao_multimedia">Product image</string>
+    <string name="form_seccao_identificacao">Identification</string>
+    <string name="form_seccao_precos">Prices and profitability</string>
+    <string name="form_seccao_inventario">Inventory and alerts</string>
+    <string name="form_seccao_lote">Batch and traceability</string>
+    <string name="form_seccao_descricao">Description</string>
+    <string name="form_sku">Internal reference (SKU)</string>
+    <string name="form_barcode">Barcode (EAN-13)</string>
+    <string name="form_preco_venda">Selling price (€) *</string>
+    <string name="form_preco_custo">Cost price (€)</string>
+    <string name="form_iva">VAT rate</string>
+    <string name="form_quantidade">Quantity in stock *</string>
+    <string name="form_stock_minimo">Minimum stock (alert)</string>
+    <string name="form_unidade">Unit of measure</string>
+    <string name="form_lote">Batch number</string>
+    <string name="form_validade">Expiry date</string>
+    <string name="form_fornecedor">Supplier</string>
+    <string name="form_localizacao">Physical location</string>
+    <string name="form_margem_estimada">Estimated margin: %1$s (%2$s per unit)</string>
+    <string name="form_margem_sem_custo">Enter the cost price to calculate the margin.</string>
+    <string name="form_escolher_data">Pick a date</string>
+    <string name="form_aviso_stock_minimo">The quantity is below the minimum stock. The product will show up in the alerts.</string>
+    <string name="erro_stock_minimo_invalido">Invalid minimum stock.</string>
+    <string name="erro_custo_invalido">Invalid cost price.</string>
+    <string name="erro_custo_acima_venda">The cost cannot be higher than the selling price.</string>
+
+    <!-- Password recovery -->
+    <string name="recuperar_titulo">Forgot your password?</string>
+    <string name="recuperar_subtitulo">Enter your username and set\na new password.</string>
+    <string name="recuperar_utilizador">Username</string>
+    <string name="recuperar_nova">New password</string>
+    <string name="recuperar_confirmar">Confirm new password</string>
+    <string name="recuperar_guardar">Save new password</string>
+    <string name="recuperar_voltar">Back to sign in</string>
+    <string name="recuperar_dica">The password must be at least 4 characters long.</string>
+
+    <string name="erro_utilizador_inexistente">There is no user with that name.</string>
+    <string name="erro_password_curta">The password must be at least 4 characters long.</string>
+    <string name="erro_passwords_diferentes">The two passwords do not match.</string>
+    <string name="erro_password_igual">The new password is the same as the old one.</string>
+    <string name="msg_password_alterada">Password changed. You can sign in now.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_pular">Skip</string>
+    <string name="onboarding_entrar">Sign in</string>
+    <string name="onboarding_criar_conta">Create account</string>
+    <string name="onboarding_pagina">Page %1$d of %2$d</string>
+    <string name="onboarding_cabelo_desc">Complete care for your hair</string>
+    <string name="onboarding_categorias_desc">Everything organised by category</string>
+    <string name="onboarding_perfumes_desc">Fragrances that mark the moment</string>
+
+    <!-- Create account -->
+    <string name="registo_titulo">Create account</string>
+    <string name="registo_subtitulo">Fill in your details to start\nmanaging your shop\'s stock.</string>
+    <string name="registo_nome">Display name</string>
+    <string name="registo_utilizador">Username</string>
+    <string name="registo_password">Password</string>
+    <string name="registo_confirmar">Confirm password</string>
+    <string name="registo_criar">Create account</string>
+    <string name="registo_ja_tenho">I already have an account. Sign in</string>
+    <string name="erro_nome_apresentacao">Enter the display name.</string>
+    <string name="erro_utilizador_ocupado">That username is already taken.</string>
+    <string name="erro_utilizador_curto">The username must be at least 3 characters long.</string>
+    <string name="msg_conta_criada_titulo">Account created!</string>
+    <string name="msg_conta_criada_nome">Welcome, %1$s!</string>
+
+    <string name="msg_credenciais_invalidas_ajuda">Check the username and password.</string>
+    <string name="msg_password_alterada_titulo">Password changed!</string>
+    <string name="msg_entrada_titulo">Stock in recorded</string>
+    <string name="msg_saida_titulo">Stock out recorded</string>
+    <string name="msg_stock_atual">Current stock: %1$d un.</string>
+
+    <!-- Security questions -->
+    <string name="pergunta_animal">What was the name of your first pet?</string>
+    <string name="pergunta_cidade">Which city were you born in?</string>
+    <string name="pergunta_escola">What was the name of your first school?</string>
+    <string name="pergunta_professor">What is the name of your favourite teacher?</string>
+    <string name="pergunta_cor">What is your favourite colour?</string>
+
+    <!-- Sign-up: security -->
+    <string name="registo_pergunta">Security question</string>
+    <string name="registo_resposta">Answer</string>
+    <string name="registo_seguranca_dica">Used to recover your account if you forget the password.</string>
+    <string name="erro_pergunta_por_escolher">Pick a security question.</string>
+    <string name="erro_resposta_vazia">Write the answer.</string>
+    <string name="erro_resposta_curta">The answer must be at least 2 characters long.</string>
+
+    <!-- Recovery -->
+    <string name="recuperar_continuar">Continue</string>
+    <string name="recuperar_resposta">Answer to the security question</string>
+    <string name="recuperar_passo_conta">1. Identify the account</string>
+    <string name="recuperar_passo_resposta">2. Confirm the account is yours</string>
+    <string name="erro_resposta_errada">Wrong answer.</string>
+    <string name="erro_tentativas_esgotadas">Too many attempts. Start again.</string>
+    <string name="msg_conta_bloqueada_titulo">Recovery cancelled</string>
+    <string name="msg_conta_bloqueada">Three attempts failed.</string>
+
+    <!-- Home screen -->
+    <string name="dashboard_resumo">Stock summary</string>
+    <string name="dashboard_ver_todas">See all</string>
+    <string name="dashboard_estatisticas">Your stock at a glance</string>
+    <string name="dashboard_produtos_em_stock">Products in stock</string>
+    <string name="dashboard_grafico">Chart of stock by category</string>
+    <string name="nav_mais">More</string>
+    <string name="menu_categorias">View categories</string>
+
+    <!-- "More" page -->
+    <string name="mais_subtitulo">Other options and settings</string>
+    <string name="mais_grupo_gestao">Management</string>
+    <string name="mais_grupo_conta">Account</string>
+    <string name="mais_grupo_ajuda">Help</string>
+    <string name="dashboard_relatorios">Reports</string>
+
+    <string name="mais_categorias">Categories</string>
+    <string name="mais_categorias_descricao">Your product families</string>
+    <string name="mais_relatorios">Reports</string>
+    <string name="mais_relatorios_descricao">Sales and restocking by period</string>
+    <string name="mais_estatisticas">Statistics</string>
+    <string name="mais_estatisticas_descricao">Stock by category</string>
+    <string name="mais_movimentos">Movement history</string>
+    <string name="mais_movimentos_descricao">Stock in and out</string>
+
+    <string name="mais_perfil">My profile</string>
+    <string name="mais_perfil_descricao">Name and password</string>
+    <string name="mais_notificacoes">Notifications</string>
+    <string name="mais_notificacoes_descricao">Low stock alerts</string>
+    <string name="mais_definicoes">Settings</string>
+    <string name="mais_definicoes_descricao">App preferences</string>
+
+    <string name="mais_ajuda">Help and support</string>
+    <string name="mais_ajuda_descricao">Frequently asked questions</string>
+    <string name="mais_sobre">About BeautyStock</string>
+    <string name="mais_sobre_descricao">Version and credits</string>
+
+    <string name="mais_versao">BeautyStock %1$s</string>
+    <string name="msg_em_breve_titulo">Coming soon</string>
+    <string name="msg_em_breve">%1$s will be available in a future version.</string>
+    <string name="titulo_terminar_sessao">Sign out?</string>
+
+    <!-- Language -->
+    <string name="mais_idioma">Language</string>
+    <string name="mais_idioma_descricao">Portuguese or English</string>
+    <string name="titulo_idioma">Choose the language</string>
+    <string name="idioma_portugues">Português</string>
+    <string name="idioma_ingles">English</string>
+    <string name="msg_idioma_titulo">Language changed</string>
+    <string name="msg_idioma">The app is now in English.</string>
+
+</resources>
