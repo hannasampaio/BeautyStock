@@ -7,14 +7,13 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import com.example.beautystock.R
 import com.example.beautystock.databinding.ActivityMoreBinding
 import com.example.beautystock.databinding.ItemMoreOptionBinding
 import com.example.beautystock.ui.AppMessage
 import com.example.beautystock.ui.BottomNav
 import com.example.beautystock.ui.SystemBars
+import com.example.beautystock.util.AppLanguage
 
 /**
  * Página "Mais": reúne o que não cabe nos outros três separadores.
@@ -232,11 +231,9 @@ class MoreActivity : AppCompatActivity() {
 
         val etiquetas = listOf("pt", "en")
 
-        val atual = AppCompatDelegate.getApplicationLocales()
-            .toLanguageTags()
-            .take(2)
-
-        val selecionado = etiquetas.indexOf(atual).coerceAtLeast(0)
+        val selecionado = etiquetas
+            .indexOf(AppLanguage.atual(this))
+            .coerceAtLeast(0)
 
         AlertDialog.Builder(this)
             .setTitle(R.string.titulo_idioma)
@@ -244,9 +241,7 @@ class MoreActivity : AppCompatActivity() {
 
                 dialogo.dismiss()
 
-                AppCompatDelegate.setApplicationLocales(
-                    LocaleListCompat.forLanguageTags(etiquetas[escolhido])
-                )
+                AppLanguage.definir(this, etiquetas[escolhido])
 
                 // O ecrã é recriado no idioma novo, por isso a
                 // confirmação é escrita já nesse idioma e fica
