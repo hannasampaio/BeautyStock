@@ -56,16 +56,30 @@ class OnboardingActivity : AppCompatActivity() {
     }
 
     /**
-     * A imagem sobe até por baixo da barra de estado, mas os botões
-     * ficam sempre acima da barra de navegação do telemóvel.
+     * Afasta o conteúdo das zonas ocupadas pelo sistema.
+     *
+     * Em cima conta com a barra de estado e também com o recorte da
+     * câmara frontal, somando ainda uma pequena folga para o logótipo
+     * nunca ficar encostado. Em baixo, os botões ficam sempre acima
+     * da barra de navegação.
      */
     private fun aplicarMargensDoSistema() {
 
+        val folga = resources.getDimensionPixelSize(R.dimen.onboarding_safe_top)
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.rootOnboarding) { view, insets ->
 
-            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val zonas = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or
+                        WindowInsetsCompat.Type.displayCutout()
+            )
 
-            view.setPadding(0, 0, 0, barras.bottom)
+            view.setPadding(
+                zonas.left,
+                zonas.top + folga,
+                zonas.right,
+                zonas.bottom
+            )
 
             insets
         }

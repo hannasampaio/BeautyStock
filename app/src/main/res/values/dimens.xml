@@ -5,4 +5,7 @@
     <dimen name="onboarding_dot">9dp</dimen>
     <dimen name="onboarding_dot_space">10dp</dimen>
 
+    <!-- Folga acrescentada abaixo da barra de estado e do recorte da câmara -->
+    <dimen name="onboarding_safe_top">12dp</dimen>
+
 </resources>
