@@ -120,51 +120,37 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- ESTADO DO STOCK -->
-        <HorizontalScrollView
+        <!-- ESTADO DO STOCK
+
+             Os chips mudam de linha quando não cabem, para nunca
+             ficar nenhum cortado, seja qual for o número de
+             categorias ou o tamanho do ecrã. -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
             android:layout_marginTop="14dp"
-            android:clipToPadding="false"
-            android:fadingEdgeLength="24dp"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:requiresFadingEdge="horizontal"
-            android:scrollbars="none">
-
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:chipSpacingHorizontal="8dp"
-                app:selectionRequired="true"
-                app:singleLine="true"
-                app:singleSelection="true" />
-
-        </HorizontalScrollView>
+            android:layout_marginEnd="20dp"
+            app:chipSpacingHorizontal="8dp"
+            app:chipSpacingVertical="6dp"
+            app:selectionRequired="true"
+            app:singleLine="false"
+            app:singleSelection="true" />
 
         <!-- CATEGORIAS -->
-        <HorizontalScrollView
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupCategories"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
             android:layout_marginTop="8dp"
-            android:clipToPadding="false"
-            android:fadingEdgeLength="24dp"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:requiresFadingEdge="horizontal"
-            android:scrollbars="none">
-
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupCategories"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:chipSpacingHorizontal="8dp"
-                app:selectionRequired="true"
-                app:singleLine="true"
-                app:singleSelection="true" />
-
-        </HorizontalScrollView>
+            android:layout_marginEnd="20dp"
+            app:chipSpacingHorizontal="8dp"
+            app:chipSpacingVertical="6dp"
+            app:selectionRequired="true"
+            app:singleLine="false"
+            app:singleSelection="true" />
 
     </LinearLayout>
 
