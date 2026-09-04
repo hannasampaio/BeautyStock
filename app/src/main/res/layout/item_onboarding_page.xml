@@ -3,10 +3,9 @@
 <!--
     Uma página da apresentação inicial.
 
-    A imagem é apresentada por inteiro, sem cortes: "fitCenter"
-    reduz-a proporcionalmente até caber no espaço disponível,
-    seja qual for o tamanho do ecrã. O espaço que sobra fica com a
-    mesma cor clara em que a imagem termina.
+    A imagem é apresentada por inteiro, sem cortes: "fitStart"
+    reduz-a proporcionalmente até caber e encosta-a ao topo, para
+    não sobrar faixa vazia por baixo da barra de estado.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -17,6 +16,6 @@
         android:id="@+id/imgPage"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="fitCenter" />
+        android:scaleType="fitStart" />
 
 </FrameLayout>

@@ -5,7 +5,11 @@
     <dimen name="onboarding_dot">9dp</dimen>
     <dimen name="onboarding_dot_space">10dp</dimen>
 
+    <!-- Área de toque de cada indicador, maior do que o círculo visível -->
+    <dimen name="onboarding_dot_touch">48dp</dimen>
+    <dimen name="onboarding_dot_overlap">-19dp</dimen>
+
     <!-- Folga acrescentada abaixo da barra de estado e do recorte da câmara -->
-    <dimen name="onboarding_safe_top">12dp</dimen>
+    <dimen name="onboarding_safe_top">8dp</dimen>
 
 </resources>

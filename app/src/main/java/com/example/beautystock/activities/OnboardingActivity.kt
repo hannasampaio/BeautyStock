@@ -3,6 +3,7 @@ package com.example.beautystock.activities
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -17,8 +18,8 @@ import com.example.beautystock.model.OnboardingPage
  * Apresentação inicial da aplicação, mostrada antes do login.
  *
  * Três páginas que se deslizam para os lados, com os botões
- * "Entrar" e "Criar conta" sempre visíveis e os indicadores a
- * acompanhar a página atual.
+ * "Entrar" e "Criar conta" sempre visíveis, indicadores clicáveis
+ * e a opção "Pular" no canto superior direito.
  */
 class OnboardingActivity : AppCompatActivity() {
 
@@ -40,7 +41,7 @@ class OnboardingActivity : AppCompatActivity() {
         )
     )
 
-    /** Círculos indicadores criados por baixo dos botões. */
+    /** Os círculos visíveis, um por página. */
     private val indicators = mutableListOf<View>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,9 +60,9 @@ class OnboardingActivity : AppCompatActivity() {
      * Afasta o conteúdo das zonas ocupadas pelo sistema.
      *
      * Em cima conta com a barra de estado e também com o recorte da
-     * câmara frontal, somando ainda uma pequena folga para o logótipo
-     * nunca ficar encostado. Em baixo, os botões ficam sempre acima
-     * da barra de navegação.
+     * câmara frontal, somando uma pequena folga para que nem o
+     * logótipo nem o botão "Pular" fiquem encostados. Em baixo, os
+     * botões ficam sempre acima da barra de navegação.
      */
     private fun aplicarMargensDoSistema() {
 
@@ -98,39 +99,62 @@ class OnboardingActivity : AppCompatActivity() {
         )
     }
 
-    /** Cria um círculo por página e marca o primeiro como ativo. */
+    /**
+     * Cria um indicador por página.
+     *
+     * Cada um é uma área de toque larga com o círculo pequeno ao
+     * centro: assim é fácil de acertar sem alterar o desenho. As
+     * áreas sobrepõem-se um pouco para que os círculos fiquem à
+     * mesma distância uns dos outros.
+     */
     private fun criarIndicadores() {
 
-        val tamanho = resources.getDimensionPixelSize(R.dimen.onboarding_dot)
-        val espaco = resources.getDimensionPixelSize(R.dimen.onboarding_dot_space)
+        val toque = resources.getDimensionPixelSize(R.dimen.onboarding_dot_touch)
+        val circulo = resources.getDimensionPixelSize(R.dimen.onboarding_dot)
+        val sobreposicao = resources.getDimensionPixelSize(R.dimen.onboarding_dot_overlap)
 
         pages.indices.forEach { indice ->
 
-            val circulo = View(this)
+            val area = FrameLayout(this)
 
-            val parametros = LinearLayout.LayoutParams(tamanho, tamanho)
+            val parametros = LinearLayout.LayoutParams(toque, toque)
+            parametros.marginStart = if (indice == 0) 0 else sobreposicao
+            area.layoutParams = parametros
 
-            parametros.marginStart = if (indice == 0) 0 else espaco
-
-            circulo.layoutParams = parametros
-            circulo.contentDescription = getString(
+            area.isClickable = true
+            area.isFocusable = true
+            area.contentDescription = getString(
                 R.string.onboarding_pagina,
                 indice + 1,
                 pages.size
             )
 
-            binding.layoutIndicators.addView(circulo)
-            indicators.add(circulo)
+            area.setOnClickListener {
+                // Muda de página com a mesma animação do deslizar.
+                binding.pagerOnboarding.setCurrentItem(indice, true)
+            }
+
+            val ponto = View(this)
+
+            val parametrosPonto = FrameLayout.LayoutParams(circulo, circulo)
+            parametrosPonto.gravity = android.view.Gravity.CENTER
+            ponto.layoutParams = parametrosPonto
+
+            area.addView(ponto)
+
+            binding.layoutIndicators.addView(area)
+            indicators.add(ponto)
         }
 
         atualizarIndicadores(0)
     }
 
+    /** Deixa roxo o círculo da página atual e lilás os restantes. */
     private fun atualizarIndicadores(paginaAtual: Int) {
 
-        indicators.forEachIndexed { indice, circulo ->
+        indicators.forEachIndexed { indice, ponto ->
 
-            circulo.setBackgroundResource(
+            ponto.setBackgroundResource(
                 if (indice == paginaAtual) {
                     R.drawable.bg_onboarding_dot_active
                 } else {
@@ -148,6 +172,13 @@ class OnboardingActivity : AppCompatActivity() {
 
         binding.btnCriarConta.setOnClickListener {
             abrir(RegisterActivity::class.java)
+        }
+
+        binding.btnPular.setOnClickListener {
+            // Fecha a apresentação para o botão "voltar" do telemóvel
+            // não regressar ao carrossel.
+            abrir(LoginActivity::class.java)
+            finish()
         }
     }
 
