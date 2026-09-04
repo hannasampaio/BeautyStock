@@ -235,4 +235,20 @@
     <string name="erro_custo_invalido">Preço de custo inválido.</string>
     <string name="erro_custo_acima_venda">O custo não pode ser superior ao preço de venda.</string>
 
+    <!-- Recuperação de acesso -->
+    <string name="recuperar_titulo">Esqueceu a palavra-passe?</string>
+    <string name="recuperar_subtitulo">Indique o seu utilizador e defina\numa nova palavra-passe.</string>
+    <string name="recuperar_utilizador">Utilizador</string>
+    <string name="recuperar_nova">Nova palavra-passe</string>
+    <string name="recuperar_confirmar">Confirmar nova palavra-passe</string>
+    <string name="recuperar_guardar">Guardar nova palavra-passe</string>
+    <string name="recuperar_voltar">Voltar ao início de sessão</string>
+    <string name="recuperar_dica">A palavra-passe tem de ter pelo menos 4 caracteres.</string>
+
+    <string name="erro_utilizador_inexistente">Não existe nenhum utilizador com esse nome.</string>
+    <string name="erro_password_curta">A palavra-passe tem de ter pelo menos 4 caracteres.</string>
+    <string name="erro_passwords_diferentes">As duas palavras-passe não coincidem.</string>
+    <string name="erro_password_igual">A nova palavra-passe é igual à anterior.</string>
+    <string name="msg_password_alterada">Palavra-passe alterada. Já pode entrar.</string>
+
 </resources>

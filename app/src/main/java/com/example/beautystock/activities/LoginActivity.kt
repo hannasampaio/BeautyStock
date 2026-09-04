@@ -72,6 +72,12 @@ class LoginActivity : AppCompatActivity() {
 
     private fun configurarEventos() {
 
+        binding.btnForgotPassword.setOnClickListener {
+            startActivity(
+                Intent(this, RecoverPasswordActivity::class.java)
+            )
+        }
+
         binding.btnLogin.setOnClickListener {
 
             val username = binding.edtUsername.text

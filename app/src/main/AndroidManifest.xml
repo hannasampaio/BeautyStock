@@ -33,6 +33,11 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".activities.RecoverPasswordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".activities.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
