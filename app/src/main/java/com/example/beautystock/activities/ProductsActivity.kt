@@ -7,11 +7,11 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.getSystemService
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.beautystock.ui.BaseActivity
 import com.example.beautystock.R
 import com.example.beautystock.adapter.ProductAdapter
 import com.example.beautystock.database.AppDatabase
@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
  * Permite pesquisar por texto, filtrar por estado do stock e por
  * categoria, e ordenar os produtos pela quantidade existente.
  */
-class ProductsActivity : AppCompatActivity() {
+class ProductsActivity : BaseActivity() {
 
     private lateinit var binding: ActivityProductsBinding
     private lateinit var database: AppDatabase

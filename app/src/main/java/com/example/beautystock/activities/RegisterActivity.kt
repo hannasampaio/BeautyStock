@@ -2,8 +2,8 @@ package com.example.beautystock.activities
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.beautystock.ui.BaseActivity
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.ui.SystemBars
@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
  * O utilizador fica guardado na base de dados local, ao lado das
  * contas de demonstração, e pode entrar logo a seguir.
  */
-class RegisterActivity : AppCompatActivity() {
+class RegisterActivity : BaseActivity() {
 
     private lateinit var binding: ActivityRegisterBinding
     private lateinit var database: AppDatabase

@@ -3,8 +3,8 @@ package com.example.beautystock.activities
 import android.content.Intent
 import android.os.Bundle
 import android.view.animation.AnimationUtils
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.beautystock.ui.BaseActivity
 import com.example.beautystock.R
 import com.example.beautystock.databinding.ActivitySplashBinding
 import kotlinx.coroutines.delay
@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
  * Apresenta a identidade da BeautyStock durante alguns instantes
  * e encaminha depois o utilizador para o ecrã de login.
  */
-class SplashActivity : AppCompatActivity() {
+class SplashActivity : BaseActivity() {
 
     private lateinit var binding: ActivitySplashBinding
 

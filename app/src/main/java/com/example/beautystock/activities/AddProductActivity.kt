@@ -7,9 +7,9 @@ import android.widget.ArrayAdapter
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.lifecycleScope
+import com.example.beautystock.ui.BaseActivity
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.ui.AppMessage
@@ -33,7 +33,7 @@ import kotlinx.coroutines.launch
  * A mesma activity é reutilizada para editar um produto existente:
  * basta enviar o identificador do produto no extra [EXTRA_PRODUCT_ID].
  */
-class AddProductActivity : AppCompatActivity() {
+class AddProductActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAddProductBinding
     private lateinit var database: AppDatabase

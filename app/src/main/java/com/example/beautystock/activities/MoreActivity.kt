@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import com.example.beautystock.ui.BaseActivity
 import com.example.beautystock.R
 import com.example.beautystock.databinding.ActivityMoreBinding
 import com.example.beautystock.databinding.ItemMoreOptionBinding
@@ -23,7 +23,7 @@ import com.example.beautystock.util.AppLanguage
  * ecrã continuam visíveis, mas avisam que estão para breve — não
  * há ecrãs vazios.
  */
-class MoreActivity : AppCompatActivity() {
+class MoreActivity : BaseActivity() {
 
     private lateinit var binding: ActivityMoreBinding
 
@@ -41,7 +41,7 @@ class MoreActivity : AppCompatActivity() {
         @DrawableRes val icone: Int,
         @StringRes val titulo: Int,
         @StringRes val descricao: Int,
-        val destino: Class<out AppCompatActivity>? = null,
+        val destino: Class<out BaseActivity>? = null,
         val acao: (() -> Unit)? = null
     )
 
@@ -253,6 +253,8 @@ class MoreActivity : AppCompatActivity() {
                     titulo = traduzido.getString(R.string.msg_idioma_titulo),
                     detalhe = traduzido.getString(R.string.msg_idioma)
                 )
+
+                recreate()
             }
             .setNegativeButton(R.string.acao_cancelar, null)
             .show()

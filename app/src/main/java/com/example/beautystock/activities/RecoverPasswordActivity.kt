@@ -2,8 +2,8 @@ package com.example.beautystock.activities
 
 import android.os.Bundle
 import android.view.View
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.beautystock.ui.BaseActivity
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.model.UserModel
@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
  * poder adivinhar à força. Nem a palavra-passe nem a resposta são
  * lidas da base de dados: comparam-se resumos.
  */
-class RecoverPasswordActivity : AppCompatActivity() {
+class RecoverPasswordActivity : BaseActivity() {
 
     private lateinit var binding: ActivityRecoverPasswordBinding
     private lateinit var database: AppDatabase

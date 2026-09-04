@@ -2,8 +2,8 @@ package com.example.beautystock.activities
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.beautystock.ui.BaseActivity
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.ui.AppMessage
@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
  * Lista as categorias de produtos com o número de artigos de cada
  * uma. Tocar numa categoria abre a lista de produtos já filtrada.
  */
-class CategoriesActivity : AppCompatActivity() {
+class CategoriesActivity : BaseActivity() {
 
     private lateinit var binding: ActivityCategoriesBinding
     private lateinit var database: AppDatabase

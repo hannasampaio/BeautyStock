@@ -5,8 +5,8 @@ import android.os.Bundle
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import androidx.appcompat.app.AppCompatActivity
 import androidx.viewpager2.widget.ViewPager2
+import com.example.beautystock.ui.BaseActivity
 import com.example.beautystock.R
 import com.example.beautystock.adapter.OnboardingAdapter
 import com.example.beautystock.ui.SystemBars
@@ -20,7 +20,7 @@ import com.example.beautystock.model.OnboardingPage
  * "Entrar" e "Criar conta" sempre visíveis, indicadores clicáveis
  * e a opção "Pular" no canto superior direito.
  */
-class OnboardingActivity : AppCompatActivity() {
+class OnboardingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOnboardingBinding
 

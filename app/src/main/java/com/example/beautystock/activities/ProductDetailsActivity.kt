@@ -4,8 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.beautystock.ui.BaseActivity
 import com.example.beautystock.R
 import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.ui.AppMessage
@@ -23,7 +23,7 @@ import kotlin.math.min
  * Ecrã com os detalhes de um produto: identificação, preços e
  * margem, nível de existências, movimentos de stock e logística.
  */
-class ProductDetailsActivity : AppCompatActivity() {
+class ProductDetailsActivity : BaseActivity() {
 
     private lateinit var binding: ActivityProductDetailsBinding
     private lateinit var database: AppDatabase
