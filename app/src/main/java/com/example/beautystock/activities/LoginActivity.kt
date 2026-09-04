@@ -11,6 +11,7 @@ import com.example.beautystock.ui.AppMessage
 import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityLoginBinding
 import com.example.beautystock.model.UserModel
+import com.example.beautystock.util.Security
 import com.example.beautystock.util.DemoData
 import kotlinx.coroutines.launch
 
@@ -94,21 +95,9 @@ class LoginActivity : AppCompatActivity() {
 
                 userDao.insertUsers(
                     listOf(
-                        UserModel(
-                            username = "admin",
-                            password = "password123",
-                            displayName = "Administrador"
-                        ),
-                        UserModel(
-                            username = "cesae",
-                            password = "cesae",
-                            displayName = "CESAE"
-                        ),
-                        UserModel(
-                            username = "hanna",
-                            password = "beauty123",
-                            displayName = "Hanna"
-                        )
+                        contaDemonstracao("admin", "password123", "Administrador"),
+                        contaDemonstracao("cesae", "cesae", "CESAE"),
+                        contaDemonstracao("hanna", "beauty123", "Hanna")
                     )
                 )
             }
@@ -172,6 +161,33 @@ class LoginActivity : AppCompatActivity() {
         return true
     }
 
+    /**
+     * Conta de demonstração criada na primeira abertura.
+     *
+     * A pergunta de segurança é a primeira da lista e a resposta é
+     * sempre "beauty", para se poder experimentar a recuperação.
+     */
+    private fun contaDemonstracao(
+        username: String,
+        password: String,
+        displayName: String
+    ): UserModel {
+
+        val sal = Security.gerarSal()
+
+        return UserModel(
+            username = username,
+            displayName = displayName,
+            salt = sal,
+            passwordHash = Security.resumir(password, sal),
+            securityQuestion = 0,
+            answerHash = Security.resumir(
+                Security.normalizar(RESPOSTA_DEMONSTRACAO),
+                sal
+            )
+        )
+    }
+
     private fun fazerLogin(
         username: String,
         password: String
@@ -179,10 +195,14 @@ class LoginActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
 
-            val user = database.userDao().login(
-                username = username,
-                password = password
-            )
+            // A palavra-passe não é procurada na base de dados: o
+            // que está gravado é um resumo, por isso compara-se o
+            // resumo do que foi escrito com o que está guardado.
+            val conta = database.userDao().findByUsername(username)
+
+            val user = conta?.takeIf {
+                Security.confere(password, it.salt, it.passwordHash)
+            }
 
             if (user != null) {
 
@@ -214,5 +234,10 @@ class LoginActivity : AppCompatActivity() {
                 )
             }
         }
+    }
+
+    companion object {
+        /** Resposta de segurança das contas de demonstração. */
+        private const val RESPOSTA_DEMONSTRACAO = "beauty"
     }
 }

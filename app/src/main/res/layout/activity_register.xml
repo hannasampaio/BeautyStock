@@ -164,6 +164,71 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Pergunta de segurança: permite recuperar a conta sem
+             que baste saber o nome de utilizador. -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutQuestion"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/registo_pergunta"
+            app:boxBackgroundColor="@color/beauty_surface"
+            app:boxCornerRadiusBottomEnd="14dp"
+            app:boxCornerRadiusBottomStart="14dp"
+            app:boxCornerRadiusTopEnd="14dp"
+            app:boxCornerRadiusTopStart="14dp"
+            app:boxStrokeColor="@color/beauty_border"
+            app:startIconDrawable="@drawable/lock_24px"
+            app:startIconTint="@color/beauty_text_secondary">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/edtQuestion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:textSize="14sp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutAnswer"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/registo_resposta"
+            app:boxBackgroundColor="@color/beauty_surface"
+            app:boxCornerRadiusBottomEnd="14dp"
+            app:boxCornerRadiusBottomStart="14dp"
+            app:boxCornerRadiusTopEnd="14dp"
+            app:boxCornerRadiusTopStart="14dp"
+            app:boxStrokeColor="@color/beauty_border"
+            app:startIconDrawable="@drawable/check_circle_24px"
+            app:startIconTint="@color/beauty_text_secondary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtAnswer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone"
+                android:inputType="text"
+                android:maxLines="1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:drawablePadding="7dp"
+            android:drawableStart="@drawable/lock_24px"
+            android:drawableTint="@color/beauty_text_muted"
+            android:gravity="center_vertical"
+            android:text="@string/registo_seguranca_dica"
+            android:textColor="@color/beauty_text_muted"
+            android:textSize="12sp" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

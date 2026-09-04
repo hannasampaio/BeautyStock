@@ -9,6 +9,8 @@ import com.example.beautystock.database.AppDatabase
 import com.example.beautystock.ui.SystemBars
 import com.example.beautystock.databinding.ActivityRegisterBinding
 import com.example.beautystock.model.UserModel
+import com.example.beautystock.util.Security
+import com.example.beautystock.util.SecurityQuestions
 import kotlinx.coroutines.launch
 
 /**
@@ -33,6 +35,7 @@ class RegisterActivity : AppCompatActivity() {
         database = AppDatabase.getDatabase(this)
 
         configurarEventos()
+        configurarPerguntas()
     }
 
     private fun configurarEventos() {
@@ -42,6 +45,22 @@ class RegisterActivity : AppCompatActivity() {
         binding.btnBackToLogin.setOnClickListener {
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
+        }
+    }
+
+    /** Índice da pergunta escolhida; -1 enquanto não escolher. */
+    private var perguntaEscolhida = -1
+
+    /** Enche a lista de perguntas de segurança. */
+    private fun configurarPerguntas() {
+
+        val textos = SecurityQuestions.PERGUNTAS.map { getString(it) }
+
+        binding.edtQuestion.setSimpleItems(textos.toTypedArray())
+
+        binding.edtQuestion.setOnItemClickListener { _, _, posicao, _ ->
+            perguntaEscolhida = posicao
+            binding.layoutQuestion.error = null
         }
     }
 
@@ -56,6 +75,8 @@ class RegisterActivity : AppCompatActivity() {
             ?.toString()
             ?.trim()
             .orEmpty()
+
+        val resposta = binding.edtAnswer.text?.toString()?.trim().orEmpty()
 
         if (displayName.isEmpty()) {
             binding.layoutDisplayName.error =
@@ -85,14 +106,33 @@ class RegisterActivity : AppCompatActivity() {
             return
         }
 
-        guardarConta(displayName, username, password)
+        if (perguntaEscolhida < 0) {
+            binding.layoutQuestion.error =
+                getString(R.string.erro_pergunta_por_escolher)
+            return
+        }
+
+        if (resposta.isEmpty()) {
+            binding.layoutAnswer.error = getString(R.string.erro_resposta_vazia)
+            binding.edtAnswer.requestFocus()
+            return
+        }
+
+        if (resposta.length < MIN_RESPOSTA) {
+            binding.layoutAnswer.error = getString(R.string.erro_resposta_curta)
+            binding.edtAnswer.requestFocus()
+            return
+        }
+
+        guardarConta(displayName, username, password, resposta)
     }
 
     /** Confirma que o nome de utilizador está livre antes de gravar. */
     private fun guardarConta(
         displayName: String,
         username: String,
-        password: String
+        password: String,
+        resposta: String
     ) {
 
         lifecycleScope.launch {
@@ -106,11 +146,21 @@ class RegisterActivity : AppCompatActivity() {
                 return@launch
             }
 
+            // Nada é gravado em texto simples: só o resumo da
+            // palavra-passe e da resposta, com o sal desta conta.
+            val sal = Security.gerarSal()
+
             userDao.insertUser(
                 UserModel(
                     username = username,
-                    password = password,
-                    displayName = displayName
+                    displayName = displayName,
+                    salt = sal,
+                    passwordHash = Security.resumir(password, sal),
+                    securityQuestion = perguntaEscolhida,
+                    answerHash = Security.resumir(
+                        Security.normalizar(resposta),
+                        sal
+                    )
                 )
             )
 
@@ -134,10 +184,15 @@ class RegisterActivity : AppCompatActivity() {
         binding.layoutUsername.error = null
         binding.layoutPassword.error = null
         binding.layoutConfirmPassword.error = null
+        binding.layoutQuestion.error = null
+        binding.layoutAnswer.error = null
     }
 
     companion object {
         private const val MIN_USERNAME = 3
+        /** Comprimento mínimo aceite para a resposta de segurança. */
+        private const val MIN_RESPOSTA = 2
+
         private const val MIN_PASSWORD = 4
     }
 }

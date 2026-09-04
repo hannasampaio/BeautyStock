@@ -17,7 +17,7 @@ import com.example.beautystock.model.UserModel
  */
 @Database(
     entities = [UserModel::class, ProductModel::class],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

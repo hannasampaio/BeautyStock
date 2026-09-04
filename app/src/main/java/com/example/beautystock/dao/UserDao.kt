@@ -7,6 +7,10 @@ import com.example.beautystock.model.UserModel
 
 /**
  * Operações de acesso à tabela de utilizadores.
+ *
+ * Não existe consulta que receba a palavra-passe: como o que está
+ * gravado é um resumo, a verificação é feita em código, comparando
+ * resumos.
  */
 @Dao
 interface UserDao {
@@ -16,17 +20,6 @@ interface UserDao {
 
     @Insert
     suspend fun insertUsers(users: List<UserModel>)
-
-    /** Devolve o utilizador quando as credenciais estão corretas. */
-    @Query(
-        """
-        SELECT * FROM users
-        WHERE username = :username
-        AND password = :password
-        LIMIT 1
-        """
-    )
-    suspend fun login(username: String, password: String): UserModel?
 
     /** Procura um utilizador pelo nome, ignorando maiúsculas. */
     @Query(
@@ -39,8 +32,8 @@ interface UserDao {
     suspend fun findByUsername(username: String): UserModel?
 
     /** Define uma nova palavra-passe para o utilizador indicado. */
-    @Query("UPDATE users SET password = :password WHERE id = :userId")
-    suspend fun updatePassword(userId: Int, password: String)
+    @Query("UPDATE users SET passwordHash = :passwordHash WHERE id = :userId")
+    suspend fun updatePassword(userId: Int, passwordHash: String)
 
     @Query("SELECT COUNT(*) FROM users")
     suspend fun countUsers(): Int

@@ -280,4 +280,28 @@
     <string name="msg_entrada_titulo">Entrada registada</string>
     <string name="msg_saida_titulo">Saída registada</string>
     <string name="msg_stock_atual">Stock atual: %1$d un.</string>
+    <!-- Perguntas de segurança -->
+    <string name="pergunta_animal">Qual foi o nome do seu primeiro animal de estimação?</string>
+    <string name="pergunta_cidade">Em que cidade nasceu?</string>
+    <string name="pergunta_escola">Qual o nome da sua primeira escola?</string>
+    <string name="pergunta_professor">Qual o nome do seu professor preferido?</string>
+    <string name="pergunta_cor">Qual é a sua cor preferida?</string>
+
+    <!-- Registo: segurança -->
+    <string name="registo_pergunta">Pergunta de segurança</string>
+    <string name="registo_resposta">Resposta</string>
+    <string name="registo_seguranca_dica">Serve para recuperar a conta se esquecer a palavra-passe.</string>
+    <string name="erro_pergunta_por_escolher">Escolha uma pergunta de segurança.</string>
+    <string name="erro_resposta_vazia">Escreva a resposta.</string>
+    <string name="erro_resposta_curta">A resposta deve ter pelo menos 2 caracteres.</string>
+
+    <!-- Recuperação -->
+    <string name="recuperar_continuar">Continuar</string>
+    <string name="recuperar_resposta">Resposta à pergunta de segurança</string>
+    <string name="recuperar_passo_conta">1. Identifique a conta</string>
+    <string name="recuperar_passo_resposta">2. Confirme que a conta é sua</string>
+    <string name="erro_resposta_errada">Resposta incorreta.</string>
+    <string name="erro_tentativas_esgotadas">Demasiadas tentativas. Volte a começar.</string>
+    <string name="msg_conta_bloqueada_titulo">Recuperação cancelada</string>
+    <string name="msg_conta_bloqueada">Foram feitas três tentativas falhadas.</string>
 </resources>
