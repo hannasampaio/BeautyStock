@@ -9,6 +9,25 @@ Aplicação Android para **gestão de stock de produtos de beleza**: registo de 
 
 ---
 
+## 📸 Ecrãs
+
+<table>
+<tr>
+<td align="center"><img src="screenshots/onboarding1.jpg" width="200" alt="Boas-vindas"><br><sub>Boas-vindas</sub></td>
+<td align="center"><img src="screenshots/login.jpg" width="200" alt="Login"><br><sub>Login</sub></td>
+<td align="center"><img src="screenshots/painel.jpg" width="200" alt="Painel inicial"><br><sub>Painel inicial</sub></td>
+<td align="center"><img src="screenshots/produtos.jpg" width="200" alt="Lista de produtos"><br><sub>Produtos e filtros</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="screenshots/detalhe.jpg" width="200" alt="Detalhe do produto"><br><sub>Detalhe do produto</sub></td>
+<td align="center"><img src="screenshots/novo-produto.jpg" width="200" alt="Novo produto"><br><sub>Novo produto</sub></td>
+<td align="center"><img src="screenshots/categorias.jpg" width="200" alt="Categorias"><br><sub>Categorias</sub></td>
+<td align="center"><img src="screenshots/onboarding2.jpg" width="200" alt="Onboarding"><br><sub>Onboarding</sub></td>
+</tr>
+</table>
+
+---
+
 ## ✨ Funcionalidades
 
 **Conta e acesso**
@@ -86,6 +105,16 @@ As regras de negócio (validação, níveis de stock, segurança) estão em clas
 2. Abrir a pasta no **Android Studio**
 3. Esperar pela sincronização do Gradle
 4. Correr num emulador ou num dispositivo com Android 7.0 ou superior
+
+### 🔑 Contas de demonstração
+
+Na primeira vez que a app é aberta, são criadas três contas e alguns produtos de exemplo:
+
+| Utilizador | Palavra-passe |
+|---|---|
+| `hanna` | `beauty123` |
+| `admin` | `password123` |
+| `cesae` | `cesae` |
 
 ---
 
